@@ -148,3 +148,5 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 #piece-title { font: 16px var(--sans); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 .kinds { margin-top: 0; }
 .closet-grid figure.mine { outline: 2px solid var(--accent); }
+
+#gate-img:not([src]) { visibility: hidden; }

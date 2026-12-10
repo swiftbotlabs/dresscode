@@ -113,6 +113,7 @@ fileIn.addEventListener("change", async () => {
   $("#gate").hidden = false;
   $("#gate-checks").innerHTML = `<li class="pending">Checking your photo on this device…</li>`;
   $("#gate-use").disabled = true;
+  const prev = $("#gate-img"); prev.onload = null; prev.src = URL.createObjectURL(f);
   const res = await checkPhoto(f);
   S.gate = res;
   const url = URL.createObjectURL(res.blob);
