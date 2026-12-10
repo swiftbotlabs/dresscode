@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Dresscode works</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .prose h2 { margin: 28px 0 8px; }
+  .prose p, .prose li { max-width: 62ch; }
+  .flow { display: grid; gap: 8px; padding: 0; list-style: none; counter-reset: s; }
+  .flow li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 48px; position: relative; }
+  .flow li::before { content: counter(s); position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 13px var(--sans); }
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><span class="mark">D</span>resscode</a><a class="ghost button small" href="/">Open the app</a></header>
+<main class="prose">
+  <p class="kicker">How it works</p>
+  <h1>A stylist that plans the outfit, then <em>puts it on you.</em></h1>
+
+  <h2>From one sentence to three looks</h2>
+  <ol class="flow">
+    <li><strong>Understand.</strong> Your sentence becomes a brief: dress code, place, date, budget, colours to avoid.</li>
+    <li><strong>Check the world.</strong> A live forecast for that place and day (no wool blazer at a 32°C beach wedding).</li>
+    <li><strong>Look in your closet first.</strong> Every valid outfit from your clothes plus the store is scored for dress code, weather, colour harmony and budget. Pieces you own score higher.</li>
+    <li><strong>Choose and explain.</strong> Three looks, safest to boldest, each with why it works and exactly what you'd need to buy.</li>
+  </ol>
+
+  <h2>A whole outfit, layer by layer</h2>
+  <p>Virtual try-on places one garment at a time. Dresscode dresses you the way you'd dress yourself: trousers or a dress first, then the top,
+  then the jacket. Each layer is rendered on top of the last one, so you see the complete outfit, not one piece in isolation. Layers
+  appear as soon as they're ready, with how long each took. Swap the jacket and only the jacket is re-rendered.</p>
+
+  <h2>Checked before and after</h2>
+  <p><strong>Before:</strong> your photo is checked on your phone for the things that ruin a try-on: more than one person, head or feet cut off,
+  turned sideways, blurry or dark. You see what to fix before anything is sent.</p>
+  <p><strong>After:</strong> each layer gets a colour-match score comparing the product photo with the rendered garment, so you can tell when
+  a colour drifted.</p>
+
+  <h2>Your photo</h2>
+  <p>Used only for your try-ons, never for training, and deleted after 24 hours, or right away with “Forget my photo”. Only adults, only
+  photos of yourself. Every result is labelled as AI-generated: fit, colour and drape may differ from the real garment.</p>
+
+  <h2>For stores</h2>
+  <p>The same engine can sit on a product page as “Complete the look on me”: the shopper sees the product on themselves together with
+  what they already own, which is the question that decides whether they keep it.</p>
+  <p class="muted">Try-on by the Clothsy AI try-on API · forecast by Open-Meteo.</p>
+</main>
+</body>
+</html>

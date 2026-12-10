@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dresscode — see yourself dressed for it</title>
+<meta name="description" content="Tell Dresscode where you're going. It plans the outfit from your closet plus one missing piece, then shows it on you, layer by layer.">
+<meta name="theme-color" content="#f4efe7">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<meta property="og:title" content="Dresscode — see yourself dressed for it">
+<meta property="og:description" content="One sentence about where you're going. A full outfit, on you, in under a minute.">
+<meta property="og:image" content="/og.jpg">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="Dresscode home"><span class="mark">D</span>resscode</a>
+  <button class="ghost small" id="forget" hidden>Forget my photo</button>
+</header>
+
+<main>
+  <!-- 1. who -->
+  <section class="view" id="v-who" data-active>
+    <p class="kicker">Your stylist for the next occasion</p>
+    <h1>Say where you're going.<br><em>See yourself dressed for it.</em></h1>
+    <p class="lede">Dresscode plans the outfit from clothes you already own, adds only the piece you're missing, and shows the whole look on you, layer by layer.</p>
+
+    <h2 class="step"><span>1</span> Who's getting dressed?</h2>
+    <div class="who" id="who-list"></div>
+    <label class="upload card">
+      <input type="file" id="photo" accept="image/jpeg,image/png,image/heic,image/webp" capture="user" hidden>
+      <span class="upload-icon" aria-hidden="true">+</span>
+      <span><strong>Use my photo</strong><br><small>Full length, facing the camera. Checked on your phone first, deleted after 24 h.</small></span>
+    </label>
+    <div class="consent" id="consent" hidden>
+      <label><input type="checkbox" id="consent-box"> I'm 18 or older and this is a photo of me. I agree to it being used for a virtual try-on.</label>
+    </div>
+    <div class="gate" id="gate" hidden>
+      <div class="gate-photo"><img id="gate-img" alt="Your photo"><canvas id="gate-pose"></canvas></div>
+      <ul class="checks" id="gate-checks"></ul>
+      <div class="row">
+        <button class="ghost" id="gate-retry">Choose another</button>
+        <button id="gate-use" disabled>Use this photo</button>
+      </div>
+      <div class="row fit-row" id="fit-row">
+        <span class="muted">Shop</span>
+        <label class="pill"><input type="radio" name="fit" value="womens" checked> Women's</label>
+        <label class="pill"><input type="radio" name="fit" value="mens"> Men's</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. occasion -->
+  <section class="view" id="v-occasion">
+    <button class="back" data-go="v-who">← Change who</button>
+    <div class="me-strip" id="me-strip"></div>
+    <h2 class="step"><span>2</span> Where are you going?</h2>
+    <form id="occasion-form">
+      <textarea id="occasion" rows="3" maxlength="280" placeholder="My friend's beach wedding in Goa this Saturday, budget ₹5,000" required></textarea>
+      <div class="chips" id="chips"></div>
+      <details class="closet">
+        <summary>Your closet <span id="closet-count"></span></summary>
+        <div class="closet-grid" id="closet-grid"></div>
+      </details>
+      <button type="submit" class="wide" id="plan-btn">Plan my outfit</button>
+    </form>
+  </section>
+
+  <!-- 3. looks -->
+  <section class="view" id="v-looks">
+    <button class="back" data-go="v-occasion">← Change the occasion</button>
+    <div class="brief" id="brief"></div>
+    <ol class="trace" id="trace" aria-live="polite"></ol>
+    <div class="looks" id="looks"></div>
+  </section>
+
+  <!-- 4. fitting room -->
+  <section class="view" id="v-fit">
+    <button class="back" data-go="v-looks">← All looks</button>
+    <h2 class="look-title" id="fit-title"></h2>
+    <div class="stage" id="stage">
+      <img id="stage-base" alt="">
+      <img id="stage-img" alt="">
+      <div class="ai-label">AI-generated try-on</div>
+      <div class="stage-progress" id="stage-progress"></div>
+      <input type="range" id="compare" min="0" max="100" value="100" aria-label="Compare before and after" hidden>
+    </div>
+    <ol class="layers" id="layers"></ol>
+    <div class="buy" id="buy"></div>
+    <div class="row">
+      <a class="ghost button" id="download" download="dresscode-look.jpg" hidden>Save image</a>
+      <button class="ghost" id="share" hidden>Share</button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Try-on images are generated by AI. Fit, colour and drape may differ from the real garment.
+  Photos you add are checked on your device, sent only to the try-on service, and deleted after 24 hours. <a href="/about.html">How it works</a></p>
+</footer>
+
+<template id="t-look">
+  <article class="look card">
+    <div class="collage"></div>
+    <div class="look-body">
+      <h3></h3>
+      <p class="why"></p>
+      <p class="note"></p>
+      <div class="look-foot"><span class="cost"></span><button class="see">See it on me</button></div>
+    </div>
+  </article>
+</template>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

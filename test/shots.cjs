@@ -1,0 +1,26 @@
+const { chromium, devices } = require("playwright");
+(async () => {
+  const [W, out, who = "1", occ = "Final-round interview at a fintech in Bengaluru on Monday", lookN = "0"] = process.argv.slice(2);
+  const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--headless=new", "--no-sandbox"] });
+  const ctx = await b.newContext({ ...devices["iPhone 13"], deviceScaleFactor: 1 });
+  const p = await ctx.newPage();
+  const errs = []; p.on("pageerror", (e) => errs.push(String(e))); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+  await p.goto(W); await p.waitForSelector(".who-card");
+  await p.screenshot({ path: `${out}/1-who.png`, fullPage: true });
+  await p.click(`.who-card >> nth=${who}`);
+  await p.fill("#occasion", occ);
+  await p.screenshot({ path: `${out}/2-occasion.png`, fullPage: true });
+  await p.click("#plan-btn");
+  await p.waitForSelector(".look", { timeout: 30000 });
+  await p.screenshot({ path: `${out}/3-looks.png`, fullPage: true });
+  await p.waitForTimeout(600); await p.screenshot({ path: `${out}/3-looks.png`, fullPage: true });
+  await p.click(`.look .see >> nth=${lookN}`);
+  await p.waitForTimeout(20000); await p.screenshot({ path: `${out}/4a-fit-progress.png` });
+  await p.waitForSelector("#download:not([hidden])", { timeout: 200000 }).catch(() => {});
+  await p.waitForTimeout(3000);
+  console.log(await p.$eval("#layers", (e) => e.innerText));
+  await p.waitForTimeout(800);
+  await p.screenshot({ path: `${out}/4-fit.png`, fullPage: true });
+  console.log("errors:", errs.length ? errs.join(" | ") : "none");
+  await b.close();
+})();

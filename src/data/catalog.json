@@ -1,0 +1,318 @@
+[
+ {
+  "id": "s-linen-shirt",
+  "title": "Linen camp-collar shirt",
+  "kind": "top",
+  "colorName": "terracotta",
+  "color": "#d26f4a",
+  "formality": 2,
+  "warmth": 1,
+  "tags": [
+   "beach",
+   "brunch",
+   "holiday",
+   "haldi"
+  ],
+  "price": 1899,
+  "source": "shop",
+  "img": "/g/s-linen-shirt.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "d5cb480929"
+ },
+ {
+  "id": "s-silk-blouse",
+  "title": "Silk wrap blouse",
+  "kind": "top",
+  "colorName": "emerald",
+  "color": "#03553f",
+  "formality": 4,
+  "warmth": 2,
+  "tags": [
+   "wedding",
+   "dinner",
+   "reception",
+   "date"
+  ],
+  "price": 2999,
+  "source": "shop",
+  "img": "/g/s-silk-blouse.jpg",
+  "fit": "womens",
+  "real": true,
+  "v": "1337b6b358"
+ },
+ {
+  "id": "s-white-oxford",
+  "title": "Oxford shirt",
+  "kind": "top",
+  "colorName": "white",
+  "color": "#e8e8ea",
+  "formality": 3,
+  "warmth": 2,
+  "tags": [
+   "interview",
+   "office",
+   "meeting"
+  ],
+  "price": 1599,
+  "source": "shop",
+  "img": "/g/s-white-oxford.jpg",
+  "fit": "unisex",
+  "v": "0a3f458059",
+  "real": true
+ },
+ {
+  "id": "s-knit-polo",
+  "title": "Knit polo",
+  "kind": "top",
+  "colorName": "navy",
+  "color": "#1c233a",
+  "formality": 3,
+  "warmth": 2,
+  "tags": [
+   "date",
+   "dinner",
+   "office"
+  ],
+  "price": 1799,
+  "source": "shop",
+  "img": "/g/s-knit-polo.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "356993e38c"
+ },
+ {
+  "id": "s-kurta",
+  "title": "Cotton kurta",
+  "kind": "top",
+  "colorName": "mustard",
+  "color": "#e0b147",
+  "formality": 3,
+  "warmth": 1,
+  "tags": [
+   "puja",
+   "diwali",
+   "eid",
+   "haldi",
+   "mehendi",
+   "temple"
+  ],
+  "price": 1499,
+  "source": "shop",
+  "img": "/g/s-kurta.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "0f4de00c8e"
+ },
+ {
+  "id": "s-cream-trousers",
+  "title": "Pleated wide-leg trousers",
+  "kind": "bottom",
+  "colorName": "cream",
+  "color": "#cbbaa6",
+  "formality": 3,
+  "warmth": 2,
+  "tags": [
+   "wedding",
+   "brunch",
+   "office",
+   "interview"
+  ],
+  "price": 2199,
+  "source": "shop",
+  "img": "/g/s-cream-trousers.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "0417aaaafd"
+ },
+ {
+  "id": "s-charcoal-trousers",
+  "title": "Tailored trousers",
+  "kind": "bottom",
+  "colorName": "charcoal",
+  "color": "#494949",
+  "formality": 4,
+  "warmth": 3,
+  "tags": [
+   "interview",
+   "office",
+   "meeting",
+   "pitch"
+  ],
+  "price": 2499,
+  "source": "shop",
+  "img": "/g/s-charcoal-trousers.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "8bf2ee2f3c"
+ },
+ {
+  "id": "s-linen-shorts",
+  "title": "Linen shorts",
+  "kind": "bottom",
+  "colorName": "sand",
+  "color": "#bfa890",
+  "formality": 1,
+  "warmth": 1,
+  "tags": [
+   "beach",
+   "holiday",
+   "picnic"
+  ],
+  "price": 1199,
+  "source": "shop",
+  "img": "/g/s-linen-shorts.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "3635770e42"
+ },
+ {
+  "id": "s-midi-skirt",
+  "title": "Satin midi skirt",
+  "kind": "bottom",
+  "colorName": "champagne",
+  "color": "#d2b08b",
+  "formality": 4,
+  "warmth": 2,
+  "tags": [
+   "wedding",
+   "reception",
+   "dinner",
+   "date"
+  ],
+  "price": 2399,
+  "source": "shop",
+  "img": "/g/s-midi-skirt.jpg",
+  "fit": "womens",
+  "real": true,
+  "v": "7764b54ffe"
+ },
+ {
+  "id": "s-floral-dress",
+  "title": "Floral midi dress",
+  "kind": "dress",
+  "colorName": "coral",
+  "color": "#edad9a",
+  "formality": 3,
+  "warmth": 1,
+  "tags": [
+   "beach",
+   "wedding",
+   "brunch",
+   "garden",
+   "haldi"
+  ],
+  "price": 3299,
+  "source": "shop",
+  "img": "/g/s-floral-dress.jpg",
+  "fit": "womens",
+  "real": true,
+  "v": "e4a5300cfd"
+ },
+ {
+  "id": "s-black-dress",
+  "title": "Column dress",
+  "kind": "dress",
+  "colorName": "black",
+  "color": "#1e1f1e",
+  "formality": 5,
+  "warmth": 2,
+  "tags": [
+   "gala",
+   "reception",
+   "cocktail",
+   "dinner"
+  ],
+  "price": 3999,
+  "source": "shop",
+  "img": "/g/s-black-dress.jpg",
+  "fit": "womens",
+  "real": true,
+  "v": "df89ba7889"
+ },
+ {
+  "id": "s-navy-blazer",
+  "title": "Unstructured blazer",
+  "kind": "outer",
+  "colorName": "navy",
+  "color": "#24293c",
+  "formality": 4,
+  "warmth": 3,
+  "tags": [
+   "interview",
+   "office",
+   "wedding",
+   "pitch",
+   "dinner"
+  ],
+  "price": 4499,
+  "source": "shop",
+  "img": "/g/s-navy-blazer.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "d1e969b181"
+ },
+ {
+  "id": "s-linen-blazer",
+  "title": "Linen blazer",
+  "kind": "outer",
+  "colorName": "stone",
+  "color": "#d1c2b0",
+  "formality": 3,
+  "warmth": 2,
+  "tags": [
+   "wedding",
+   "beach",
+   "brunch",
+   "summer"
+  ],
+  "price": 3799,
+  "source": "shop",
+  "img": "/g/s-linen-blazer.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "9624bfdee7"
+ },
+ {
+  "id": "s-denim-jacket",
+  "title": "Denim jacket",
+  "kind": "outer",
+  "colorName": "mid-blue",
+  "color": "#385b7a",
+  "formality": 2,
+  "warmth": 3,
+  "tags": [
+   "trip",
+   "travel",
+   "concert",
+   "weekend"
+  ],
+  "price": 2599,
+  "source": "shop",
+  "img": "/g/s-denim-jacket.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "1bb537fa4b"
+ },
+ {
+  "id": "s-trench",
+  "title": "Trench coat",
+  "kind": "outer",
+  "colorName": "camel",
+  "color": "#b58358",
+  "formality": 3,
+  "warmth": 4,
+  "tags": [
+   "rain",
+   "travel",
+   "office",
+   "london"
+  ],
+  "price": 5999,
+  "source": "shop",
+  "img": "/g/s-trench.jpg",
+  "fit": "unisex",
+  "real": true,
+  "v": "b4e4e4e7aa"
+ }
+]

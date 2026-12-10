@@ -1,0 +1,238 @@
+{
+ "mira": {
+  "label": "Mira's closet",
+  "model": "mira",
+  "items": [
+   {
+    "id": "c-mira-white-tee",
+    "title": "White tee",
+    "kind": "top",
+    "colorName": "white",
+    "color": "#eeeff0",
+    "formality": 1,
+    "warmth": 1,
+    "tags": [
+     "weekend",
+     "trip"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-mira-white-tee.jpg",
+    "fit": "womens",
+    "real": true,
+    "v": "32399d36be"
+   },
+   {
+    "id": "c-mira-black-top",
+    "title": "Black turtleneck",
+    "kind": "top",
+    "colorName": "black",
+    "color": "#29282c",
+    "formality": 3,
+    "warmth": 3,
+    "tags": [
+     "dinner",
+     "office",
+     "winter"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-mira-black-top.jpg",
+    "fit": "womens",
+    "real": true,
+    "v": "3bbd9242a1"
+   },
+   {
+    "id": "c-mira-jeans",
+    "title": "Straight jeans",
+    "kind": "bottom",
+    "colorName": "indigo",
+    "color": "#263a56",
+    "formality": 2,
+    "warmth": 3,
+    "tags": [
+     "weekend",
+     "trip",
+     "concert"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-mira-jeans.jpg",
+    "fit": "womens",
+    "real": true,
+    "v": "1fafdd55b0"
+   },
+   {
+    "id": "c-mira-black-trousers",
+    "title": "Black trousers",
+    "kind": "bottom",
+    "colorName": "black",
+    "color": "#424242",
+    "formality": 3,
+    "warmth": 2,
+    "tags": [
+     "office",
+     "interview",
+     "dinner"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-mira-black-trousers.jpg",
+    "fit": "womens",
+    "real": true,
+    "v": "42f2f14574"
+   },
+   {
+    "id": "c-mira-cardigan",
+    "title": "Cropped cardigan",
+    "kind": "outer",
+    "colorName": "oatmeal",
+    "color": "#ccbfb2",
+    "formality": 2,
+    "warmth": 3,
+    "tags": [
+     "office",
+     "weekend"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-mira-cardigan.jpg",
+    "fit": "womens",
+    "real": true,
+    "v": "6ce04bc687"
+   },
+   {
+    "id": "c-mira-sundress",
+    "title": "Cotton sundress",
+    "kind": "dress",
+    "colorName": "sky blue",
+    "color": "#b3d0e7",
+    "formality": 2,
+    "warmth": 1,
+    "tags": [
+     "beach",
+     "brunch",
+     "picnic"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-mira-sundress.jpg",
+    "fit": "womens",
+    "real": true,
+    "v": "baccbbe872"
+   }
+  ],
+  "wears": [
+   "womens",
+   "unisex"
+  ]
+ },
+ "dev": {
+  "label": "Dev's closet",
+  "model": "dev",
+  "items": [
+   {
+    "id": "c-dev-grey-tee",
+    "title": "Grey tee",
+    "kind": "top",
+    "colorName": "heather grey",
+    "color": "#a0a2a5",
+    "formality": 1,
+    "warmth": 1,
+    "tags": [
+     "weekend",
+     "trip"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-dev-grey-tee.jpg",
+    "fit": "mens",
+    "real": true,
+    "v": "377e58c32e"
+   },
+   {
+    "id": "c-dev-blue-shirt",
+    "title": "Chambray shirt",
+    "kind": "top",
+    "colorName": "light blue",
+    "color": "#97b5cc",
+    "formality": 3,
+    "warmth": 2,
+    "tags": [
+     "office",
+     "date",
+     "brunch"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-dev-blue-shirt.jpg",
+    "fit": "mens",
+    "real": true,
+    "v": "db1edd04e9"
+   },
+   {
+    "id": "c-dev-chinos",
+    "title": "Chinos",
+    "kind": "bottom",
+    "colorName": "khaki",
+    "color": "#c9b7a5",
+    "formality": 3,
+    "warmth": 2,
+    "tags": [
+     "office",
+     "date",
+     "brunch"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-dev-chinos.jpg",
+    "fit": "mens",
+    "real": true,
+    "v": "32ca336ea8"
+   },
+   {
+    "id": "c-dev-jeans",
+    "title": "Dark jeans",
+    "kind": "bottom",
+    "colorName": "dark indigo",
+    "color": "#1d2335",
+    "formality": 2,
+    "warmth": 3,
+    "tags": [
+     "weekend",
+     "concert",
+     "trip"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-dev-jeans.jpg",
+    "fit": "mens",
+    "real": true,
+    "v": "0c14691091"
+   },
+   {
+    "id": "c-dev-overshirt",
+    "title": "Overshirt",
+    "kind": "outer",
+    "colorName": "olive",
+    "color": "#605f3b",
+    "formality": 2,
+    "warmth": 3,
+    "tags": [
+     "weekend",
+     "trip"
+    ],
+    "price": 0,
+    "source": "closet",
+    "img": "/g/c-dev-overshirt.jpg",
+    "fit": "mens",
+    "real": true,
+    "v": "16749faa65"
+   }
+  ],
+  "wears": [
+   "mens",
+   "unisex"
+  ]
+ }
+}

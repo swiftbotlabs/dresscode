@@ -1,0 +1,280 @@
+import { checkPhoto, warmUp } from "./gate.js";
+import { fidelity, labToHex } from "./fidelity.js";
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const inr = (n) => "₹" + Number(n).toLocaleString("en-IN");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const S = {
+  cfg: null, items: new Map(),
+  person: null,       // {demo} | {photo}
+  personSrc: null,    // url to show
+  closetKey: null,
+  plan: null, look: null, steps: [], run: 0,
+};
+
+const EXAMPLES = [
+  "My friend's beach wedding in Goa this Saturday, budget ₹5,000",
+  "Final-round interview at a fintech in Bengaluru on Monday",
+  "Weekend trip to Shimla, lots of walking",
+  "Diwali puja at my in-laws' in Delhi, nothing too loud",
+];
+
+// ---------- navigation ----------
+function go(id) {
+  $$(".view").forEach((v) => v.toggleAttribute("data-active", v.id === id));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  history.replaceState(null, "", id === "v-who" ? "/" : `#${id.slice(2)}`);
+}
+$$("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
+
+async function api(path, body, opts = {}) {
+  const r = await fetch(path, body === undefined ? opts : { method: "POST", headers: { "content-type": "application/json", ...(opts.headers || {}) }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, ...d };
+}
+
+// ---------- 1. who ----------
+async function init() {
+  S.cfg = await api("/api/config");
+  for (const i of S.cfg.catalog) S.items.set(i.id, i);
+  for (const c of Object.values(S.cfg.closets)) for (const i of c.items) S.items.set(i.id, i);
+  const list = $("#who-list");
+  for (const [key, c] of Object.entries(S.cfg.closets)) {
+    const b = document.createElement("button");
+    b.className = "who-card card";
+    b.innerHTML = `<img src="/m/${c.model}.jpg" alt="" loading="lazy"><span><strong>${c.model[0].toUpperCase() + c.model.slice(1)}</strong><small>Demo model · ${c.items.length} pieces in closet</small></span>`;
+    b.addEventListener("click", () => choose({ demo: c.model }, `/m/${c.model}.jpg`, key));
+    list.append(b);
+  }
+  $("#chips").append(...EXAMPLES.map((t) => {
+    const c = document.createElement("button"); c.type = "button"; c.className = "chip"; c.textContent = t;
+    c.addEventListener("click", () => { $("#occasion").value = t; $("#occasion").focus(); });
+    return c;
+  }));
+}
+
+function choose(person, src, closetKey) {
+  S.person = person; S.personSrc = src; S.closetKey = closetKey;
+  $("#me-strip").innerHTML = `<img src="${src}" alt=""><span>${"demo" in person ? `Dressing <strong>${person.demo[0].toUpperCase() + person.demo.slice(1)}</strong> (demo model)` : "Dressing <strong>you</strong>"} · ${S.cfg.closets[closetKey].label.replace(/^\w+'s/, "closet:")}</span>`;
+  renderCloset();
+  api("/api/warm", { person }); // free upload now, so the first try-on starts faster
+  go("v-occasion");
+}
+
+function renderCloset() {
+  const c = S.cfg.closets[S.closetKey];
+  $("#closet-count").textContent = `· ${c.items.length} pieces`;
+  $("#closet-grid").innerHTML = c.items.map((i) => `<figure><img src="${i.img}" alt="" loading="lazy"><figcaption>${i.title}</figcaption></figure>`).join("");
+}
+
+// own photo flow
+const fileIn = $("#photo");
+fileIn.addEventListener("click", () => warmUp());
+fileIn.addEventListener("change", async () => {
+  const f = fileIn.files?.[0];
+  if (!f) return;
+  $("#consent").hidden = false;
+  $("#gate").hidden = false;
+  $("#gate-checks").innerHTML = `<li class="pending">Checking your photo on this device…</li>`;
+  $("#gate-use").disabled = true;
+  const res = await checkPhoto(f);
+  S.gate = res;
+  const url = URL.createObjectURL(res.blob);
+  $("#gate-img").src = url;
+  $("#gate-img").onload = () => drawPose(res.pose);
+  $("#gate-checks").innerHTML = res.checks.map((c) => `<li class="${c.pass ? "pass" : "fail"}"><b>${c.pass ? "✓" : "!"}</b> ${c.label}${c.pass ? "" : `<small>${c.tip}</small>`}</li>`).join("");
+  updateGateButton();
+});
+$("#consent-box").addEventListener("change", updateGateButton);
+function updateGateButton() { $("#gate-use").disabled = !(S.gate?.ok && $("#consent-box").checked); }
+$("#gate-retry").addEventListener("click", () => { fileIn.value = ""; fileIn.click(); });
+
+function drawPose(p) {
+  const img = $("#gate-img"), c = $("#gate-pose");
+  c.width = img.clientWidth; c.height = img.clientHeight;
+  const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height);
+  if (!p) return;
+  const E = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [24, 26], [26, 28]];
+  g.strokeStyle = "#c4552d"; g.lineWidth = 3; g.lineCap = "round";
+  for (const [a, b] of E) { g.beginPath(); g.moveTo(p[a].x * c.width, p[a].y * c.height); g.lineTo(p[b].x * c.width, p[b].y * c.height); g.stroke(); }
+}
+
+$("#gate-use").addEventListener("click", async () => {
+  const btn = $("#gate-use"); btn.disabled = true; btn.textContent = "Uploading…";
+  const r = await fetch("/api/photo", { method: "POST", headers: { "content-type": "image/jpeg", "x-consent": "adult-self" }, body: S.gate.blob });
+  const d = await r.json().catch(() => ({}));
+  btn.textContent = "Use this photo";
+  if (!r.ok) { toast(d.title ? `${d.title}. ${d.fix}` : "Upload failed, please try again."); btn.disabled = false; return; }
+  const fit = $("input[name=fit]:checked").value;
+  const closetKey = Object.entries(S.cfg.closets).find(([, c]) => c.wears.includes(fit))?.[0] ?? Object.keys(S.cfg.closets)[0];
+  localStorageSafe("photo", d.photo);
+  $("#forget").hidden = false;
+  choose({ photo: d.photo }, URL.createObjectURL(S.gate.blob), closetKey);
+});
+
+$("#forget").addEventListener("click", async () => {
+  const photo = "photo" in (S.person || {}) ? S.person.photo : localStorageSafe("photo");
+  await api("/api/forget", { photo, steps: S.steps.map((s) => s.key).filter(Boolean) });
+  localStorageSafe("photo", null);
+  $("#forget").hidden = true;
+  toast("Your photo and its try-ons were deleted.");
+  if (S.person && "photo" in S.person) { S.person = null; go("v-who"); }
+});
+
+// ---------- 2 + 3. plan ----------
+const STEP_LABEL = { understand: "Reading your brief", weather: "Checking the forecast", closet: "Looking through your closet", shortlist: "Scoring every outfit", choose: "Choosing three looks" };
+
+$("#occasion-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const occasion = $("#occasion").value.trim();
+  if (occasion.length < 4) return;
+  go("v-looks");
+  $("#looks").innerHTML = ""; $("#brief").innerHTML = "";
+  const tr = $("#trace");
+  tr.innerHTML = Object.entries(STEP_LABEL).map(([k, v]) => `<li data-k="${k}"><span class="dot"></span>${v}<small></small></li>`).join("");
+  let i = 0;
+  const ticker = setInterval(() => { const li = tr.children[i]; if (li && i < tr.children.length - 1) { li.classList.add("run"); i++; } }, 700);
+  tr.children[0].classList.add("run");
+  const r = await api("/api/plan", { occasion, closet: S.closetKey });
+  clearInterval(ticker);
+  if (!r.ok) { tr.innerHTML = `<li class="fail">${r.error || "Couldn't plan right now, please try again."}</li>`; return; }
+  S.plan = r;
+  for (const t of r.trace) {
+    const li = tr.querySelector(`[data-k="${t.step}"]`);
+    if (li) { li.className = "done"; li.querySelector("small").textContent = `${t.detail.replace(/^(groq|gemini): /, "")}${t.ms ? ` · ${(t.ms / 1000).toFixed(1)} s` : ""}`; }
+  }
+  const total = r.trace.find((t) => t.step === "total");
+  const b = r.brief;
+  $("#brief").innerHTML = `<p class="kicker">Your brief</p><h2>${esc(occasion)}</h2>
+    <div class="tags">${b.dressCode ? `<span>${esc(b.dressCode)}</span>` : ""}${r.weather ? `<span>${r.weather.tMin}–${r.weather.tMax}°C in ${esc(r.weather.place.split(",")[0])}${r.weather.rainChance >= 40 ? ` · ${r.weather.rainChance}% rain` : ""}</span>` : ""}${b.budget ? `<span>New pieces under ${inr(b.budget)}</span>` : ""}<span>Planned in ${(total.ms / 1000).toFixed(1)} s</span></div>`;
+  renderLooks(r.looks);
+});
+
+function renderLooks(looks) {
+  const box = $("#looks"); box.innerHTML = "";
+  api("/api/warm", { person: S.person, garments: looks[0]?.items ?? [] }); // free uploads; the likely first try-on starts sooner
+  looks.forEach((l, n) => {
+    const el = $("#t-look").content.firstElementChild.cloneNode(true);
+    el.querySelector(".collage").innerHTML = l.items.map((id) => { const i = S.items.get(id); return `<figure class="${i.source}"><img src="${i.img}" alt="${esc(i.title)}" loading="lazy"><figcaption>${i.source === "closet" ? "Yours" : inr(i.price)}</figcaption></figure>`; }).join("");
+    el.querySelector("h3").textContent = `${n + 1}. ${l.name}`;
+    el.querySelector(".why").textContent = l.why;
+    el.querySelector(".note").textContent = l.note ? `Tip: ${l.note}` : "";
+    el.querySelector(".cost").innerHTML = l.buy.length ? `Buy ${l.buy.length} piece${l.buy.length > 1 ? "s" : ""} · <strong>${inr(l.total)}</strong>` : `<strong>All from your closet</strong>`;
+    el.querySelector(".see").addEventListener("click", () => fit(l));
+    box.append(el);
+  });
+}
+
+// ---------- 4. fitting room: chained, progressive try-on ----------
+async function fit(look) {
+  S.look = { ...look, items: [...look.items] };
+  go("v-fit");
+  $("#fit-title").textContent = look.name;
+  await renderChain(0);
+}
+
+function personRefFor(stepIdx) { return stepIdx === 0 ? S.person : { step: S.steps[stepIdx - 1].key }; }
+function srcFor(stepIdx) { return stepIdx < 0 ? S.personSrc : `/r/${S.steps[stepIdx].key}.jpg`; }
+
+async function renderChain(from) {
+  const run = ++S.run;
+  const ids = S.look.items;
+  S.steps = S.steps.slice(0, from);
+  $("#stage-base").src = S.personSrc;
+  showStage(from === 0 ? S.personSrc : srcFor(from - 1));
+  $("#compare").hidden = true; $("#download").hidden = true; $("#share").hidden = true;
+  renderLayers();
+  renderBuy();
+  for (let i = from; i < ids.length; i++) {
+    if (run !== S.run) return;
+    const item = S.items.get(ids[i]);
+    const st = { id: item.id, state: "start", t0: performance.now() };
+    S.steps[i] = st; renderLayers();
+    setProgress(`Putting on the ${item.title.toLowerCase()}…`, i, ids.length);
+    let r = await api("/api/step", { person: personRefFor(i), garment: item.id });
+    st.key = r.key;
+    while (r.status === "pending" && run === S.run) {
+      st.state = "pending"; renderLayers();
+      await sleep(2500);
+      r = await api(`/api/step/${st.key}`);
+    }
+    if (run !== S.run) return;
+    if (r.status !== "success") {
+      st.state = "failed"; st.err = r.title ? `${r.title}. ${r.fix || ""}` : (r.message || "Try-on failed.");
+      renderLayers(); setProgress("", ids.length, ids.length);
+      return;
+    }
+    st.state = "done"; st.cached = !!r.cached; st.ms = r.cached ? 0 : (r.ms ?? performance.now() - st.t0); st.wall = performance.now() - st.t0;
+    renderLayers();
+    const src = srcFor(i);
+    await preload(src);
+    showStage(src);
+    fidelity(i === 0 ? S.personSrc : srcFor(i - 1), src, item.img).then((f) => { st.fid = f; renderLayers(); }).catch(() => {});
+  }
+  setProgress("", ids.length, ids.length);
+  const final = srcFor(ids.length - 1);
+  $("#download").href = final; $("#download").hidden = false;
+  $("#compare").hidden = false; $("#compare").value = 100; compare();
+  if (navigator.share) $("#share").hidden = false;
+}
+
+function preload(src) { return new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }); }
+function showStage(src) { const img = $("#stage-img"); img.classList.remove("in"); void img.offsetWidth; img.src = src; img.classList.add("in"); }
+function setProgress(text, i, n) { $("#stage-progress").innerHTML = text ? `<span>${text}</span><i style="width:${Math.round((i / n) * 100)}%"></i>` : ""; }
+
+function renderLayers() {
+  const ids = S.look.items;
+  $("#layers").innerHTML = ids.map((id, i) => {
+    const it = S.items.get(id), st = S.steps[i];
+    const status = !st ? `<span class="muted">waiting</span>` : st.state === "done" ? `<span class="ok">${st.cached ? "instant (saved)" : `${(st.wall / 1000).toFixed(1)} s`}</span>`
+      : st.state === "failed" ? `<span class="bad">${esc(st.err)}</span>` : `<span class="spin">rendering…</span>`;
+    const fid = st?.fid ? `<span class="fid" title="How close the rendered colour is to the product photo"><i style="background:${labToHex(st.fid.garment)}"></i><i style="background:${labToHex(st.fid.rendered)}"></i>colour ${st.fid.score}%</span>` : "";
+    return `<li class="${st?.state || ""}"><img src="${it.img}" alt=""><div><strong>${esc(it.title)}</strong><small>${it.source === "closet" ? "Yours" : inr(it.price)} · layer ${i + 1}</small>${status}${fid}</div><button class="ghost small swap" data-i="${i}">Swap</button></li>`;
+  }).join("");
+  $$("#layers .swap").forEach((b) => b.addEventListener("click", () => swapMenu(Number(b.dataset.i), b)));
+}
+
+function swapMenu(i, anchor) {
+  const cur = S.items.get(S.look.items[i]);
+  const wears = S.cfg.closets[S.closetKey].wears;
+  const closetIds = new Set(S.cfg.closets[S.closetKey].items.map((x) => x.id));
+  const alts = [...S.items.values()].filter((x) => x.kind === cur.kind && x.id !== cur.id && wears.includes(x.fit) && (x.source === "shop" || closetIds.has(x.id)));
+  document.querySelector(".swap-menu")?.remove();
+  const m = document.createElement("div"); m.className = "swap-menu card";
+  m.innerHTML = `<p>Swap the ${esc(cur.title.toLowerCase())} for…</p>` + alts.map((a) => `<button data-id="${a.id}"><img src="${a.img}" alt=""><span>${esc(a.title)}<small>${a.source === "closet" ? "Yours" : inr(a.price)}</small></span></button>`).join("");
+  anchor.closest("li").after(m);
+  $$("button", m).forEach((b) => b.addEventListener("click", () => {
+    S.look.items[i] = b.dataset.id; m.remove();
+    renderChain(i); // earlier layers are reused, so only the changed layer onward is re-rendered
+  }));
+}
+
+function renderBuy() {
+  const buy = S.look.items.map((id) => S.items.get(id)).filter((i) => i.source === "shop");
+  const own = S.look.items.length - buy.length;
+  $("#buy").innerHTML = buy.length
+    ? `<p><strong>You own ${own} of ${S.look.items.length}.</strong> Buy only: ${buy.map((i) => `${esc(i.title)} (${inr(i.price)})`).join(", ")} · total <strong>${inr(buy.reduce((a, i) => a + i.price, 0))}</strong></p>`
+    : `<p><strong>Nothing to buy.</strong> This whole look is already in your closet.</p>`;
+}
+
+function compare() {
+  const v = Number($("#compare").value);
+  $("#stage-img").style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+}
+$("#compare").addEventListener("input", compare);
+$("#share").addEventListener("click", async () => {
+  try {
+    const blob = await (await fetch($("#download").href)).blob();
+    await navigator.share({ files: [new File([blob], "dresscode-look.jpg", { type: blob.type })], title: "My Dresscode look" });
+  } catch { /* cancelled */ }
+});
+
+// ---------- utils ----------
+function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4200); }
+function localStorageSafe(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { return null; } }
+if (localStorageSafe("photo")) $("#forget").hidden = false;
+
+init().catch(() => toast("Couldn't load. Please refresh."));
