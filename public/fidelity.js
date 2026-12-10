@@ -1,7 +1,7 @@
 // Colour fidelity: did the try-on keep the garment's colour?
 // 1. Garment's dominant colour = median Lab of non-background pixels of the product photo.
 // 2. Rendered garment region = pixels that changed between the previous layer and this layer.
-// 3. Score = 100 - CIEDE2000-ish distance (simplified CIE94) between the two medians, clamped to 0..100.
+// 3. Score = 100 - 2.2 x CIE94 (textile weights, kL=2) between the product colour and the closest major colour cluster of the change.
 // It's a check, not a guarantee: we show it so the shopper (and the store) can trust or question a render.
 
 const W = 192;
@@ -28,10 +28,10 @@ function toLab(r, g, b) {
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)] ?? 0; };
 function medianLab(labs) { return [0, 1, 2].map((k) => median(labs.map((l) => l[k]))); }
 
-function dE94([L1, a1, b1], [L2, a2, b2]) {
+function dE94([L1, a1, b1], [L2, a2, b2], kL = 1) {
   const C1 = Math.hypot(a1, b1), C2 = Math.hypot(a2, b2), dL = L1 - L2, dC = C1 - C2;
   const dH2 = Math.max(0, (a1 - a2) ** 2 + (b1 - b2) ** 2 - dC * dC);
-  return Math.sqrt((dL) ** 2 + (dC / (1 + 0.045 * C1)) ** 2 + dH2 / (1 + 0.015 * C1) ** 2);
+  return Math.sqrt((dL / kL) ** 2 + (dC / (1 + 0.045 * C1)) ** 2 + dH2 / (1 + 0.015 * C1) ** 2);
 }
 
 export function garmentColour(img) {
@@ -63,8 +63,13 @@ export async function fidelity(prevSrc, nextSrc, garmentSrc) {
   const g = garmentColour(gar);
   const changedPct = changed.length / (B.d.length / 4);
   if (!g || changedPct < 0.01) return null;
-  const rendered = medianLab(changed);
-  const score = Math.max(0, Math.min(100, Math.round(100 - 2.2 * dE94(g, rendered))));
+  // The changed region also holds skin, shadows and bits of other layers, so split it into 3 colour clusters and judge the
+  // cluster closest to the product colour, provided it is a real share (>=20%) of the change, not a few stray pixels.
+  const cl = kmeans(changed, 3).filter((c) => c.share >= 0.2);
+  const best = cl.sort((a, b) => dE94(g, a.c, 2) - dE94(g, b.c, 2))[0];
+  const rendered = best ? best.c : medianLab(changed);
+  // CIE94 with the textile lightness weight (kL = 2): studio light vs on-body shading shifts lightness more than hue
+  const score = Math.max(0, Math.min(100, Math.round(100 - 2.2 * dE94(g, rendered, 2))));
   return { score, changedPct: Math.round(changedPct * 100), rendered, garment: g };
 }
 
@@ -75,4 +80,22 @@ export function labToHex([L, a, b]) {
   const g = (c) => Math.round(255 * Math.min(1, Math.max(0, c > 0.0031308 ? 1.055 * c ** (1 / 2.4) - 0.055 : 12.92 * c)));
   const r = g(X * 3.2406 + Y * -1.5372 + Z * -0.4986), gg = g(X * -0.9689 + Y * 1.8758 + Z * 0.0415), b2 = g(X * 0.0557 + Y * -0.204 + Z * 1.057);
   return "#" + [r, gg, b2].map((v) => v.toString(16).padStart(2, "0")).join("");
+}
+
+function kmeans(pts, k, iters = 8) {
+  if (pts.length < k) return [{ c: medianLab(pts), share: 1 }];
+  let cs = [0, 1, 2].slice(0, k).map((i) => pts[Math.floor(((i + 0.5) / k) * pts.length)]);
+  // seed spread by lightness for stability
+  const sorted = [...pts].sort((a, b) => a[0] - b[0]);
+  cs = Array.from({ length: k }, (_, i) => sorted[Math.floor(((i + 0.5) / k) * sorted.length)]);
+  let assign = new Array(pts.length).fill(0);
+  for (let it = 0; it < iters; it++) {
+    for (let i = 0; i < pts.length; i++) {
+      let bi = 0, bd = Infinity;
+      for (let j = 0; j < k; j++) { const d = (pts[i][0] - cs[j][0]) ** 2 + (pts[i][1] - cs[j][1]) ** 2 + (pts[i][2] - cs[j][2]) ** 2; if (d < bd) { bd = d; bi = j; } }
+      assign[i] = bi;
+    }
+    cs = cs.map((c, j) => { const m = pts.filter((_, i) => assign[i] === j); return m.length ? medianLab(m) : c; });
+  }
+  return cs.map((c, j) => ({ c, share: assign.filter((a) => a === j).length / pts.length }));
 }

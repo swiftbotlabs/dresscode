@@ -225,7 +225,7 @@ export default {
     try {
       if (p === "/api/config" && req.method === "GET") {
         const used = Number((await env.CACHE.get(`budget:${today()}`)) ?? 0);
-        return json({ closets: Object.fromEntries(Object.entries(CLOSETS).map(([k, c]) => [k, { label: c.label, model: c.model, items: c.items }])),
+        return json({ closets: Object.fromEntries(Object.entries(CLOSETS).map(([k, c]) => [k, { label: c.label, model: c.model, wears: c.wears, items: c.items }])),
           catalog: CATALOG, liveLeftToday: Math.max(0, Number(env.DAILY_CREDIT_CAP ?? "10") - used) });
       }
       if (p === "/api/plan" && req.method === "POST") {

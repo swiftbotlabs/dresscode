@@ -6,6 +6,7 @@ let ok = 0; const t = async (name, fn) => { await fn(); ok++; console.log("ok", 
 await t("config lists closets and catalog", async () => {
   const c = await j("/api/config");
   assert.ok(c.catalog.length >= 10 && c.closets.mira && c.closets.dev);
+  for (const k of Object.keys(c.closets)) assert.ok(Array.isArray(c.closets[k].wears), `${k} wears missing (swap menu + own-photo flow need it)`);
 });
 await t("plan without LLM keys still gives 3 valid looks", async () => {
   const p = await j("/api/plan", { occasion: "office meeting on Monday", closet: "dev" });
