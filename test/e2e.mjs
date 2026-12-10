@@ -51,6 +51,26 @@ await t("photo upload needs consent header and a real image", async () => {
   const { photo } = await r.json();
   const f = await j("/api/forget", { photo }); assert.ok(f.deleted >= 2);
 });
+await t("add a piece you own -> planned and tried on", async () => {
+  const jpg = await (await fetch(`${W}/g/s-kurta.jpg`)).arrayBuffer();
+  let r = await fetch(`${W}/api/closet/item`, { method: "POST", body: jpg, headers: { "x-kind": "top", "x-title": encodeURIComponent("Mustard kurta <b>"), "x-color": "#e0b147" } });
+  assert.equal(r.status, 200); const { item } = await r.json();
+  assert.match(item.id, /^u-[a-f0-9]{16}$/); assert.ok(!item.title.includes("<"));
+  assert.equal((await fetch(`${W}${item.img}`)).status, 200);
+  const p = await j("/api/plan", { occasion: "Diwali puja at home", closet: "mira", mine: [item.id, "u-bogus"] });
+  assert.equal(p.mine.length, 1);
+  const bad = await fetch(`${W}/api/closet/item`, { method: "POST", body: jpg, headers: { "x-kind": "hat", "x-title": "x", "x-color": "#000000" } });
+  assert.equal(bad.status, 400);
+  const f = await j("/api/forget", { mine: [item.id] }); assert.equal(f.deleted, 2);
+  assert.equal((await fetch(`${W}${item.img}`)).status, 404);
+});
+await t("store entry: complete the look includes the product + owned pieces", async () => {
+  const r = await j("/api/complete", { closet: "dev", product: "s-navy-blazer" });
+  assert.ok(r.looks.length >= 1);
+  for (const l of r.looks) { assert.ok(l.items.includes("s-navy-blazer")); assert.equal(l.buy.length, 1); }
+  assert.equal((await j("/api/complete", { closet: "dev", product: "c-dev-chinos" })).s, 400);
+  assert.equal((await fetch(`${W}/shop.html`)).status, 200);
+});
 await t("key never reaches the browser", async () => {
   for (const p of ["/", "/app.js", "/api/config"]) assert.ok(!(await (await fetch(W + p)).text()).includes("clothsy_test_"), p);
 });

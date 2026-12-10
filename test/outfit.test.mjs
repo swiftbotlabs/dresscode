@@ -101,3 +101,10 @@ test("indoor interview on a hot day keeps a jacket option; beach wedding doesn't
   const hot = { occasion: "job interview in Bengaluru", formality: 4, tempC: 33, rain: false, budget: null };
   assert.ok(O.fallbackPlan(dev, hot, 3, 2).some((l) => l.items.some((id) => by2[id].kind === "outer")), "no jacket for interview");
 });
+
+test("long tunic tops render before the trousers (measured Clothsy behaviour)", () => {
+  const o = O.layerOrder([by["s-navy-blazer"], by["s-kurta"], by["s-cream-trousers"]]).map((i) => i.id);
+  assert.deepEqual(o, ["s-kurta", "s-cream-trousers", "s-navy-blazer"]);
+  const u = O.layerOrder([{ id: "u-1", kind: "bottom", title: "Jeans" }, { id: "u-2", kind: "top", title: "Block-print kurti" }]).map((i) => i.id);
+  assert.deepEqual(u, ["u-2", "u-1"]);
+});

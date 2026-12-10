@@ -1,5 +1,5 @@
-import { checkPhoto, warmUp } from "./gate.js";
-import { fidelity, labToHex } from "./fidelity.js";
+import { checkPhoto, warmUp, normalise } from "./gate.js";
+import { fidelity, labToHex, garmentColour } from "./fidelity.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -12,6 +12,8 @@ const S = {
   personSrc: null,    // url to show
   closetKey: null,
   plan: null, look: null, steps: [], run: 0,
+  mine: [],           // pieces the user photographed (kept 24 h on the server)
+  product: new URLSearchParams(location.search).get("product"), // arrived from a store's "Complete the look on me" button
 };
 
 const EXAMPLES = [
@@ -38,6 +40,11 @@ async function api(path, body, opts = {}) {
 // ---------- 1. who ----------
 async function init() {
   S.cfg = await api("/api/config");
+  if (S.product && !S.cfg.catalog.some((i) => i.id === S.product)) S.product = null;
+  if (S.product) {
+    const pr = S.cfg.catalog.find((i) => i.id === S.product);
+    $("#v-who .lede").innerHTML = `You're trying the <strong>${esc(pr.title)}</strong> (${inr(pr.price)}). Pick who's getting dressed and we'll pair it with what's already in the closet.`;
+  }
   for (const i of S.cfg.catalog) S.items.set(i.id, i);
   for (const c of Object.values(S.cfg.closets)) for (const i of c.items) S.items.set(i.id, i);
   const list = $("#who-list");
@@ -57,17 +64,44 @@ async function init() {
 
 function choose(person, src, closetKey) {
   S.person = person; S.personSrc = src; S.closetKey = closetKey;
-  $("#me-strip").innerHTML = `<img src="${src}" alt=""><span>${"demo" in person ? `Dressing <strong>${person.demo[0].toUpperCase() + person.demo.slice(1)}</strong> (demo model)` : "Dressing <strong>you</strong>"} · ${S.cfg.closets[closetKey].label.replace(/^\w+'s/, "closet:")}</span>`;
+  $("#me-strip").innerHTML = `<img src="${src}" alt=""><span>${"demo" in person ? `Dressing <strong>${person.demo[0].toUpperCase() + person.demo.slice(1)}</strong> (demo model)` : "Dressing <strong>you</strong>"} · ${"demo" in person ? S.cfg.closets[closetKey].label : `using ${S.cfg.closets[closetKey].label} as a sample closet`}</span>`;
   renderCloset();
   api("/api/warm", { person }); // free upload now, so the first try-on starts faster
+  if (S.product) return completeLook();
   go("v-occasion");
 }
 
 function renderCloset() {
   const c = S.cfg.closets[S.closetKey];
-  $("#closet-count").textContent = `· ${c.items.length} pieces`;
-  $("#closet-grid").innerHTML = c.items.map((i) => `<figure><img src="${i.img}" alt="" loading="lazy"><figcaption>${i.title}</figcaption></figure>`).join("");
+  const all = [...S.mine, ...c.items];
+  $("#closet-count").textContent = `· ${all.length} pieces${S.mine.length ? ` (${S.mine.length} added by you)` : ""}`;
+  $("#closet-grid").innerHTML = all.map((i) => `<figure class="${i.id.startsWith("u-") ? "mine" : ""}"><img src="${i.img}" alt="" loading="lazy"><figcaption>${esc(i.title)}</figcaption></figure>`).join("");
 }
+
+// add a piece you own: normalise + measure colour on the phone, store 24 h on the server
+let pieceBlob = null;
+$("#piece-file").addEventListener("change", async () => {
+  const f = $("#piece-file").files?.[0]; if (!f) return;
+  const { blob } = await normalise(f, 1200);
+  pieceBlob = blob;
+  $("#piece-img").src = URL.createObjectURL(blob);
+  $("#piece-form").hidden = false; $("#piece-title").focus();
+});
+$("#piece-save").addEventListener("click", async () => {
+  const title = $("#piece-title").value.trim();
+  if (!pieceBlob || title.length < 2) { $("#piece-title").focus(); return; }
+  const img = $("#piece-img");
+  if (!img.complete) await new Promise((r) => (img.onload = r));
+  const lab = garmentColour(img);
+  const r = await fetch("/api/closet/item", { method: "POST", body: pieceBlob, headers: { "content-type": "image/jpeg",
+    "x-kind": $("input[name=kind]:checked").value, "x-title": encodeURIComponent(title), "x-color": lab ? labToHex(lab) : "#888888", "x-color-name": "your" } });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { toast(d.title || d.error || "Couldn't add that piece."); return; }
+  S.mine.unshift(d.item); S.items.set(d.item.id, d.item);
+  d.item.addedAt = Date.now(); localStorageSafe("mine", JSON.stringify(S.mine));
+  pieceBlob = null; $("#piece-form").hidden = true; $("#piece-title").value = ""; $("#piece-file").value = "";
+  renderCloset(); toast(`Added: ${title}. It's in your closet for 24 hours.`);
+});
 
 // own photo flow
 const fileIn = $("#photo");
@@ -116,7 +150,8 @@ $("#gate-use").addEventListener("click", async () => {
 
 $("#forget").addEventListener("click", async () => {
   const photo = "photo" in (S.person || {}) ? S.person.photo : localStorageSafe("photo");
-  await api("/api/forget", { photo, steps: S.steps.map((s) => s.key).filter(Boolean) });
+  await api("/api/forget", { photo, steps: S.steps.map((s) => s.key).filter(Boolean), mine: S.mine.map((i) => i.id) });
+  S.mine = []; localStorageSafe("mine", null); if (S.closetKey) renderCloset();
   localStorageSafe("photo", null);
   $("#forget").hidden = true;
   toast("Your photo and its try-ons were deleted.");
@@ -137,10 +172,11 @@ $("#occasion-form").addEventListener("submit", async (e) => {
   let i = 0;
   const ticker = setInterval(() => { const li = tr.children[i]; if (li && i < tr.children.length - 1) { li.classList.add("run"); i++; } }, 700);
   tr.children[0].classList.add("run");
-  const r = await api("/api/plan", { occasion, closet: S.closetKey });
+  const r = await api("/api/plan", { occasion, closet: S.closetKey, mine: S.mine.map((i) => i.id) });
   clearInterval(ticker);
   if (!r.ok) { tr.innerHTML = `<li class="fail">${r.error || "Couldn't plan right now, please try again."}</li>`; return; }
   S.plan = r;
+  for (const i of r.mine || []) S.items.set(i.id, i);
   for (const t of r.trace) {
     const li = tr.querySelector(`[data-k="${t.step}"]`);
     if (li) { li.className = "done"; li.querySelector("small").textContent = `${t.detail.replace(/^(groq|gemini): /, "")}${t.ms ? ` · ${(t.ms / 1000).toFixed(1)} s` : ""}`; }
@@ -151,6 +187,20 @@ $("#occasion-form").addEventListener("submit", async (e) => {
     <div class="tags">${b.dressCode ? `<span>${esc(b.dressCode)}</span>` : ""}${r.weather ? `<span>${r.weather.tMin}–${r.weather.tMax}°C in ${esc(r.weather.place.split(",")[0])}${r.weather.rainChance >= 40 ? ` · ${r.weather.rainChance}% rain` : ""}</span>` : ""}${b.budget ? `<span>New pieces under ${inr(b.budget)}</span>` : ""}<span>Planned in ${(total.ms / 1000).toFixed(1)} s</span></div>`;
   renderLooks(r.looks);
 });
+
+// store entry point: the product the shopper was looking at + their closet
+async function completeLook() {
+  go("v-looks");
+  $("#trace").innerHTML = `<li class="run"><span class="dot"></span>Pairing it with your closet</li>`;
+  $("#looks").innerHTML = "";
+  const r = await api("/api/complete", { closet: S.closetKey, product: S.product, mine: S.mine.map((i) => i.id) });
+  if (!r.ok) { $("#trace").innerHTML = `<li class="fail">That product isn't available for try-on.</li>`; return; }
+  for (const i of r.mine || []) S.items.set(i.id, i);
+  $("#trace").innerHTML = "";
+  $("#brief").innerHTML = `<p class="kicker">From the store</p><h2>Complete the look: ${esc(r.product.title)}</h2>
+    <div class="tags"><span>${inr(r.product.price)}</span><span>Paired with ${S.cfg.closets[S.closetKey].items.length + S.mine.length} pieces you own</span></div>`;
+  renderLooks(r.looks);
+}
 
 function renderLooks(looks) {
   const box = $("#looks"); box.innerHTML = "";
@@ -240,7 +290,8 @@ function swapMenu(i, anchor) {
   const cur = S.items.get(S.look.items[i]);
   const wears = S.cfg.closets[S.closetKey].wears;
   const closetIds = new Set(S.cfg.closets[S.closetKey].items.map((x) => x.id));
-  const alts = [...S.items.values()].filter((x) => x.kind === cur.kind && x.id !== cur.id && wears.includes(x.fit) && (x.source === "shop" || closetIds.has(x.id)));
+  S.mine.forEach((x) => closetIds.add(x.id));
+  const alts = [...S.items.values()].filter((x) => x.kind === cur.kind && x.id !== cur.id && (wears.includes(x.fit) || x.id.startsWith("u-")) && (x.source === "shop" || closetIds.has(x.id)));
   document.querySelector(".swap-menu")?.remove();
   const m = document.createElement("div"); m.className = "swap-menu card";
   m.innerHTML = `<p>Swap the ${esc(cur.title.toLowerCase())} for…</p>` + alts.map((a) => `<button data-id="${a.id}"><img src="${a.img}" alt=""><span>${esc(a.title)}<small>${a.source === "closet" ? "Yours" : inr(a.price)}</small></span></button>`).join("");
@@ -276,5 +327,6 @@ function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4200); }
 function localStorageSafe(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { return null; } }
 if (localStorageSafe("photo")) $("#forget").hidden = false;
+try { S.mine = JSON.parse(localStorageSafe("mine") || "[]").filter((i) => Date.now() - (i.addedAt || 0) < 23 * 3600e3); S.mine.forEach((i) => S.items.set(i.id, i)); } catch { S.mine = []; }
 
 init().catch(() => toast("Couldn't load. Please refresh."));

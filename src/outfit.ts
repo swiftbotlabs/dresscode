@@ -16,6 +16,7 @@ export interface Item {
   img: string;            // path under /g/
   fit: "womens" | "mens" | "unisex";
   v?: string;             // image content version (cache key)
+  long?: boolean;         // hip-covering top (kurta, tunic): rendered before the bottom
 }
 
 export interface Look {
@@ -44,10 +45,17 @@ export interface Brief {
 }
 
 const RENDER_RANK: Record<Kind, number> = { bottom: 1, dress: 1, top: 2, outer: 3 };
+export const LONG_TOP = /kurta|kurti|tunic|longline|kameez/i;
+export const isLongTop = (i: Item) => i.kind === "top" && (i.long === true || LONG_TOP.test(i.title));
 
-/** Clothsy places one garment per call: render bottoms/dresses first, then tops, then outer layers. */
+/**
+ * Clothsy places one garment per call, so the order matters. Normally: bottoms/dresses, then tops, then outer layers.
+ * Measured exception (2026-12-10): a hip-covering tunic (kurta) placed over trousers is rendered as a dress and the trousers
+ * disappear; the same kurta rendered FIRST and trousers second keeps both. So long tops go before the bottom.
+ */
 export function layerOrder(items: Item[]): Item[] {
-  return [...items].sort((a, b) => RENDER_RANK[a.kind] - RENDER_RANK[b.kind]);
+  const rank = (i: Item) => (isLongTop(i) ? 0.5 : RENDER_RANK[i.kind]);
+  return [...items].sort((a, b) => rank(a) - rank(b));
 }
 
 export function validOutfit(items: Item[]): string | null {

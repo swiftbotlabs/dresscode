@@ -138,3 +138,13 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   .who { grid-template-columns: repeat(2, 220px); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.add-piece { margin-top: 10px; padding: 12px; }
+.add-btn { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+.add-btn small { color: var(--muted); }
+#piece-form { display: grid; gap: 10px; margin-top: 12px; }
+#piece-form[hidden] { display: none; }
+#piece-img { width: 120px; height: 120px; object-fit: contain; background: #fff; border-radius: 10px; border: 1px solid var(--line); }
+#piece-title { font: 16px var(--sans); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.kinds { margin-top: 0; }
+.closet-grid figure.mine { outline: 2px solid var(--accent); }

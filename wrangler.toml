@@ -5,11 +5,11 @@ compatibility_date = "2026-11-20"
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*", "/r/*"]
+run_worker_first = ["/api/*", "/r/*", "/u/*"]
 
 [[kv_namespaces]]
 binding = "CACHE"
-id = "dresscode-cache-local"
+id = "87ae686d39d34c6eb3302f6b4d3df11f"
 
 [vars]
 DAILY_CREDIT_CAP = "10"

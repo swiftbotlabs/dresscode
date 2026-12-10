@@ -102,7 +102,8 @@
   "img": "/g/s-kurta.jpg",
   "fit": "unisex",
   "real": true,
-  "v": "0f4de00c8e"
+  "v": "0f4de00c8e",
+  "long": true
  },
  {
   "id": "s-cream-trousers",

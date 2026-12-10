@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northlane store demo</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+  :root { --ink: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink: #f1f1f1; --muted: #a5a5a5; --line: #333; --bg: #121212; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+  .bar { display: flex; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 700; letter-spacing: .2em; }
+  .bar small { font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; gap: 24px; }
+  @media (min-width: 760px) { main { grid-template-columns: 1.1fr 1fr; } }
+  .photo { background: #f3f3f3; border-radius: 12px; overflow: hidden; } .photo img { width: 100%; display: block; }
+  h1 { font-size: 26px; margin: 0 0 4px; } .price { font-size: 20px; margin: 0 0 16px; }
+  .sizes { display: flex; gap: 8px; margin: 10px 0 18px; } .sizes span { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .bag { width: 100%; min-height: 48px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font-weight: 600; margin-bottom: 14px; }
+  .note { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; margin-top: 20px; }
+  code { display: block; white-space: pre-wrap; word-break: break-all; background: #f5f2ec; color: #1d1a17; padding: 10px; border-radius: 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="bar">NORTHLANE <small>Demo store: shows how a shop adds Dresscode</small></div>
+<main>
+  <div class="photo"><img src="/g/s-navy-blazer.jpg" alt="Unstructured blazer in navy"></div>
+  <div>
+    <h1>Unstructured blazer</h1>
+    <p class="price">₹4,499</p>
+    <p>Single-breasted, half-lined, in a soft wool blend that works over a shirt or a tee.</p>
+    <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+    <button class="bag" disabled title="Demo store">Add to bag</button>
+    <script src="/widget.js" data-product="s-navy-blazer" async></script>
+    <div class="note">
+      <p><strong>For stores:</strong> one line on the product page. The shopper sees this product on themselves, combined with clothes they
+      already own, before they buy. That is the question that decides whether it comes back.</p>
+      <code>&lt;script src="https://dresscode.swiftbotlab.workers.dev/widget.js" data-product="s-navy-blazer" async&gt;&lt;/script&gt;</code>
+    </div>
+  </div>
+</main>
+</body>
+</html>

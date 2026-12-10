@@ -1,7 +1,7 @@
 // Dresscode Worker: stylist agent + chained Clothsy try-ons, with a content-addressed result cache and a credit guard.
 import { Clothsy, ClothsyError, humanError } from "./clothsy";
 import { plan } from "./agent";
-import { Item } from "./outfit";
+import { Item, fallbackPlan } from "./outfit";
 import catalogJson from "./data/catalog.json";
 import closetsJson from "./data/closets.json";
 
@@ -36,6 +36,43 @@ const isJpegOrPng = (b: Uint8Array) => (b[0] === 0xff && b[1] === 0xd8) || (b[0]
 const KEY_RE = /^[a-f0-9]{64}$/;
 
 function client(env: Env) { return new Clothsy({ apiKey: env.CLOTHSY_API_KEY, base: env.CLOTHSY_BASE }); }
+
+// ---- garments: catalog/closet items, or pieces the user photographed ("u-" ids, 24 h in KV) ------------------------------
+async function getItem(env: Env, id: string): Promise<Item | null> {
+  if (ALL.has(id)) return ALL.get(id)!;
+  if (!/^u-[a-f0-9]{16}$/.test(id)) return null;
+  return await env.CACHE.get(`uitem:${id}`, "json") as Item | null;
+}
+
+async function itemBytes(env: Env, req: Request, g: Item): Promise<{ bytes: ArrayBuffer; type: "image/jpeg" | "image/png" } | null> {
+  if (g.id.startsWith("u-")) {
+    const b = await env.CACHE.get(`uimg:${g.id}`, "arrayBuffer");
+    return b ? { bytes: b, type: new Uint8Array(b)[0] === 0x89 ? "image/png" : "image/jpeg" } : null;
+  }
+  const r = await env.ASSETS.fetch(new URL(g.img, req.url));
+  return r.ok ? { bytes: await r.arrayBuffer(), type: g.img.endsWith(".png") ? "image/png" : "image/jpeg" } : null;
+}
+
+const KIND_WORDS: [RegExp, number, number][] = [ // formality, warmth guesses from the user's own words
+  [/tux|gown|sherwani|lehenga|saree|sari/i, 5, 2], [/blazer|suit|waistcoat/i, 4, 3], [/coat|trench|parka|puffer/i, 3, 5],
+  [/sweater|jumper|cardigan|hoodie|fleece/i, 2, 4], [/kurta|kurti|blouse|shirt|polo|chinos|trousers|skirt/i, 3, 2],
+  [/jacket|denim jacket|overshirt/i, 2, 3], [/jeans/i, 2, 3], [/tee|t-shirt|tank|shorts|camisole/i, 1, 1], [/dress/i, 3, 1],
+];
+
+async function handleAddItem(env: Env, req: Request): Promise<Response> {
+  const kind = String(req.headers.get("x-kind") ?? "") as Item["kind"];
+  const title = decodeURIComponent(String(req.headers.get("x-title") ?? "")).replace(/[<>]/g, "").trim().slice(0, 40);
+  const color = String(req.headers.get("x-color") ?? "");
+  if (!["top", "bottom", "dress", "outer"].includes(kind) || title.length < 2 || !/^#[0-9a-f]{6}$/i.test(color)) return json({ error: "Tell us what it is." }, 400);
+  const buf = await req.arrayBuffer();
+  if (buf.byteLength < 2000 || buf.byteLength > 4 * 1024 * 1024 || !isJpegOrPng(new Uint8Array(buf))) return json({ code: "UNSUPPORTED_IMAGE", ...humanError("UNSUPPORTED_IMAGE") }, 415);
+  const id = `u-${(await sha(buf)).slice(0, 16)}`;
+  const hit = KIND_WORDS.find(([re]) => re.test(title));
+  const item: Item = { id, title, kind, color, colorName: String(req.headers.get("x-color-name") ?? "your").slice(0, 20), formality: hit?.[1] ?? 3,
+    warmth: hit?.[2] ?? 2, tags: [], price: 0, source: "closet", img: `/u/${id}.jpg`, fit: "unisex", v: id.slice(2, 12) };
+  await Promise.all([env.CACHE.put(`uimg:${id}`, buf, { expirationTtl: DAY }), env.CACHE.put(`uitem:${id}`, JSON.stringify(item), { expirationTtl: DAY })]);
+  return json({ item });
+}
 
 // ---- person references: demo model | uploaded photo | previous layer result -------------------------------------------
 type PersonRef = { demo: string } | { photo: string } | { step: string };
@@ -97,7 +134,7 @@ async function bump(env: Env, ip: string) {
 async function handleStepStart(env: Env, req: Request): Promise<Response> {
   const body: any = await req.json().catch(() => ({}));
   const pk = body?.person ? personKey(body.person) : null;
-  const g = ALL.get(String(body?.garment ?? ""));
+  const g = await getItem(env, String(body?.garment ?? ""));
   if (!pk || !g) return json({ error: "bad request" }, 400);
   const key = await sha(`${pk}>${g.id}@${g.v ?? 0}`);
   const t0 = Date.now();
@@ -111,10 +148,7 @@ async function handleStepStart(env: Env, req: Request): Promise<Response> {
   try {
     const personId = await clothsyImageId(env, pk, () => personBytes(env, req, pk));
     if (!personId) return json({ error: "photo expired", ...humanError("INVALID_IMAGE_ID"), code: "INVALID_IMAGE_ID" }, 410);
-    const garmentId = await clothsyImageId(env, `g-${g.id}-${g.v ?? 0}`, async () => {
-      const r = await env.ASSETS.fetch(new URL(g.img, req.url));
-      return r.ok ? { bytes: await r.arrayBuffer(), type: g.img.endsWith(".png") ? "image/png" : "image/jpeg" } : null;
-    });
+    const garmentId = await clothsyImageId(env, `g-${g.id}-${g.v ?? 0}`, () => itemBytes(env, req, g));
     if (!garmentId) return json({ error: "garment image missing" }, 500);
     const t = await client(env).createTryon({ person: { imageId: personId }, garment: { imageId: garmentId }, title: g.title, idempotencyKey: `dc_${key.slice(0, 60)}` });
     await env.CACHE.put(`job:${key}`, JSON.stringify({ id: t.id, t: Date.now(), pk }), { expirationTtl: 3600 });
@@ -168,18 +202,16 @@ async function warm(env: Env, req: Request, person: PersonRef, garments: string[
   const pk = personKey(person);
   if (pk) await clothsyImageId(env, pk, () => personBytes(env, req, pk));
   for (const id of garments) {
-    const g = ALL.get(id);
+    const g = await getItem(env, id);
     if (!g) continue;
-    await clothsyImageId(env, `g-${g.id}-${g.v ?? 0}`, async () => {
-      const r = await env.ASSETS.fetch(new URL(g.img, req.url));
-      return r.ok ? { bytes: await r.arrayBuffer(), type: "image/jpeg" as const } : null;
-    });
+    await clothsyImageId(env, `g-${g.id}-${g.v ?? 0}`, () => itemBytes(env, req, g));
   }
 }
 
 async function handleForget(env: Env, req: Request): Promise<Response> {
-  const { photo, steps } = await req.json().catch(() => ({})) as { photo?: string; steps?: string[] };
+  const { photo, steps, mine } = await req.json().catch(() => ({})) as { photo?: string; steps?: string[]; mine?: string[] };
   const keys: string[] = [];
+  for (const id of (mine ?? []).filter((x) => /^u-[a-f0-9]{16}$/.test(x)).slice(0, 12)) keys.push(`uimg:${id}`, `uitem:${id}`);
   if (photo && KEY_RE.test(photo)) keys.push(`photo:${photo}`, `cid:photo-${photo}`);
   for (const s of (steps ?? []).filter((x) => KEY_RE.test(x)).slice(0, 40)) keys.push(`res:${s}`, `resmeta:${s}`, `cid:step-${s}`);
   await Promise.all(keys.map((k) => env.CACHE.delete(k)));
@@ -201,8 +233,25 @@ export default {
         const occasion = String(b.occasion ?? "").trim().slice(0, 280);
         const closet = CLOSETS[String(b.closet ?? "")];
         if (occasion.length < 4 || !closet) return json({ error: "Tell us the occasion in a few words." }, 400);
-        const r = await plan({ occasion, place: b.place ? String(b.place).slice(0, 60) : undefined, date: b.date ? String(b.date).slice(0, 10) : undefined, wears: closet.wears }, CATALOG, closet.items, env);
+        const mine = (await Promise.all((Array.isArray(b.mine) ? b.mine : []).slice(0, 12).map((id: unknown) => getItem(env, String(id)))))
+          .filter((x): x is Item => !!x && x.id.startsWith("u-"));
+        const r = await plan({ occasion, place: b.place ? String(b.place).slice(0, 60) : undefined, date: b.date ? String(b.date).slice(0, 10) : undefined, wears: closet.wears }, CATALOG, [...mine, ...closet.items], env);
+        (r as any).mine = mine;
         return json(r);
+      }
+      if (p === "/api/complete" && req.method === "POST") {
+        // "Complete the look on me": a store's product + what the shopper owns -> up to 3 outfits that include the product
+        const b: any = await req.json().catch(() => ({}));
+        const closet = CLOSETS[String(b.closet ?? "")];
+        const product = ALL.get(String(b.product ?? ""));
+        if (!closet || !product || product.source !== "shop") return json({ error: "bad request" }, 400);
+        const mine = (await Promise.all((Array.isArray(b.mine) ? b.mine : []).slice(0, 12).map((id: unknown) => getItem(env, String(id)))))
+          .filter((x): x is Item => !!x && x.id.startsWith("u-"));
+        const own = [...mine, ...closet.items];
+        const brief = { occasion: product.tags.join(" "), formality: product.formality, tempC: null, rain: false, budget: null, wears: [...closet.wears, "unisex" as const] };
+        const looks = fallbackPlan([product, ...own], brief, 12, 2).filter((l) => l.items.includes(product.id)).slice(0, 3)
+          .map((l, n) => ({ ...l, name: ["With what you own", "Another way", "Dressed down"][n] ?? l.name }));
+        return json({ product, looks, mine, brief: { ...brief, dressCode: `Complete the look: ${product.title}` }, trace: [], planner: "rules", weather: null });
       }
       if (p === "/api/photo" && req.method === "POST") {
         const r = await handlePhoto(env, req);
@@ -215,6 +264,12 @@ export default {
         return json({ ok: true });
       }
       if (p === "/api/forget" && req.method === "POST") return handleForget(env, req);
+      if (p === "/api/closet/item" && req.method === "POST") return handleAddItem(env, req);
+      const u = p.match(/^\/u\/(u-[a-f0-9]{16})\.jpg$/);
+      if (u) {
+        const b = await env.CACHE.get(`uimg:${u[1]}`, "arrayBuffer");
+        return b ? new Response(b, { headers: { "content-type": new Uint8Array(b)[0] === 0x89 ? "image/png" : "image/jpeg", "cache-control": "private, max-age=3600" } }) : new Response("expired", { status: 404 });
+      }
       if (p === "/api/step" && req.method === "POST") return handleStepStart(env, req);
       const m = p.match(/^\/api\/step\/([a-f0-9]{64})$/);
       if (m && req.method === "GET") return handleStepPoll(env, m[1]);
