@@ -11,7 +11,22 @@ run_worker_first = ["/api/*", "/r/*", "/u/*"]
 binding = "CACHE"
 id = "87ae686d39d34c6eb3302f6b4d3df11f"
 
+# Atomic spend reservations, rate limits and owner tokens (SQLite-backed Durable Object, available on the Workers Free plan).
+[[durable_objects.bindings]]
+name = "GUARD"
+class_name = "Guard"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Guard"]
+
 [vars]
-DAILY_CREDIT_CAP = "10"
-PER_IP_DAILY = "6"
-CREDIT_FLOOR = "20"
+DAILY_CREDIT_CAP = "30"   # live try-ons per UTC day, whole site
+PER_IP_DAILY = "6"        # live try-ons per client (IPv4 address or IPv6 /64) per UTC day
+CREDIT_FLOOR = "20"       # never spend below this many credits
+UPLOAD_DAILY_CAP = "300"  # photos + pieces uploaded per UTC day, whole site
+PHOTO_PER_IP = "12"
+ITEM_PER_IP = "24"
+WARM_PER_IP = "150"
+PLAN_PER_IP = "40"
+FORGET_PER_IP = "60"

@@ -4,3 +4,4 @@ node_modules/
 test/.build/
 *.log
 wrangler.local.toml.bak
+*.bak-*

@@ -13,6 +13,7 @@ const S = {
   closetKey: null,
   plan: null, look: null, steps: [], run: 0,
   mine: [],           // pieces the user photographed (kept 24 h on the server)
+  // owner token from /api/photo or /api/closet/item: only its holder can use or delete what was uploaded with it (this tab only)
   product: new URLSearchParams(location.search).get("product"), // arrived from a store's "Complete the look on me" button
 };
 
@@ -31,8 +32,12 @@ function go(id) {
 }
 $$("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
 
+function ownerHeaders() { const t = store("owner"); return t ? { "x-owner": t } : {}; }
+function keepOwner(t) { if (typeof t === "string" && /^[a-f0-9]{64}$/.test(t)) { store("owner", t); $("#forget").hidden = false; } }
+
 async function api(path, body, opts = {}) {
-  const r = await fetch(path, body === undefined ? opts : { method: "POST", headers: { "content-type": "application/json", ...(opts.headers || {}) }, body: JSON.stringify(body) });
+  const r = await fetch(path, body === undefined ? { ...opts, headers: { ...ownerHeaders(), ...(opts.headers || {}) } }
+    : { method: "POST", headers: { "content-type": "application/json", ...ownerHeaders(), ...(opts.headers || {}) }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, ...d };
 }
@@ -93,14 +98,15 @@ $("#piece-save").addEventListener("click", async () => {
   const img = $("#piece-img");
   if (!img.complete) await new Promise((r) => (img.onload = r));
   const lab = garmentColour(img);
-  const r = await fetch("/api/closet/item", { method: "POST", body: pieceBlob, headers: { "content-type": "image/jpeg",
+  const r = await fetch("/api/closet/item", { method: "POST", body: pieceBlob, headers: { "content-type": "image/jpeg", ...ownerHeaders(),
     "x-kind": $("input[name=kind]:checked").value, "x-title": encodeURIComponent(title), "x-color": lab ? labToHex(lab) : "#888888", "x-color-name": "your" } });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) { toast(d.title || d.error || "Couldn't add that piece."); return; }
+  keepOwner(d.owner);
   S.mine.unshift(d.item); S.items.set(d.item.id, d.item);
-  d.item.addedAt = Date.now(); localStorageSafe("mine", JSON.stringify(S.mine));
+  d.item.addedAt = Date.now(); store("mine", JSON.stringify(S.mine));
   pieceBlob = null; $("#piece-form").hidden = true; $("#piece-title").value = ""; $("#piece-file").value = "";
-  renderCloset(); toast(`Added: ${title}. It's in your closet for 24 hours.`);
+  renderCloset(); toast(`Added: ${title}. It's in your closet for this visit and deleted from our server after 24 hours.`);
 });
 
 // own photo flow
@@ -138,24 +144,25 @@ function drawPose(p) {
 
 $("#gate-use").addEventListener("click", async () => {
   const btn = $("#gate-use"); btn.disabled = true; btn.textContent = "Uploading…";
-  const r = await fetch("/api/photo", { method: "POST", headers: { "content-type": "image/jpeg", "x-consent": "adult-self" }, body: S.gate.blob });
+  const r = await fetch("/api/photo", { method: "POST", headers: { "content-type": "image/jpeg", "x-consent": "adult-self", ...ownerHeaders() }, body: S.gate.blob });
   const d = await r.json().catch(() => ({}));
   btn.textContent = "Use this photo";
   if (!r.ok) { toast(d.title ? `${d.title}. ${d.fix}` : "Upload failed, please try again."); btn.disabled = false; return; }
   const fit = $("input[name=fit]:checked").value;
   const closetKey = Object.entries(S.cfg.closets).find(([, c]) => c.wears.includes(fit))?.[0] ?? Object.keys(S.cfg.closets)[0];
-  localStorageSafe("photo", d.photo);
-  $("#forget").hidden = false;
+  keepOwner(d.owner);
+  store("photo", d.photo);
   choose({ photo: d.photo }, URL.createObjectURL(S.gate.blob), closetKey);
 });
 
 $("#forget").addEventListener("click", async () => {
-  const photo = "photo" in (S.person || {}) ? S.person.photo : localStorageSafe("photo");
-  await api("/api/forget", { photo, steps: S.steps.map((s) => s.key).filter(Boolean), mine: S.mine.map((i) => i.id) });
-  S.mine = []; localStorageSafe("mine", null); if (S.closetKey) renderCloset();
-  localStorageSafe("photo", null);
+  // the server deletes everything this tab's owner token uploaded or rendered (photo, pieces, every try-on from them)
+  const r = await api("/api/forget", {});
+  if (!r.ok) { toast("Couldn't delete right now. Please try again."); return; }
+  S.mine = []; store("mine", null); if (S.closetKey) renderCloset();
+  store("photo", null); store("owner", null);
   $("#forget").hidden = true;
-  toast("Your photo and its try-ons were deleted.");
+  toast("Your photo, your pieces and their try-ons were deleted.");
   if (S.person && "photo" in S.person) { S.person = null; go("v-who"); }
 });
 
@@ -326,8 +333,10 @@ $("#share").addEventListener("click", async () => {
 // ---------- utils ----------
 function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4200); }
-function localStorageSafe(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch { return null; } }
-if (localStorageSafe("photo")) $("#forget").hidden = false;
-try { S.mine = JSON.parse(localStorageSafe("mine") || "[]").filter((i) => Date.now() - (i.addedAt || 0) < 23 * 3600e3); S.mine.forEach((i) => S.items.set(i.id, i)); } catch { S.mine = []; }
+// this tab only (sessionStorage): the owner token, the photo id and your pieces
+function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { return null; } }
+try { localStorage.removeItem("photo"); localStorage.removeItem("mine"); } catch { /* older versions kept these */ }
+if (store("owner")) $("#forget").hidden = false;
+try { S.mine = JSON.parse(store("mine") || "[]").filter((i) => Date.now() - (i.addedAt || 0) < 23 * 3600e3); S.mine.forEach((i) => S.items.set(i.id, i)); } catch { S.mine = []; }
 
 init().catch(() => toast("Couldn't load. Please refresh."));

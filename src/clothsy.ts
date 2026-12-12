@@ -68,7 +68,7 @@ export class Clothsy {
       const err = new ClothsyError(res.status, body.code || `HTTP_${res.status}`, body.error || res.statusText, retryAfter);
       if (!RETRYABLE.has(res.status)) throw err;
       lastErr = err;
-      await this.sleep(retryAfter ? retryAfter * 1000 : 1000 * 2 ** attempt);
+      await this.sleep(retryAfter && retryAfter > 0 ? Math.min(retryAfter, 10) * 1000 : 1000 * 2 ** attempt); // never wait on a server-chosen delay above 10 s
     }
     if (lastErr instanceof ClothsyError) throw lastErr;
     throw new ClothsyError(0, "NETWORK", String(lastErr ?? "network error"));
@@ -113,6 +113,7 @@ export function humanError(code: string): { title: string; fix: string; retry: b
     GARMENT_REJECTED: { title: "This piece can't be tried on virtually", fix: "We'll swap it for the closest alternative.", retry: false },
     IMAGE_TOO_LARGE: { title: "Photo too large", fix: "We resize photos automatically; please try again.", retry: false },
     UNSUPPORTED_IMAGE: { title: "Unsupported image type", fix: "Use a JPEG or PNG photo.", retry: false },
+    ITEM_EXPIRED: { title: "That piece has expired", fix: "Pieces you add are kept for 24 hours. Add it again.", retry: false },
     INVALID_IMAGE_ID: { title: "Your photo session expired", fix: "Photos are kept for 24 hours. Add your photo again.", retry: false },
     INSUFFICIENT_CREDITS: { title: "Fitting room is closed for today", fix: "Live try-ons are used up. Browse saved looks or come back tomorrow.", retry: false },
     RATE_LIMITED: { title: "Busy fitting room", fix: "Lots of people are trying things on. Retrying in a moment.", retry: true },
