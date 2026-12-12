@@ -4,7 +4,7 @@ dominant colour (median of non-background pixels) into catalog.json/closets.json
 import glob, json, os
 from PIL import Image, ImageChops
 import numpy as np
-RAW = "../assets/raw"
+RAW = os.environ.get("RAW_DIR", "../assets/raw")  # raw generated images, one <id>.webp each
 def bg_mask(a):  # True where background: close to the median corner colour (studio backdrops are light grey, not pure white)
     h, w, _ = a.shape; k = max(8, min(h, w) // 25)
     corners = np.concatenate([a[:k, :k].reshape(-1, 3), a[:k, -k:].reshape(-1, 3), a[-k:, :k].reshape(-1, 3), a[-k:, -k:].reshape(-1, 3)])

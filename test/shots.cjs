@@ -1,7 +1,7 @@
 const { chromium, devices } = require("playwright");
 (async () => {
   const [W, out, who = "1", occ = "Final-round interview at a fintech in Bengaluru on Monday", lookN = "0"] = process.argv.slice(2);
-  const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--headless=new", "--no-sandbox"] });
+  const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--headless=new"] });
   const ctx = await b.newContext({ ...devices["iPhone 13"], deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   const errs = []; p.on("pageerror", (e) => errs.push(String(e))); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
