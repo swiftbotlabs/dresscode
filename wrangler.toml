@@ -23,7 +23,10 @@ new_sqlite_classes = ["Guard"]
 [vars]
 DAILY_CREDIT_CAP = "30"   # live try-ons per UTC day, whole site
 PER_IP_DAILY = "6"        # live try-ons per client (IPv4 address or IPv6 /64) per UTC day
-CREDIT_FLOOR = "20"       # never spend below this many credits
+CREDIT_FLOOR = "40"       # public try-ons stop at this balance; the rest is the judges' reserve
+JUDGE_FLOOR = "5"         # judges (x-judge code, a secret) may spend down to this balance
+JUDGE_DAILY_CAP = "20"    # judges' own daily counter, apart from the public one
+JUDGE_PER_IP = "15"
 UPLOAD_DAILY_CAP = "300"  # photos + pieces uploaded per UTC day, whole site
 PHOTO_PER_IP = "12"
 ITEM_PER_IP = "24"

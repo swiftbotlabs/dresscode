@@ -27,6 +27,10 @@ export interface Env {
   PLAN_PER_IP?: string;
   FORGET_PER_IP?: string;
   CLOTHSY_BASE?: string;       // test override
+  JUDGE_CODE?: string;         // secret: unlocks the judges' reserve (sent as the x-judge header; the app takes it from ?judge=)
+  JUDGE_FLOOR?: string;        // judges may spend down to this balance (below the public CREDIT_FLOOR)
+  JUDGE_DAILY_CAP?: string;    // judges' own daily cap, counted apart from the public one
+  JUDGE_PER_IP?: string;
 }
 
 const CATALOG = catalogJson as Item[];
@@ -206,11 +210,24 @@ async function clothsyImageId(env: Env, cacheKey: string, load: () => Promise<{ 
 }
 
 // ---- credit guard: reserve BEFORE the paid call, atomically, in the Guard Durable Object --------------------------------
-async function reserveCredit(env: Env, ip: string): Promise<string | null> {
-  const cap = limitOf(env.DAILY_CREDIT_CAP, 30), ipCap = limitOf(env.PER_IP_DAILY, 6), floor = limitOf(env.CREDIT_FLOOR, 20);
+/** True when the request carries the judges' code. Constant-time compare; no code configured = nobody is a judge. */
+async function isJudge(env: Env, req: Request): Promise<boolean> {
+  const want = env.JUDGE_CODE ?? "", got = req.headers.get("x-judge") ?? "";
+  if (want.length < 16 || !got || got.length > 128) return false;
+  return sameHex(await sha(got), await sha(want));
+}
+
+/**
+ * Two pools on one balance. The public spends only while the balance stays above CREDIT_FLOOR; the judges (x-judge code)
+ * may go down to JUDGE_FLOOR, with their own daily counters, so a busy public day can never use up the judging reserve.
+ */
+async function reserveCredit(env: Env, ip: string, judge = false): Promise<string | null> {
+  const cap = judge ? limitOf(env.JUDGE_DAILY_CAP, 20) : limitOf(env.DAILY_CREDIT_CAP, 30);
+  const ipCap = judge ? limitOf(env.JUDGE_PER_IP, 15) : limitOf(env.PER_IP_DAILY, 6);
+  const floor = judge ? limitOf(env.JUDGE_FLOOR, 5) : limitOf(env.CREDIT_FLOOR, 20);
   if (cap === null || ipCap === null || floor === null) return null; // malformed config: fail closed
   const G = guard(env);
-  const args = { day: today(), ipk: ip, cap, ipCap, floor };
+  const args = { day: judge ? `judge:${today()}` : today(), ipk: ip, cap, ipCap, floor };
   let r = await G.reserve(args);
   if (!r.ok && r.stale) {
     let n = NaN;
@@ -236,7 +253,7 @@ async function handleStepStart(env: Env, req: Request, ip: string): Promise<Resp
   const job = await env.CACHE.get(`job:${key}`, "json") as { id: string; t: number } | null;
   if (job) return json({ key, status: "pending", startedAt: job.t });
 
-  const resv = await reserveCredit(env, ip);
+  const resv = await reserveCredit(env, ip, await isJudge(env, req));
   if (!resv) return json({ key, status: "blocked", ...humanError("BUDGET"), code: "BUDGET" }, 429);
   const G = guard(env);
   let phase: "before" | "sent" | "created" = "before";
@@ -358,7 +375,7 @@ export default {
         const cap = limitOf(env.DAILY_CREDIT_CAP, 30);
         const used = await guard(env).peek(`spend:${today()}`);
         return json({ closets: Object.fromEntries(Object.entries(CLOSETS).map(([k, c]) => [k, { label: c.label, model: c.model, wears: c.wears, items: c.items }])),
-          catalog: CATALOG, liveLeftToday: cap === null ? 0 : Math.max(0, cap - used) });
+          catalog: CATALOG, liveLeftToday: cap === null ? 0 : Math.max(0, cap - used), ...((await isJudge(env, req)) ? { judge: true } : {}) });
       }
       if (p === "/api/plan" && req.method === "POST") {
         const b = await readJson(req);

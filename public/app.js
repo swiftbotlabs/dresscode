@@ -32,7 +32,7 @@ function go(id) {
 }
 $$("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go)));
 
-function ownerHeaders() { const t = store("owner"); return t ? { "x-owner": t } : {}; }
+function ownerHeaders() { const t = store("owner"), j = store("judge"); return { ...(t ? { "x-owner": t } : {}), ...(j ? { "x-judge": j } : {}) }; }
 function keepOwner(t) { if (typeof t === "string" && /^[a-f0-9]{64}$/.test(t)) { store("owner", t); $("#forget").hidden = false; } }
 
 async function api(path, body, opts = {}) {
@@ -45,6 +45,7 @@ async function api(path, body, opts = {}) {
 // ---------- 1. who ----------
 async function init() {
   S.cfg = await api("/api/config");
+  if (S.cfg.judge) { const b = document.createElement("p"); b.className = "judge-note"; b.textContent = "Judge access: live try-ons come from the reserve kept for judging."; $(".foot").prepend(b); }
   if (S.product && !S.cfg.catalog.some((i) => i.id === S.product)) S.product = null;
   if (S.product) {
     const pr = S.cfg.catalog.find((i) => i.id === S.product);
@@ -335,6 +336,12 @@ function esc(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 4200); }
 // this tab only (sessionStorage): the owner token, the photo id and your pieces
 function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch { return null; } }
+// Judges' link (?judge=<code>, from the testing instructions): keep the code for this tab and take it out of the address bar.
+try {
+  const u = new URL(location.href), j = u.searchParams.get("judge");
+  if (j && /^[A-Za-z0-9_-]{16,64}$/.test(j)) store("judge", j);
+  if (j !== null) { u.searchParams.delete("judge"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+} catch { /* no judge link */ }
 try { localStorage.removeItem("photo"); localStorage.removeItem("mine"); } catch { /* older versions kept these */ }
 if (store("owner")) $("#forget").hidden = false;
 try { S.mine = JSON.parse(store("mine") || "[]").filter((i) => Date.now() - (i.addedAt || 0) < 23 * 3600e3); S.mine.forEach((i) => S.items.set(i.id, i)); } catch { S.mine = []; }

@@ -150,3 +150,4 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .closet-grid figure.mine { outline: 2px solid var(--accent); }
 
 #gate-img:not([src]) { visibility: hidden; }
+.judge-note { color: var(--ink, #222); font-weight: 600; margin: 0 0 8px; }
