@@ -8,7 +8,7 @@ sent back. **For shoppers:** type one sentence about an occasion, such as *"My f
 ₹5,000"*. Dresscode reads the dress code, checks the forecast, looks through your closet first, adds only the piece you're missing,
 and shows the **whole outfit on you, layer by layer**, with the [Clothsy AI try-on API](https://clothsyai.fabricvton.com/docs/api).
 
-Live: https://dresscode.swiftbotlab.workers.dev · Store demo: https://dresscode.swiftbotlab.workers.dev/shop · Video: https://youtu.be/hz7utLHjb3E
+Live: https://dresscode.swiftbotlab.workers.dev · Store demo: https://dresscode.swiftbotlab.workers.dev/shop · Video: https://youtu.be/Uy9sr43vddY
 
 Track: **Styling & Wardrobe** (wear what you own, buy only the gap), bridging into Try-On Commerce.
 
