@@ -1,0 +1,199 @@
+{
+ "summary": {
+  "A_bottomFirst": {
+   "bottomKept": "0 of 7",
+   "kurtaKept": "7 of 7"
+  },
+  "B_kurtaFirst": {
+   "bottomKept": "8 of 8",
+   "kurtaKept": "8 of 8",
+   "kneeLength": "7 of 8"
+  },
+  "bothOrders": 7
+ },
+ "trials": [
+  {
+   "model": "mira",
+   "bottom": "s-cream-trousers",
+   "title": "Pleated wide-leg trousers",
+   "shinReference": "product photo",
+   "B": {
+    "key": "4c3dbf1284afaa4796d488fbdd13e4c53e4d1aaa871b7e3ed0285f87253c3fad",
+    "shinsBottom": 45,
+    "torsoKurta": 40,
+    "thighsKurta": 0,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": false
+   }
+  },
+  {
+   "model": "mira",
+   "bottom": "s-charcoal-trousers",
+   "title": "Tailored trousers",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "e8f32b362bec400ee658f50928a00f6066eba6e0f7ddd3771fc87f4746e48eb9",
+    "shinsBottom": 2,
+    "torsoKurta": 39,
+    "thighsKurta": 46,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "7f99ce6631a863747207268d9aee6d1130efdbb90014fe341443ee4dcc806ca8",
+    "shinsBottom": 67,
+    "torsoKurta": 39,
+    "thighsKurta": 44,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "model": "mira",
+   "bottom": "c-mira-jeans",
+   "title": "Straight jeans",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "0d84424461bf75fd7367450ec129966eb5e857ffa813b180330cd2da0f8a6424",
+    "shinsBottom": 0,
+    "torsoKurta": 38,
+    "thighsKurta": 43,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "03740921ab2a8f70f5cdc4d803b886b783177faf1a00f7154bf76475ac39d50e",
+    "shinsBottom": 79,
+    "torsoKurta": 40,
+    "thighsKurta": 44,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "model": "mira",
+   "bottom": "c-mira-black-trousers",
+   "title": "Black trousers",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "c7dacf18cbb842513ed3e0edd22ca9e610b749cc9d6a35666eabe4876fa31dff",
+    "shinsBottom": 0,
+    "torsoKurta": 37,
+    "thighsKurta": 44,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "b408ff695f48c4aed6ce70f9d988e5b18b145b244e8c8722d4958577b34c2de2",
+    "shinsBottom": 83,
+    "torsoKurta": 39,
+    "thighsKurta": 44,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "model": "dev",
+   "bottom": "s-cream-trousers",
+   "title": "Pleated wide-leg trousers",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "9b300ad74fd3859669c73e8ef4f3edffa2054c34e591f06b932a143355aeea4d",
+    "shinsBottom": 1,
+    "torsoKurta": 38,
+    "thighsKurta": 49,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "1abc330a444ba331ecd52067dd27e59683e816c2b3281e6d5b60473bc781c88d",
+    "shinsBottom": 52,
+    "torsoKurta": 42,
+    "thighsKurta": 49,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "model": "dev",
+   "bottom": "s-charcoal-trousers",
+   "title": "Tailored trousers",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "070125f1d400f8d7185edc80e4e685e157dc39f30cedc0c5ab9bcd65ff1e432e",
+    "shinsBottom": 4,
+    "torsoKurta": 43,
+    "thighsKurta": 45,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "3afafeabe4039dcea22533778d35c862a5e9c92ae53ae70e40320f0e4e4ec83c",
+    "shinsBottom": 42,
+    "torsoKurta": 42,
+    "thighsKurta": 49,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "model": "dev",
+   "bottom": "c-dev-chinos",
+   "title": "Chinos",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "6e3fc984507aa1b1567abc68d6fb8e5829b30abd56b8bb686cfcc4dad4cc7f7d",
+    "shinsBottom": 0,
+    "torsoKurta": 41,
+    "thighsKurta": 46,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "895656d42ccf2ea236b1683274614d9d9975699a45449551d2120b4dca160dda",
+    "shinsBottom": 18,
+    "torsoKurta": 42,
+    "thighsKurta": 50,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "model": "dev",
+   "bottom": "c-dev-jeans",
+   "title": "Dark jeans",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "17287f703d7e7da831ebf66f3d55e813ee4069f70bac321fa89d673999c0a60c",
+    "shinsBottom": 0,
+    "torsoKurta": 40,
+    "thighsKurta": 35,
+    "bottomKept": false,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "d55d2bf2f4569e5a67d042c0c30069aaef0f9b013e7e984bf15413802fadbe21",
+    "shinsBottom": 28,
+    "torsoKurta": 42,
+    "thighsKurta": 49,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  }
+ ]
+}

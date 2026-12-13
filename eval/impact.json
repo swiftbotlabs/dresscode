@@ -1,0 +1,794 @@
+{
+ "summary": {
+  "occasions": 12,
+  "closets": 2,
+  "looks": 72,
+  "piecesPerLook": 2.38,
+  "boughtPerLook": {
+   "withCloset": 1.46,
+   "storeOnly": 2.5
+  },
+  "spendPerLookINR": {
+   "withCloset": 4453,
+   "storeOnly": 7116
+  },
+  "looksNeedingNothingNew": 14,
+  "looksNeedingOnePiece": 22,
+  "store": {
+   "productClosetPairs": 26,
+   "completableWithOwnedOnly": 25,
+   "perProduct": [
+    {
+     "who": "mira",
+     "product": "s-linen-shirt",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-silk-blouse",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-white-oxford",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-knit-polo",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-kurta",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-cream-trousers",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-charcoal-trousers",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-linen-shorts",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-midi-skirt",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-floral-dress",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-black-dress",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-navy-blazer",
+     "looks": 3,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-linen-blazer",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-denim-jacket",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "mira",
+     "product": "s-trench",
+     "looks": 3,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-linen-shirt",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-white-oxford",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-knit-polo",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-kurta",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-cream-trousers",
+     "looks": 1,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-charcoal-trousers",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-linen-shorts",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-navy-blazer",
+     "looks": 2,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-linen-blazer",
+     "looks": 0,
+     "completedWithOwned": false
+    },
+    {
+     "who": "dev",
+     "product": "s-denim-jacket",
+     "looks": 1,
+     "completedWithOwned": true
+    },
+    {
+     "who": "dev",
+     "product": "s-trench",
+     "looks": 2,
+     "completedWithOwned": true
+    }
+   ]
+  },
+  "piecesBoughtSaved": 0.42,
+  "spendSaved": 0.37
+ },
+ "rows": [
+  {
+   "who": "mira",
+   "occasion": "My friend's beach wedding in Goa this Saturday, budget ₹5,000",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 5,
+    "bought": 4,
+    "spend": 10196
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 5,
+    "bought": 5,
+    "spend": 12695
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "s-silk-blouse"
+    ],
+    "buy": [
+     "s-silk-blouse"
+    ],
+    "total": 2999
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Job interview at a bank in Bengaluru",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 6,
+    "spend": 18394
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 7,
+    "spend": 22393
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "s-silk-blouse"
+    ],
+    "buy": [
+     "s-silk-blouse"
+    ],
+    "total": 2999
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Office party in Delhi in January",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 5,
+    "spend": 19095
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 29392
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "c-mira-black-top"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Dinner date on Friday",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 4,
+    "spend": 7996
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 6,
+    "spend": 15094
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "c-mira-black-top"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Weekend trip to the hills",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 1,
+    "spend": 1899
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 21392
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-sundress",
+     "c-mira-cardigan"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Client pitch meeting",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 6,
+    "spend": 18394
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 7,
+    "spend": 22393
+   },
+   "safeBet": {
+    "items": [
+     "s-charcoal-trousers",
+     "s-silk-blouse"
+    ],
+    "buy": [
+     "s-charcoal-trousers",
+     "s-silk-blouse"
+    ],
+    "total": 5498
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Diwali party at a friend's place, budget ₹4,000",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 3,
+    "spend": 6997
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 5,
+    "bought": 5,
+    "spend": 10995
+   },
+   "safeBet": {
+    "items": [
+     "s-kurta",
+     "c-mira-black-trousers"
+    ],
+    "buy": [
+     "s-kurta"
+    ],
+    "total": 1499
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Concert in the park",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 4,
+    "spend": 16896
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 29392
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-jeans",
+     "c-mira-black-top"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Sunday brunch with family",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 5,
+    "bought": 3,
+    "spend": 8597
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 6,
+    "spend": 14794
+   },
+   "safeBet": {
+    "items": [
+     "s-floral-dress"
+    ],
+    "buy": [
+     "s-floral-dress"
+    ],
+    "total": 3299
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Two-day tech conference",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 5,
+    "spend": 19095
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 29392
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "c-mira-black-top"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "First day at a new office job",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 3,
+    "spend": 7097
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 6,
+    "spend": 17094
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "c-mira-black-top"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "mira",
+   "occasion": "Rainy-day lunch with friends",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 6,
+    "spend": 25094
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 29392
+   },
+   "safeBet": {
+    "items": [
+     "c-mira-black-trousers",
+     "c-mira-black-top",
+     "s-trench"
+    ],
+    "buy": [
+     "s-trench"
+    ],
+    "total": 5999
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "My friend's beach wedding in Goa this Saturday, budget ₹5,000",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 4,
+    "spend": 7796
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 6,
+    "spend": 10894
+   },
+   "safeBet": {
+    "items": [
+     "s-charcoal-trousers",
+     "c-dev-blue-shirt"
+    ],
+    "buy": [
+     "s-charcoal-trousers"
+    ],
+    "total": 2499
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Job interview at a bank in Bengaluru",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 7,
+    "spend": 21293
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 24291
+   },
+   "safeBet": {
+    "items": [
+     "s-charcoal-trousers",
+     "c-dev-blue-shirt",
+     "s-navy-blazer"
+    ],
+    "buy": [
+     "s-charcoal-trousers",
+     "s-navy-blazer"
+    ],
+    "total": 6998
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Office party in Delhi in January",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 5,
+    "spend": 17595
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 28791
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-chinos",
+     "c-dev-blue-shirt",
+     "s-trench"
+    ],
+    "buy": [
+     "s-trench"
+    ],
+    "total": 5999
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Dinner date on Friday",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 4,
+    "spend": 9996
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 19792
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-chinos",
+     "c-dev-blue-shirt"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Weekend trip to the hills",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 2,
+    "spend": 4098
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 18991
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-jeans",
+     "c-dev-blue-shirt"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Client pitch meeting",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 7,
+    "spend": 21293
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 24291
+   },
+   "safeBet": {
+    "items": [
+     "s-charcoal-trousers",
+     "c-dev-blue-shirt",
+     "s-navy-blazer"
+    ],
+    "buy": [
+     "s-charcoal-trousers",
+     "s-navy-blazer"
+    ],
+    "total": 6998
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Diwali party at a friend's place, budget ₹4,000",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 3,
+    "spend": 5297
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 6,
+    "spend": 10794
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-chinos",
+     "c-dev-blue-shirt"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Concert in the park",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 5,
+    "spend": 17595
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 28791
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-jeans",
+     "c-dev-blue-shirt"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Sunday brunch with family",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 4,
+    "spend": 9096
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 8,
+    "spend": 18392
+   },
+   "safeBet": {
+    "items": [
+     "s-kurta",
+     "c-dev-chinos"
+    ],
+    "buy": [
+     "s-kurta"
+    ],
+    "total": 1499
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Two-day tech conference",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 8,
+    "bought": 5,
+    "spend": 17595
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 28791
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-chinos",
+     "c-dev-blue-shirt",
+     "s-trench"
+    ],
+    "buy": [
+     "s-trench"
+    ],
+    "total": 5999
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "First day at a new office job",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 6,
+    "bought": 3,
+    "spend": 5597
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 7,
+    "bought": 7,
+    "spend": 15293
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-chinos",
+     "c-dev-blue-shirt"
+    ],
+    "buy": [],
+    "total": 0
+   }
+  },
+  {
+   "who": "dev",
+   "occasion": "Rainy-day lunch with friends",
+   "withCloset": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 6,
+    "spend": 23594
+   },
+   "storeOnly": {
+    "looks": 3,
+    "pieces": 9,
+    "bought": 9,
+    "spend": 28791
+   },
+   "safeBet": {
+    "items": [
+     "c-dev-chinos",
+     "c-dev-blue-shirt",
+     "s-trench"
+    ],
+    "buy": [
+     "s-trench"
+    ],
+    "total": 5999
+   }
+  }
+ ]
+}

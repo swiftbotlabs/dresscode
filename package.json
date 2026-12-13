@@ -6,11 +6,14 @@
     "dev": "wrangler dev --port 8890 --ip 127.0.0.1",
     "test": "node --test test/*.test.mjs",
     "e2e": "bash test/e2e.sh",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "proof": "node --test test/*.test.mjs && node eval/fidelity_audit.mjs && node eval/fidelity_chart.mjs && node eval/layer_order.mjs && node eval/impact.mjs && node eval/live_check.mjs",
+    "measure": "node eval/fidelity_audit.mjs && node eval/layer_order.mjs && node eval/impact.mjs"
   },
   "devDependencies": {
-    "wrangler": "4.168.0",
+    "@cloudflare/workers-types": "5.20261124.1",
+    "sharp": "0.35.5",
     "typescript": "5.6.3",
-    "@cloudflare/workers-types": "5.20261124.1"
+    "wrangler": "4.168.0"
   }
 }

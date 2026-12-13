@@ -1,0 +1,605 @@
+[
+ {
+  "key": "e16109617917d800819d3634af6ae9e87bcff0d3a086f0af8e4e3986e3b71217",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "s-floral-dress"
+  ],
+  "garment": "s-floral-dress",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 15690,
+  "at": "2026-12-10T14:51:57.018Z"
+ },
+ {
+  "key": "126eba6eb33767b72737e29f2f254ce6462e87bcf113ccd997aacc1b8d9ae44b",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 13449,
+  "at": "2026-12-10T15:01:49.849Z"
+ },
+ {
+  "key": "9ab5da671727503424ec2432c8b6935e2949c8c16387d4c9451b6e70f8fb6b8c",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "s-midi-skirt"
+  ],
+  "garment": "s-midi-skirt",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 15821,
+  "at": "2026-12-10T14:52:21.059Z"
+ },
+ {
+  "key": "40355fd99fe463d75d9deab6947a7ba6b290a9a9a170d2b13de731386e98c7fb",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "c-mira-sundress"
+  ],
+  "garment": "c-mira-sundress",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 15833,
+  "at": "2026-12-10T14:53:05.273Z"
+ },
+ {
+  "key": "dcd33ee44ef20175fb514c74a556f920abd9ceb31bcf7a8ef6aa6ad5f38bfd03",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers"
+  ],
+  "garment": "s-charcoal-trousers",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 13020,
+  "at": "2026-12-10T14:53:51.665Z"
+ },
+ {
+  "key": "ec5910228dfbe3a75f8cee880199e96d1be15249e3f12f98bf4b327eaec04cc6",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "c-dev-chinos"
+  ],
+  "garment": "c-dev-chinos",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 18320,
+  "at": "2026-12-10T14:55:03.975Z"
+ },
+ {
+  "key": "4c3dbf1284afaa4796d488fbdd13e4c53e4d1aaa871b7e3ed0285f87253c3fad",
+  "parent": "step-126eba6eb33767b72737e29f2f254ce6462e87bcf113ccd997aacc1b8d9ae44b",
+  "model": "mira",
+  "chain": [
+   "s-kurta",
+   "s-cream-trousers"
+  ],
+  "garment": "s-cream-trousers",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 41453,
+  "at": "2026-12-10T15:02:37.872Z"
+ },
+ {
+  "key": "b53e4f36b8d237725f35d31efc91939024b305c0070e2632e67c156bfab2ec38",
+  "parent": "step-9ab5da671727503424ec2432c8b6935e2949c8c16387d4c9451b6e70f8fb6b8c",
+  "model": "mira",
+  "chain": [
+   "s-midi-skirt",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 13312,
+  "at": "2026-12-10T14:52:42.438Z"
+ },
+ {
+  "key": "2b7f4c33ddaf04676fa1fbf169e92280d9e9b4966dee761603be53f8fd73dc20",
+  "parent": "step-40355fd99fe463d75d9deab6947a7ba6b290a9a9a170d2b13de731386e98c7fb",
+  "model": "mira",
+  "chain": [
+   "c-mira-sundress",
+   "s-linen-blazer"
+  ],
+  "garment": "s-linen-blazer",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 12956,
+  "at": "2026-12-10T14:53:25.954Z"
+ },
+ {
+  "key": "9ca0e6ff3cf8a071ae80c6d15f0f96142f0f6ea8e0fe8095fe7bfc74cb74ba2d",
+  "parent": "step-dcd33ee44ef20175fb514c74a556f920abd9ceb31bcf7a8ef6aa6ad5f38bfd03",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "s-linen-shirt"
+  ],
+  "garment": "s-linen-shirt",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 12749,
+  "at": "2026-12-10T15:17:59.282Z"
+ },
+ {
+  "key": "6e3fc984507aa1b1567abc68d6fb8e5829b30abd56b8bb686cfcc4dad4cc7f7d",
+  "parent": "step-ec5910228dfbe3a75f8cee880199e96d1be15249e3f12f98bf4b327eaec04cc6",
+  "model": "dev",
+  "chain": [
+   "c-dev-chinos",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 21551,
+  "at": "2026-12-10T14:55:32.050Z"
+ },
+ {
+  "key": "a403cd090d38ec95f6b71f70b1139b78201f6c4e3cacce7ed708deab9d830f4c",
+  "parent": "step-dcd33ee44ef20175fb514c74a556f920abd9ceb31bcf7a8ef6aa6ad5f38bfd03",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "c-dev-blue-shirt"
+  ],
+  "garment": "c-dev-blue-shirt",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 18872,
+  "at": "2026-12-10T14:54:18.277Z"
+ },
+ {
+  "key": "f77f927c9f17c7b42f516560c001e79763279c043c429af264cad96cb09bd19c",
+  "parent": "step-ec5910228dfbe3a75f8cee880199e96d1be15249e3f12f98bf4b327eaec04cc6",
+  "model": "dev",
+  "chain": [
+   "c-dev-chinos",
+   "c-dev-blue-shirt"
+  ],
+  "garment": "c-dev-blue-shirt",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 27240,
+  "at": "2026-12-10T15:05:46.293Z"
+ },
+ {
+  "key": "6da3d737859eb874223ffba56b80cdb8c44c335aef7de71f70b43f67efdbd701",
+  "parent": "step-4c3dbf1284afaa4796d488fbdd13e4c53e4d1aaa871b7e3ed0285f87253c3fad",
+  "model": "mira",
+  "chain": [
+   "s-kurta",
+   "s-cream-trousers",
+   "s-navy-blazer"
+  ],
+  "garment": "s-navy-blazer",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 58672,
+  "at": "2026-12-10T15:03:43.003Z"
+ },
+ {
+  "key": "8c79a255d2f75d18e820a83e26b252e1ed9d1b57d25e298e499200d68256dceb",
+  "parent": "step-6e3fc984507aa1b1567abc68d6fb8e5829b30abd56b8bb686cfcc4dad4cc7f7d",
+  "model": "dev",
+  "chain": [
+   "c-dev-chinos",
+   "s-kurta",
+   "s-navy-blazer"
+  ],
+  "garment": "s-navy-blazer",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 15684,
+  "at": "2026-12-10T14:55:54.340Z"
+ },
+ {
+  "key": "ea02448a817ccfa45e55ebdca58bd40f470955c5328ecf76dcf57a8d3dbbd85f",
+  "parent": "step-a403cd090d38ec95f6b71f70b1139b78201f6c4e3cacce7ed708deab9d830f4c",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "c-dev-blue-shirt",
+   "s-linen-blazer"
+  ],
+  "garment": "s-linen-blazer",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 29498,
+  "at": "2026-12-10T15:10:38.283Z"
+ },
+ {
+  "key": "4326ec2e5ef6585e3ec6b497ce458856ed6dfb79387d8b48c76098c6c545fd0d",
+  "parent": "step-a403cd090d38ec95f6b71f70b1139b78201f6c4e3cacce7ed708deab9d830f4c",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "c-dev-blue-shirt",
+   "s-navy-blazer"
+  ],
+  "garment": "s-navy-blazer",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 12890,
+  "at": "2026-12-10T14:54:38.953Z"
+ },
+ {
+  "key": "5707da627b709c7043070fcae11159b1249c0b39f6db1b6e5b2f84b9223f5b7c",
+  "parent": "step-f77f927c9f17c7b42f516560c001e79763279c043c429af264cad96cb09bd19c",
+  "model": "dev",
+  "chain": [
+   "c-dev-chinos",
+   "c-dev-blue-shirt",
+   "s-navy-blazer"
+  ],
+  "garment": "s-navy-blazer",
+  "source": "live-demo",
+  "status": "success",
+  "ms": 27404,
+  "at": "2026-12-10T15:06:19.863Z"
+ },
+ {
+  "key": "b408ff695f48c4aed6ce70f9d988e5b18b145b244e8c8722d4958577b34c2de2",
+  "parent": "step-126eba6eb33767b72737e29f2f254ce6462e87bcf113ccd997aacc1b8d9ae44b",
+  "model": "mira",
+  "chain": [
+   "s-kurta",
+   "c-mira-black-trousers"
+  ],
+  "garment": "c-mira-black-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 20779,
+  "at": "2026-12-13T11:06:17.522Z",
+  "job": "fef0a9b6-9e65-4c08-9d86-1b63c3c1cfdd"
+ },
+ {
+  "key": "03740921ab2a8f70f5cdc4d803b886b783177faf1a00f7154bf76475ac39d50e",
+  "parent": "step-126eba6eb33767b72737e29f2f254ce6462e87bcf113ccd997aacc1b8d9ae44b",
+  "model": "mira",
+  "chain": [
+   "s-kurta",
+   "c-mira-jeans"
+  ],
+  "garment": "c-mira-jeans",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17191,
+  "at": "2026-12-13T11:06:39.448Z",
+  "job": "16fc46c2-cd53-49e6-9689-0e383f1f0023"
+ },
+ {
+  "key": "7f99ce6631a863747207268d9aee6d1130efdbb90014fe341443ee4dcc806ca8",
+  "parent": "step-126eba6eb33767b72737e29f2f254ce6462e87bcf113ccd997aacc1b8d9ae44b",
+  "model": "mira",
+  "chain": [
+   "s-kurta",
+   "s-charcoal-trousers"
+  ],
+  "garment": "s-charcoal-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17129,
+  "at": "2026-12-13T11:06:58.222Z",
+  "job": "219b96eb-1ae6-4cb1-a25f-38f0f16ecc8b"
+ },
+ {
+  "key": "a213104936f1d69fbb11d45a01899046fba3b9254b40720ee8daab509061e93c",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17069,
+  "at": "2026-12-13T11:07:17.130Z",
+  "job": "b873114b-edfd-4cad-ac8e-b1faf50bc7c6"
+ },
+ {
+  "key": "895656d42ccf2ea236b1683274614d9d9975699a45449551d2120b4dca160dda",
+  "parent": "step-a213104936f1d69fbb11d45a01899046fba3b9254b40720ee8daab509061e93c",
+  "model": "dev",
+  "chain": [
+   "s-kurta",
+   "c-dev-chinos"
+  ],
+  "garment": "c-dev-chinos",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 16978,
+  "at": "2026-12-13T11:07:35.721Z",
+  "job": "8091807f-0b29-45dc-9b82-d36118b38571"
+ },
+ {
+  "key": "3afafeabe4039dcea22533778d35c862a5e9c92ae53ae70e40320f0e4e4ec83c",
+  "parent": "step-a213104936f1d69fbb11d45a01899046fba3b9254b40720ee8daab509061e93c",
+  "model": "dev",
+  "chain": [
+   "s-kurta",
+   "s-charcoal-trousers"
+  ],
+  "garment": "s-charcoal-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 34395,
+  "at": "2026-12-13T11:07:54.320Z",
+  "job": "37d13203-ef51-4db0-99f3-023d553b9309"
+ },
+ {
+  "key": "d55d2bf2f4569e5a67d042c0c30069aaef0f9b013e7e984bf15413802fadbe21",
+  "parent": "step-a213104936f1d69fbb11d45a01899046fba3b9254b40720ee8daab509061e93c",
+  "model": "dev",
+  "chain": [
+   "s-kurta",
+   "c-dev-jeans"
+  ],
+  "garment": "c-dev-jeans",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 45454,
+  "at": "2026-12-13T11:08:30.109Z",
+  "job": "532b246d-2efc-48a1-89af-6001088b1946"
+ },
+ {
+  "key": "1abc330a444ba331ecd52067dd27e59683e816c2b3281e6d5b60473bc781c88d",
+  "parent": "step-a213104936f1d69fbb11d45a01899046fba3b9254b40720ee8daab509061e93c",
+  "model": "dev",
+  "chain": [
+   "s-kurta",
+   "s-cream-trousers"
+  ],
+  "garment": "s-cream-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 31013,
+  "at": "2026-12-13T11:09:17.088Z",
+  "job": "ab0b8477-d0fa-4f4c-a243-499f2acc2732"
+ },
+ {
+  "key": "f8227b4b0979868593c6faa66c50c4e45a25731b9b2d1bf9138791de8150a1f9",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "s-cream-trousers"
+  ],
+  "garment": "s-cream-trousers",
+  "source": "eval-run",
+  "status": "failed",
+  "ms": 16727,
+  "at": "2026-12-13T11:09:49.753Z",
+  "job": "47e79cf7-1331-45ab-8ef9-7987190acdc8",
+  "message": "That try-on did not pass safety screening. Your credit has been returned."
+ },
+ {
+  "key": "9149d501bbf39c1472c0818618bcec6e889fd7cfbf0243a0d22a81c7037f6fd2",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "c-mira-black-trousers"
+  ],
+  "garment": "c-mira-black-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 37436,
+  "at": "2026-12-13T11:10:38.126Z",
+  "job": "bdca9ff0-340b-413f-8020-e3ee4f5420f1"
+ },
+ {
+  "key": "c7dacf18cbb842513ed3e0edd22ca9e610b749cc9d6a35666eabe4876fa31dff",
+  "parent": "step-9149d501bbf39c1472c0818618bcec6e889fd7cfbf0243a0d22a81c7037f6fd2",
+  "model": "mira",
+  "chain": [
+   "c-mira-black-trousers",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17144,
+  "at": "2026-12-13T11:11:16.834Z",
+  "job": "5e2d1e57-b653-4a65-8c4f-20d9476943bb"
+ },
+ {
+  "key": "0d84424461bf75fd7367450ec129966eb5e857ffa813b180330cd2da0f8a6424",
+  "parent": "step-193d1dd18acd7ae5e48859039cb439155df1b14e8bcfa69d8b514c1a47f166e7",
+  "model": "mira",
+  "chain": [
+   "c-mira-jeans",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17492,
+  "at": "2026-12-13T11:11:35.639Z",
+  "job": "2615e526-ce9a-41e4-b516-064c3efb9736"
+ },
+ {
+  "key": "7f64546739833df50fd0b70f227a5f1649da6aa39e5ef2e1cd1af45ac772aab5",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "s-charcoal-trousers"
+  ],
+  "garment": "s-charcoal-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17165,
+  "at": "2026-12-13T11:11:54.764Z",
+  "job": "5562769c-b1dc-4052-b236-d6efb319069f"
+ },
+ {
+  "key": "e8f32b362bec400ee658f50928a00f6066eba6e0f7ddd3771fc87f4746e48eb9",
+  "parent": "step-7f64546739833df50fd0b70f227a5f1649da6aa39e5ef2e1cd1af45ac772aab5",
+  "model": "mira",
+  "chain": [
+   "s-charcoal-trousers",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17371,
+  "at": "2026-12-13T11:12:13.535Z",
+  "job": "cceb22b6-ff7f-4dec-bbf4-5e49e2ee94b0"
+ },
+ {
+  "key": "070125f1d400f8d7185edc80e4e685e157dc39f30cedc0c5ab9bcd65ff1e432e",
+  "parent": "step-dcd33ee44ef20175fb514c74a556f920abd9ceb31bcf7a8ef6aa6ad5f38bfd03",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17516,
+  "at": "2026-12-13T11:12:32.608Z",
+  "job": "a64f158f-fe6f-4d6b-9318-125113aeb8a8"
+ },
+ {
+  "key": "73b9c80946b6c4fe5bde8f3f0a5046c131dc03519c052b04550f3f67f4cfbd4e",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "c-dev-jeans"
+  ],
+  "garment": "c-dev-jeans",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 16835,
+  "at": "2026-12-13T11:12:51.389Z",
+  "job": "a6c81887-7cae-4e13-ac7d-ee4e34099bfc"
+ },
+ {
+  "key": "17287f703d7e7da831ebf66f3d55e813ee4069f70bac321fa89d673999c0a60c",
+  "parent": "step-73b9c80946b6c4fe5bde8f3f0a5046c131dc03519c052b04550f3f67f4cfbd4e",
+  "model": "dev",
+  "chain": [
+   "c-dev-jeans",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 16996,
+  "at": "2026-12-13T11:13:09.831Z",
+  "job": "9cf7eb78-092a-4e8c-8b25-d11aedeed528"
+ },
+ {
+  "key": "61475f5693c09d01beaa3de76f4dc70ccc9ab81764b4c0310ee228874edfaa88",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "s-cream-trousers"
+  ],
+  "garment": "s-cream-trousers",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 16752,
+  "at": "2026-12-13T11:13:28.332Z",
+  "job": "1f5367c3-4af6-4b2e-8183-4e684225a506"
+ },
+ {
+  "key": "9b300ad74fd3859669c73e8ef4f3edffa2054c34e591f06b932a143355aeea4d",
+  "parent": "step-61475f5693c09d01beaa3de76f4dc70ccc9ab81764b4c0310ee228874edfaa88",
+  "model": "dev",
+  "chain": [
+   "s-cream-trousers",
+   "s-kurta"
+  ],
+  "garment": "s-kurta",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 25710,
+  "at": "2026-12-13T11:13:46.494Z",
+  "job": "88124b1b-c5b2-47d2-81e5-f24102f69b2e"
+ },
+ {
+  "key": "7cf210c1fe50838b8f1c2efaf9027ea84aa0c41ced456eb3773b9bb557fca077",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "s-black-dress"
+  ],
+  "garment": "s-black-dress",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 16849,
+  "at": "2026-12-13T11:14:13.414Z",
+  "job": "89e3e10f-5989-4162-a0a0-7b7b34c9c449"
+ },
+ {
+  "key": "aa1d881ff5ddff106b2be7185b102a779dc0438e7fea73a7ffeba9c6a269cd8b",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "s-knit-polo"
+  ],
+  "garment": "s-knit-polo",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 22462,
+  "at": "2026-12-13T11:14:31.816Z",
+  "job": "90257b6f-6a6d-4f4d-8a6f-815620fa2e8b"
+ },
+ {
+  "key": "2519ff8d24e192db13e2a1e2ce1432dc503e3775879eb1c69422fc6b82076669",
+  "parent": "step-9149d501bbf39c1472c0818618bcec6e889fd7cfbf0243a0d22a81c7037f6fd2",
+  "model": "mira",
+  "chain": [
+   "c-mira-black-trousers",
+   "s-silk-blouse"
+  ],
+  "garment": "s-silk-blouse",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 26347,
+  "at": "2026-12-13T11:14:55.891Z",
+  "job": "7ca3a024-58e0-415e-82f7-f31b70c37e47"
+ },
+ {
+  "key": "90bff50d14b42105d795225303893c9f0d793e8089f8eee31883b142bc8538c4",
+  "parent": "step-a403cd090d38ec95f6b71f70b1139b78201f6c4e3cacce7ed708deab9d830f4c",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "c-dev-blue-shirt",
+   "s-denim-jacket"
+  ],
+  "garment": "s-denim-jacket",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 17300,
+  "at": "2026-12-13T11:15:23.801Z",
+  "job": "d57810f8-7970-4115-bb4e-cd2923d615b6"
+ },
+ {
+  "key": "193d1dd18acd7ae5e48859039cb439155df1b14e8bcfa69d8b514c1a47f166e7",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "c-mira-jeans"
+  ],
+  "garment": "c-mira-jeans",
+  "source": "eval-run",
+  "status": "success",
+  "ms": 37476,
+  "at": "2026-12-13T11:11:00Z"
+ }
+]
