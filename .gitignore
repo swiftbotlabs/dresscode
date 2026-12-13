@@ -2,6 +2,7 @@ node_modules/
 .dev.vars*
 .wrangler/
 test/.build/
+test/.build-p/
 *.log
 wrangler.local.toml.bak
 *.bak-*

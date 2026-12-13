@@ -50,8 +50,9 @@ export const isLongTop = (i: Item) => i.kind === "top" && (i.long === true || LO
 
 /**
  * Clothsy places one garment per call, so the order matters. Normally: bottoms/dresses, then tops, then outer layers.
- * Measured exception (2026-12-10): a hip-covering tunic (kurta) placed over trousers is rendered as a dress and the trousers
- * disappear; the same kurta rendered FIRST and trousers second keeps both. So long tops go before the bottom.
+ * Measured exception (eval/layer_order.json): a knee-length kurta placed over trousers is rendered as a dress and the trousers
+ * disappear (0 of 7 kept); the same kurta rendered FIRST and trousers second keeps both (8 of 8). A mid-thigh tunic kept the
+ * trousers in either order (3 of 3, 4 of 4), so putting every long top first costs nothing: 12 of 12 kept across both tops.
  */
 export function layerOrder(items: Item[]): Item[] {
   const rank = (i: Item) => (isLongTop(i) ? 0.5 : RENDER_RANK[i.kind]);
@@ -169,7 +170,7 @@ export function summarize(look: Look, byId: Map<string, Item>, brief: Brief): Pl
 }
 
 /** Deterministic stylist: enumerate every valid outfit, score, return the best `n` that don't share their core pieces. */
-export function fallbackPlan(all: Item[], brief: Brief, n = 3, maxCoreUse = 1): PlannedLook[] {
+export function fallbackPlan(all: Item[], brief: Brief, n = 3, maxCoreUse = 1, mustInclude?: string): PlannedLook[] {
   const by = (k: Kind) => all.filter((i) => i.kind === k);
   const outers: (Item | null)[] = [null, ...by("outer")];
   const cands: Item[][] = [];
@@ -177,7 +178,8 @@ export function fallbackPlan(all: Item[], brief: Brief, n = 3, maxCoreUse = 1): 
     for (const d of by("dress")) cands.push(o ? [d, o] : [d]);
     for (const t of by("top")) for (const b of by("bottom")) cands.push(o ? [b, t, o] : [b, t]);
   }
-  const scored = cands.map((c) => ({ c, s: scoreOutfit(c, brief) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
+  const scored = cands.filter((c) => !mustInclude || c.some((i) => i.id === mustInclude))
+    .map((c) => ({ c, s: scoreOutfit(c, brief) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
   const byId = new Map(all.map((i) => [i.id, i]));
   const picked: PlannedLook[] = [];
   const usedCore = new Map<string, number>();
@@ -190,6 +192,19 @@ export function fallbackPlan(all: Item[], brief: Brief, n = 3, maxCoreUse = 1): 
     if (picked.length === n) break;
   }
   return picked;
+}
+
+/** "Complete the look" for a store: up to 3 outfits that include `product`, everything else from what the shopper owns
+ *  where possible (owned pieces score higher, so a look buys as little as it can). */
+export function completeLook(product: Item, own: Item[], wears: Item["fit"][]): { brief: Brief; looks: PlannedLook[] } {
+  const brief: Brief = { occasion: product.tags.join(" "), formality: product.formality, tempC: null, rain: false, budget: null, wears: [...new Set([...wears, "unisex" as const])] };
+  const pool = [product, ...own.filter((i) => i.id !== product.id)];
+  let picked = fallbackPlan(pool, brief, 12, 2).filter((l) => l.items.includes(product.id)).slice(0, 3);
+  // looks without the product can crowd it out (Dev + linen blazer found none): then only outfits with the product compete
+  if (!picked.length) picked = fallbackPlan(pool, brief, 3, 2, product.id);
+  const looks = picked
+    .map((l, n) => ({ ...l, name: ["With what you own", "Another way", "Dressed down"][n] ?? l.name }));
+  return { brief, looks };
 }
 
 const LOOK_NAMES = ["The safe bet", "The easy upgrade", "The bold one"];

@@ -2,7 +2,7 @@
 // (Durable Object, see guard.ts) and owner tokens so only the person who uploaded a photo can use or delete what came from it.
 import { Clothsy, ClothsyError, humanError } from "./clothsy";
 import { plan } from "./agent";
-import { Item, fallbackPlan } from "./outfit";
+import { Item, completeLook } from "./outfit";
 import { Guard, Kind } from "./guard";
 import { ipKey, limitOf, readCapped, sameHex, TooLarge } from "./limits";
 import catalogJson from "./data/catalog.json";
@@ -396,9 +396,7 @@ export default {
         if (!closet || !product || product.source !== "shop") return json({ error: "bad request" }, 400);
         const mine = await ownedPieces(env, await caller(req), b.mine);
         const own = [...mine, ...closet.items];
-        const brief = { occasion: product.tags.join(" "), formality: product.formality, tempC: null, rain: false, budget: null, wears: [...closet.wears, "unisex" as const] };
-        const looks = fallbackPlan([product, ...own], brief, 12, 2).filter((l) => l.items.includes(product.id)).slice(0, 3)
-          .map((l, n) => ({ ...l, name: ["With what you own", "Another way", "Dressed down"][n] ?? l.name }));
+        const { brief, looks } = completeLook(product, own, closet.wears);
         return json({ product, looks, mine, brief: { ...brief, dressCode: `Complete the look: ${product.title}` }, trace: [], planner: "rules", weather: null });
       }
       if (p === "/api/photo" && req.method === "POST") {
