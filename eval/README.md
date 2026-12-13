@@ -20,7 +20,7 @@ npm run proof   # unit tests, colour-fidelity audit + chart, layer-order trials 
   model photo or the previous layer, garment = product photo, product title, consent). 32 returned an image. **1 failed**:
   Mira + pleated wide-leg trousers came back "did not pass safety screening" (Clothsy returned the credit). We kept it in the
   manifest and did not retry it.
-- 9 of the 33 use a second long top, a teal longline tunic that is **not in the store catalogue** (`garments/x-teal-tunic.jpg`,
+- 9 of the 33 use a second long top, a teal longline tunic (a generated product photo) that is **not in the store catalogue** (`garments/x-teal-tunic.jpg`,
   `extra_items.json`). It exists only to test layer order on a second garment (section 2).
 
 No render was left out. Seconds per layer (Clothsy job, start to image) over the 50 renders: median 17.2, middle half 16.8–24.9,
