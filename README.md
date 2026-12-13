@@ -14,19 +14,24 @@ Track: **Styling & Wardrobe** (wear what you own, buy only the gap), bridging in
 
 ## Measured, and you can rerun it: `npm ci && npm run proof`
 
-All numbers come from [`eval/`](eval/README.md): every Clothsy render we have (42 attempts, the one failure included), with scripts
+All numbers come from [`eval/`](eval/README.md): every Clothsy render we have (51 attempts, the one failure included), with scripts
 that recompute them. No API key needed, no credits spent.
 
 | what | result |
 |---|---|
-| Colour fidelity, 41 renders | median **89**/100, middle half 87–92, range 84–96. Negative control (same render vs the most different garment): median 26, max 55; the real garment scores higher in 41 of 41 |
-| Layer order, kurta + trousers, 15 trials | kurta on top: trousers survive **0 of 7**. Kurta first (Dresscode's order): **8 of 8** |
-| Buy only what's missing, 72 looks | 1.46 pieces to buy per look vs 2.50 for a store-only stylist (**42 % fewer**), ₹4,453 vs ₹7,116 new spend (37 % less) |
-| Store button, 26 product × closet pairs | 25 can be shown in a full outfit where every other piece is already owned |
+| Buy only what's missing: 400 random closets of 20–24 pieces × 20 occasions (24,000 looks) | **0.32 pieces to buy per look** (95% CI 0.31–0.34) vs 2.39 for a store-only stylist: **87% fewer** (CI 86–87%), 88% less new spend; 72% of looks need nothing new |
+| Store button, 26 product × demo-closet pairs | **26 of 26** shown in a full outfit where every other piece is already owned |
+| Layer order, 2 long tops × trousers, 22 trials | knee-length kurta on top: trousers survive **0 of 7**; long top first (Dresscode's order): **12 of 12** across both tops (one-sided Fisher p = 0.0007) |
+| Colour fidelity, 50 renders | median **90**/100, middle half 87–93, range 84–96. Negative control (same render vs the most different garment): median 23.5, max 55; the real garment scores higher in 50 of 50 |
+| Time per layer, 50 renders | median 17.2 s, middle half 16.8–24.9 s |
 | Live demo = committed data | 18 of 18 public renders byte-identical to what the site serves |
-| Tests | 19 unit tests + 8 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
+| Tests | 30 unit tests + 8 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
 
-Development history: [CHANGELOG.md](CHANGELOG.md) (all work dated inside the submission period, from 10 Dec 2026).
+The limits are written next to each result in [`eval/README.md`](eval/README.md): the closet pool is ours, the layer-order sample is
+10 and 12 trials (each trial is a paid try-on, and we kept the judges' reserve), and none of this measures returns.
+
+Development history: every commit is on `main` with its original date (from 10 Dec 2026); [CHANGELOG.md](CHANGELOG.md) explains the
+one edit made to it before publishing.
 
 ## What a user can do
 
@@ -49,7 +54,7 @@ Development history: [CHANGELOG.md](CHANGELOG.md) (all work dated inside the sub
 |---|---|
 | `POST /images` (free, 24 h ids) | Photos and garments are uploaded **ahead of time** (when you pick a model, and when looks appear) so the paid try-on starts without upload latency. Ids are cached for 23 h. |
 | `POST /tryons` + polling | Async create, then poll every 2.5 s, as documented, so the UI can show progress. |
-| One garment per call | **Chained try-ons**: the result of layer *n* becomes the person image for layer *n+1*, giving a full multi-garment outfit. A layer planner orders bottoms/dresses → tops → outer layers. |
+| One garment per call | **Chained try-ons**: the result of layer *n* becomes the person image for layer *n+1*, giving a full multi-garment outfit. A layer planner orders bottoms/dresses → tops → outer layers, and puts long tops (kurta, tunic) before the bottom, as measured. |
 | `title` | Every call sends the product title ("Unstructured blazer") so the engine knows what it is placing. |
 | `Idempotency-Key` | Derived from a hash of (person, garment), so a retry or a double tap can never pay twice, and identical requests are served from our cache. |
 | Error codes | Every documented code maps to a human message and a fix (e.g. `PERSON_PHOTO_REJECTED` → "Use a photo of just you, head to feet"). Retryable codes back off with the same key. |

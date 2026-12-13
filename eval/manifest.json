@@ -601,5 +601,156 @@
   "status": "success",
   "ms": 37476,
   "at": "2026-12-13T11:11:00Z"
+ },
+ {
+  "key": "07ad9bee109814c5e2cc3386315d1a3b10bc1a9c4b6f906e953603807bd21053",
+  "parent": "demo-mira",
+  "model": "mira",
+  "chain": [
+   "x-teal-tunic"
+  ],
+  "garment": "x-teal-tunic",
+  "kind": "top",
+  "title": "Longline tunic shirt",
+  "source": "eval-run",
+  "at": "2026-12-13T11:37:49.895Z",
+  "job": "1457bb60-fe55-45b6-9189-a931cc400ed8",
+  "status": "success",
+  "ms": 20976
+ },
+ {
+  "key": "cca58edd10fde8fe9ceb6d843476d6877157dd88dd5e9ccad0259866da08c0bb",
+  "parent": "step-07ad9bee109814c5e2cc3386315d1a3b10bc1a9c4b6f906e953603807bd21053",
+  "model": "mira",
+  "chain": [
+   "x-teal-tunic",
+   "c-mira-black-trousers"
+  ],
+  "garment": "c-mira-black-trousers",
+  "kind": "bottom",
+  "title": "Black trousers",
+  "source": "eval-run",
+  "at": "2026-12-13T11:38:11.848Z",
+  "job": "beebad37-273b-42ab-b5c8-449240aaad45",
+  "status": "success",
+  "ms": 16879
+ },
+ {
+  "key": "12c059527cd45ff6e9e4f268cc11850b4d427b3e2c99946d80f93f0c38212667",
+  "parent": "step-07ad9bee109814c5e2cc3386315d1a3b10bc1a9c4b6f906e953603807bd21053",
+  "model": "mira",
+  "chain": [
+   "x-teal-tunic",
+   "c-mira-jeans"
+  ],
+  "garment": "c-mira-jeans",
+  "kind": "bottom",
+  "title": "Straight jeans",
+  "source": "eval-run",
+  "at": "2026-12-13T11:38:30.163Z",
+  "job": "3527eeeb-be5f-41b6-a46d-4b0b8fc8f638",
+  "status": "success",
+  "ms": 16840
+ },
+ {
+  "key": "96e4a105e8dbf06abbe912fa66a68c8bf3676df3412db19fa4d4e2e1ecc7214c",
+  "parent": "demo-dev",
+  "model": "dev",
+  "chain": [
+   "x-teal-tunic"
+  ],
+  "garment": "x-teal-tunic",
+  "kind": "top",
+  "title": "Longline tunic shirt",
+  "source": "eval-run",
+  "at": "2026-12-13T11:38:48.771Z",
+  "job": "52214a52-0fb5-4ee6-a5b0-47800b491221",
+  "status": "success",
+  "ms": 19602
+ },
+ {
+  "key": "050caa1c089fcebc5e4492ffe75d1d53bd6fce53b6466775040c128c422091ab",
+  "parent": "step-96e4a105e8dbf06abbe912fa66a68c8bf3676df3412db19fa4d4e2e1ecc7214c",
+  "model": "dev",
+  "chain": [
+   "x-teal-tunic",
+   "s-charcoal-trousers"
+  ],
+  "garment": "s-charcoal-trousers",
+  "kind": "bottom",
+  "title": "Tailored trousers",
+  "source": "eval-run",
+  "at": "2026-12-13T11:39:10.186Z",
+  "job": "1676c90d-e044-4399-a4e1-7aeddfa8d5b7",
+  "status": "success",
+  "ms": 16969
+ },
+ {
+  "key": "a60e61ec9defe77754504664eb6afc1072e2bbc85328cd063e2b85e323846742",
+  "parent": "step-96e4a105e8dbf06abbe912fa66a68c8bf3676df3412db19fa4d4e2e1ecc7214c",
+  "model": "dev",
+  "chain": [
+   "x-teal-tunic",
+   "c-dev-chinos"
+  ],
+  "garment": "c-dev-chinos",
+  "kind": "bottom",
+  "title": "Chinos",
+  "source": "eval-run",
+  "at": "2026-12-13T11:39:28.572Z",
+  "job": "99ec99af-eb91-43e0-8570-dc182b795349",
+  "status": "success",
+  "ms": 16940
+ },
+ {
+  "key": "9995db4f7a01e5695abefb7ba5a26122e5f9fe907310ac2507bebce6390d0e4a",
+  "parent": "step-9149d501bbf39c1472c0818618bcec6e889fd7cfbf0243a0d22a81c7037f6fd2",
+  "model": "mira",
+  "chain": [
+   "c-mira-black-trousers",
+   "x-teal-tunic"
+  ],
+  "garment": "x-teal-tunic",
+  "kind": "top",
+  "title": "Longline tunic shirt",
+  "source": "eval-run",
+  "at": "2026-12-13T11:39:47.002Z",
+  "job": "770dfba0-dc57-4776-a835-9b9bdf72e6ff",
+  "status": "success",
+  "ms": 36487
+ },
+ {
+  "key": "b2bfa71256656a813e8cd4541a6e4a5a98fc900bb903a6c44ed5db2c731fb219",
+  "parent": "step-dcd33ee44ef20175fb514c74a556f920abd9ceb31bcf7a8ef6aa6ad5f38bfd03",
+  "model": "dev",
+  "chain": [
+   "s-charcoal-trousers",
+   "x-teal-tunic"
+  ],
+  "garment": "x-teal-tunic",
+  "kind": "top",
+  "title": "Longline tunic shirt",
+  "source": "eval-run",
+  "at": "2026-12-13T11:40:25.095Z",
+  "job": "321f6215-a87a-4380-8118-688fe84ba70e",
+  "status": "success",
+  "ms": 16794
+ },
+ {
+  "key": "61b10456f6962be23972ac1c1d180f820a52189f586de969edeb84aaafbec85f",
+  "parent": "step-ec5910228dfbe3a75f8cee880199e96d1be15249e3f12f98bf4b327eaec04cc6",
+  "model": "dev",
+  "chain": [
+   "c-dev-chinos",
+   "x-teal-tunic"
+  ],
+  "garment": "x-teal-tunic",
+  "kind": "top",
+  "title": "Longline tunic shirt",
+  "source": "eval-run",
+  "at": "2026-12-13T11:40:43.489Z",
+  "job": "8e6c0c48-4e52-4a1a-8749-fe40f20204cf",
+  "status": "success",
+  "ms": 16842
  }
 ]

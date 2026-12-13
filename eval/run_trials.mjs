@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 const KEY = process.env.CLOTHSY_API_KEY; if (!KEY) throw new Error("set CLOTHSY_API_KEY");
 const B = "https://api.clothsyai.fabricvton.com/api/v1", APP = new URL("..", import.meta.url).pathname, EV = new URL(".", import.meta.url).pathname, FLOOR = Number(process.env.FLOOR ?? 40);
-const items = [...JSON.parse(fs.readFileSync(`${APP}/src/data/catalog.json`)), ...Object.values(JSON.parse(fs.readFileSync(`${APP}/src/data/closets.json`))).flatMap((c) => c.items)];
+const items = [...JSON.parse(fs.readFileSync(`${APP}/src/data/catalog.json`)), ...Object.values(JSON.parse(fs.readFileSync(`${APP}/src/data/closets.json`))).flatMap((c) => c.items), ...JSON.parse(fs.readFileSync(`${EV}/extra_items.json`))];
 const byId = Object.fromEntries(items.map((i) => [i.id, i]));
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const H = { Authorization: `Bearer ${KEY}` };
@@ -25,7 +25,7 @@ async function layer(model, chain) { // returns key of the result for this chain
       const credits = (await api("/account")).credits;
       if (credits <= FLOOR) throw new Error(`credit floor reached (${credits})`);
       const t0 = Date.now();
-      const [pid, gid] = await Promise.all([upload(path), upload(`${APP}/public${g.img}`)]);
+      const [pid, gid] = await Promise.all([upload(path), upload(g.img.startsWith("/eval/") ? `${APP}${g.img}` : `${APP}/public${g.img}`)]);
       const rec = { key, parent: pk, model, chain: chain.slice(0, i + 1), garment: g.id, kind: g.kind, title: g.title, source: "eval-run", at: new Date().toISOString() };
       try {
         const t = await api("/tryons", { method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": `ev_${key.slice(0, 60)}` }, body: JSON.stringify({ personImageId: pid, garmentImageId: gid, title: g.title, consent: true }) });

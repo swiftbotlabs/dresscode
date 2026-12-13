@@ -1,4 +1,5 @@
-// Layer-order trials: a knee-length kurta and a pair of trousers/jeans, rendered in both orders on both demo models.
+// Layer-order trials: a long top (the knee-length kurta from the catalog, and an eval-only teal longline tunic) and a pair of
+// trousers/jeans, rendered in both orders on both demo models.
 //   A = bottom first, kurta on top (the "natural" order)      B = kurta first, bottom on top (what Dresscode does for long tops)
 // For each final render we measure, in fixed body bands, how much of the band is each garment's product colour:
 //   shins (74-86% of height): do the trousers survive (>= 10% of the band matches)? Reference = the same trousers rendered alone on the same model (layer 1 of
@@ -10,7 +11,7 @@ import sharp from "sharp";
 import { toLab, dE94, garmentColourPx, medianLab, GW } from "../public/fidelity-core.js";
 import { MANIFEST, ITEMS, P, px, renderFile, garmentFile } from "./lib.mjs";
 
-const KURTA = "s-kurta";
+const LONG = ["s-kurta", "x-teal-tunic"]; // two different long tops, so the result is not about one garment
 const okChain = (model, c) => MANIFEST.find((r) => r.model === model && (r.status ?? "success") === "success" && r.chain.join(">") === c.join(">"));
 async function bandLabs(file, y0, y1, x0 = 0.3, x1 = 0.7) {
   const { d, w, h } = await px(file, 96, 144);
@@ -32,18 +33,20 @@ async function bandShare(file, colour, y0, y1, x0 = 0.3, x1 = 0.7) {
   }
   return n ? Math.round((hit / n) * 100) : 0;
 }
-const kCol = garmentColourPx(await px(garmentFile(KURTA), GW));
 const pairs = [];
-for (const model of ["mira", "dev"]) for (const id of Object.keys(ITEMS)) {
+for (const top of LONG) for (const model of ["mira", "dev"]) for (const id of Object.keys(ITEMS)) {
   if (ITEMS[id].kind !== "bottom" || id.includes("skirt") || id.includes("shorts")) continue;
-  const A = okChain(model, [id, KURTA]), B = okChain(model, [KURTA, id]);
-  if (A || B) pairs.push({ model, bottom: id, A, B });
+  const A = okChain(model, [id, top]), B = okChain(model, [top, id]);
+  if (A || B) pairs.push({ top, model, bottom: id, A, B });
 }
+const kCols = {};
+for (const top of LONG) kCols[top] = garmentColourPx(await px(garmentFile(top), GW));
 const out = [];
 for (const p of pairs) {
   const alone = okChain(p.model, [p.bottom]);
   const bCol = alone ? medianLab(await bandLabs(renderFile(alone.key), 0.74, 0.86)) : garmentColourPx(await px(garmentFile(p.bottom), GW));
-  const row = { model: p.model, bottom: p.bottom, title: ITEMS[p.bottom].title, shinReference: alone ? "trousers-only render" : "product photo" };
+  const kCol = kCols[p.top];
+  const row = { top: p.top, topTitle: ITEMS[p.top].title, model: p.model, bottom: p.bottom, title: ITEMS[p.bottom].title, shinReference: alone ? "trousers-only render" : "product photo" };
   for (const o of ["A", "B"]) {
     if (!p[o]) continue;
     const f = renderFile(p[o].key);
@@ -52,16 +55,34 @@ for (const p of pairs) {
   }
   out.push(row);
 }
-const tally = (o, f) => `${out.filter((r) => r[o] && r[o][f]).length} of ${out.filter((r) => r[o]).length}`;
-const summary = {
-  A_bottomFirst: { bottomKept: tally("A", "bottomKept"), kurtaKept: tally("A", "kurtaKept") },
-  B_kurtaFirst: { bottomKept: tally("B", "bottomKept"), kurtaKept: tally("B", "kurtaKept"), kneeLength: tally("B", "kneeLength") },
-  bothOrders: out.filter((r) => r.A && r.B).length,
+// Wilson 95% interval for k of n, and a one-sided Fisher exact test that order B keeps the trousers more often than order A.
+const wilson = (k, n) => { if (!n) return null; const z = 1.96, ph = k / n, d = 1 + z * z / n, c = (ph + z * z / (2 * n)) / d, m = (z * Math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n))) / d; return [Math.max(0, c - m), Math.min(1, c + m)].map((v) => Math.round(v * 100)); };
+const lf = (n) => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
+const hyp = (a, b, c, d) => Math.exp(lf(a + b) + lf(c + d) + lf(a + c) + lf(b + d) - lf(a + b + c + d) - lf(a) - lf(b) - lf(c) - lf(d));
+function fisherGreater(kB, nB, kA, nA) { // P(B kept >= kB | margins)
+  const K = kA + kB; let p = 0;
+  for (let x = kB; x <= Math.min(K, nB); x++) { const y = K - x; if (y < 0 || y > nA) continue; p += hyp(x, nB - x, y, nA - y); }
+  return p;
+}
+const cnt = (rows, o, f) => [rows.filter((r) => r[o] && r[o][f]).length, rows.filter((r) => r[o]).length];
+const block = (rows) => {
+  const [aK, aN] = cnt(rows, "A", "bottomKept"), [bK, bN] = cnt(rows, "B", "bottomKept");
+  const [aT] = cnt(rows, "A", "kurtaKept"), [bT] = cnt(rows, "B", "kurtaKept"), [bL] = cnt(rows, "B", "kneeLength");
+  return {
+    A_bottomFirst: { bottomKept: `${aK} of ${aN}`, bottomKeptCI95: wilson(aK, aN), topVisible: `${aT} of ${aN}` },
+    B_topFirst: { bottomKept: `${bK} of ${bN}`, bottomKeptCI95: wilson(bK, bN), topVisible: `${bT} of ${bN}`, topStillLong: `${bL} of ${bN}` },
+    fisherOneSidedP: Number(fisherGreater(bK, bN, aK, aN).toPrecision(2)),
+  };
 };
+const summary = { pooled: block(out), perTop: Object.fromEntries(LONG.map((t) => [t, block(out.filter((r) => r.top === t))])), bothOrders: out.filter((r) => r.A && r.B).length,
+  note: "Each trial is one live try-on per order. n is set by the credits we could spend without touching the judges' reserve." };
 fs.writeFileSync(P("eval/layer_order.json"), JSON.stringify({ summary, trials: out }, null, 1));
-console.log("A (trousers first, kurta on top): trousers survive", summary.A_bottomFirst.bottomKept, "| kurta visible", summary.A_bottomFirst.kurtaKept);
-console.log("B (kurta first, trousers on top): trousers survive", summary.B_kurtaFirst.bottomKept, "| kurta visible", summary.B_kurtaFirst.kurtaKept, "| kurta still knee-length", summary.B_kurtaFirst.kneeLength);
-for (const r of out) console.log(`  ${r.model} + ${r.bottom}: A ${r.A ? `${r.A.bottomKept ? "kept" : "LOST"} (${r.A.shinsBottom}%)` : "-"}   B ${r.B ? `${r.B.bottomKept ? "kept" : "LOST"} (${r.B.shinsBottom}%), kurta ${r.B.kneeLength ? "knee-length" : "shortened"} (${r.B.thighsKurta}%)` : "-"}`);
+const S = summary.pooled;
+console.log("POOLED  A (bottom first, long top on top): trousers survive", S.A_bottomFirst.bottomKept, "CI", S.A_bottomFirst.bottomKeptCI95, "| top visible", S.A_bottomFirst.topVisible);
+console.log("POOLED  B (long top first, bottom on top): trousers survive", S.B_topFirst.bottomKept, "CI", S.B_topFirst.bottomKeptCI95, "| top visible", S.B_topFirst.topVisible, "| still long", S.B_topFirst.topStillLong);
+console.log("Fisher one-sided p =", S.fisherOneSidedP);
+for (const t of LONG) console.log(` ${t}: A ${summary.perTop[t].A_bottomFirst.bottomKept}  B ${summary.perTop[t].B_topFirst.bottomKept}  p=${summary.perTop[t].fisherOneSidedP}`);
+for (const r of out) console.log(`  ${r.top} ${r.model} + ${r.bottom}: A ${r.A ? `${r.A.bottomKept ? "kept" : "LOST"} (${r.A.shinsBottom}%)` : "-"}   B ${r.B ? `${r.B.bottomKept ? "kept" : "LOST"} (${r.B.shinsBottom}%), top ${r.B.kneeLength ? "long" : "shortened"} (${r.B.thighsKurta}%) torso ${r.B.torsoKurta}%` : "-"}`);
 
 // contact sheet: one column per trial pair, A on top, B below
 const TW = 200, TH = 300, LAB = 34, cols = out.filter((r) => r.A && r.B);
@@ -69,7 +90,7 @@ const tiles = [];
 const label = (t, c) => Buffer.from(`<svg width="${TW}" height="${LAB}"><rect width="100%" height="100%" fill="#fff"/><text x="6" y="22" font-family="sans-serif" font-size="14" fill="${c}">${t}</text></svg>`);
 for (let i = 0; i < cols.length; i++) {
   const r = cols[i], x = i * TW;
-  tiles.push({ input: label(`${r.model} + ${ITEMS[r.bottom].title}`.slice(0, 26), "#111"), left: x, top: 0 });
+  tiles.push({ input: label(`${r.top === "s-kurta" ? "Kurta" : "Tunic"}, ${r.model}, ${ITEMS[r.bottom].title}`.slice(0, 26), "#111"), left: x, top: 0 });
   for (const [j, o] of ["A", "B"].entries()) {
     const y = LAB + j * (TH + LAB);
     tiles.push({ input: await sharp(renderFile(r[o].key)).resize(TW, TH).toBuffer(), left: x, top: y });

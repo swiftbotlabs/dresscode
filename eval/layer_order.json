@@ -1,18 +1,74 @@
 {
  "summary": {
-  "A_bottomFirst": {
-   "bottomKept": "0 of 7",
-   "kurtaKept": "7 of 7"
+  "pooled": {
+   "A_bottomFirst": {
+    "bottomKept": "3 of 10",
+    "bottomKeptCI95": [
+     11,
+     60
+    ],
+    "topVisible": "10 of 10"
+   },
+   "B_topFirst": {
+    "bottomKept": "12 of 12",
+    "bottomKeptCI95": [
+     76,
+     100
+    ],
+    "topVisible": "12 of 12",
+    "topStillLong": "9 of 12"
+   },
+   "fisherOneSidedP": 0.0007
   },
-  "B_kurtaFirst": {
-   "bottomKept": "8 of 8",
-   "kurtaKept": "8 of 8",
-   "kneeLength": "7 of 8"
+  "perTop": {
+   "s-kurta": {
+    "A_bottomFirst": {
+     "bottomKept": "0 of 7",
+     "bottomKeptCI95": [
+      0,
+      35
+     ],
+     "topVisible": "7 of 7"
+    },
+    "B_topFirst": {
+     "bottomKept": "8 of 8",
+     "bottomKeptCI95": [
+      68,
+      100
+     ],
+     "topVisible": "8 of 8",
+     "topStillLong": "7 of 8"
+    },
+    "fisherOneSidedP": 0.00016
+   },
+   "x-teal-tunic": {
+    "A_bottomFirst": {
+     "bottomKept": "3 of 3",
+     "bottomKeptCI95": [
+      44,
+      100
+     ],
+     "topVisible": "3 of 3"
+    },
+    "B_topFirst": {
+     "bottomKept": "4 of 4",
+     "bottomKeptCI95": [
+      51,
+      100
+     ],
+     "topVisible": "4 of 4",
+     "topStillLong": "2 of 4"
+    },
+    "fisherOneSidedP": 1
+   }
   },
-  "bothOrders": 7
+  "bothOrders": 10,
+  "note": "Each trial is one live try-on per order. n is set by the credits we could spend without touching the judges' reserve."
  },
  "trials": [
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "mira",
    "bottom": "s-cream-trousers",
    "title": "Pleated wide-leg trousers",
@@ -28,6 +84,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "mira",
    "bottom": "s-charcoal-trousers",
    "title": "Tailored trousers",
@@ -52,6 +110,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "mira",
    "bottom": "c-mira-jeans",
    "title": "Straight jeans",
@@ -76,6 +136,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "mira",
    "bottom": "c-mira-black-trousers",
    "title": "Black trousers",
@@ -100,6 +162,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "dev",
    "bottom": "s-cream-trousers",
    "title": "Pleated wide-leg trousers",
@@ -124,6 +188,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "dev",
    "bottom": "s-charcoal-trousers",
    "title": "Tailored trousers",
@@ -148,6 +214,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "dev",
    "bottom": "c-dev-chinos",
    "title": "Chinos",
@@ -172,6 +240,8 @@
    }
   },
   {
+   "top": "s-kurta",
+   "topTitle": "Cotton kurta",
    "model": "dev",
    "bottom": "c-dev-jeans",
    "title": "Dark jeans",
@@ -193,6 +263,101 @@
     "bottomKept": true,
     "kurtaKept": true,
     "kneeLength": true
+   }
+  },
+  {
+   "top": "x-teal-tunic",
+   "topTitle": "Longline tunic shirt",
+   "model": "mira",
+   "bottom": "c-mira-jeans",
+   "title": "Straight jeans",
+   "shinReference": "trousers-only render",
+   "B": {
+    "key": "12c059527cd45ff6e9e4f268cc11850b4d427b3e2c99946d80f93f0c38212667",
+    "shinsBottom": 83,
+    "torsoKurta": 53,
+    "thighsKurta": 49,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "top": "x-teal-tunic",
+   "topTitle": "Longline tunic shirt",
+   "model": "mira",
+   "bottom": "c-mira-black-trousers",
+   "title": "Black trousers",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "9995db4f7a01e5695abefb7ba5a26122e5f9fe907310ac2507bebce6390d0e4a",
+    "shinsBottom": 82,
+    "torsoKurta": 58,
+    "thighsKurta": 38,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   },
+   "B": {
+    "key": "cca58edd10fde8fe9ceb6d843476d6877157dd88dd5e9ccad0259866da08c0bb",
+    "shinsBottom": 81,
+    "torsoKurta": 53,
+    "thighsKurta": 49,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": true
+   }
+  },
+  {
+   "top": "x-teal-tunic",
+   "topTitle": "Longline tunic shirt",
+   "model": "dev",
+   "bottom": "s-charcoal-trousers",
+   "title": "Tailored trousers",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "b2bfa71256656a813e8cd4541a6e4a5a98fc900bb903a6c44ed5db2c731fb219",
+    "shinsBottom": 35,
+    "torsoKurta": 43,
+    "thighsKurta": 12,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": false
+   },
+   "B": {
+    "key": "050caa1c089fcebc5e4492ffe75d1d53bd6fce53b6466775040c128c422091ab",
+    "shinsBottom": 38,
+    "torsoKurta": 40,
+    "thighsKurta": 12,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": false
+   }
+  },
+  {
+   "top": "x-teal-tunic",
+   "topTitle": "Longline tunic shirt",
+   "model": "dev",
+   "bottom": "c-dev-chinos",
+   "title": "Chinos",
+   "shinReference": "trousers-only render",
+   "A": {
+    "key": "61b10456f6962be23972ac1c1d180f820a52189f586de969edeb84aaafbec85f",
+    "shinsBottom": 38,
+    "torsoKurta": 40,
+    "thighsKurta": 13,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": false
+   },
+   "B": {
+    "key": "a60e61ec9defe77754504664eb6afc1072e2bbc85328cd063e2b85e323846742",
+    "shinsBottom": 42,
+    "torsoKurta": 40,
+    "thighsKurta": 12,
+    "bottomKept": true,
+    "kurtaKept": true,
+    "kneeLength": false
    }
   }
  ]

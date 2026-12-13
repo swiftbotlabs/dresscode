@@ -1,31 +1,31 @@
 {
  "summary": {
-  "renders": 42,
-  "succeeded": 41,
+  "renders": 51,
+  "succeeded": 50,
   "failedTryons": 1,
   "unmeasurable": 0,
   "score": {
-   "n": 41,
-   "median": 89,
-   "p25": 87,
-   "p75": 92,
+   "n": 50,
+   "median": 90,
+   "p25": 87.25,
+   "p75": 92.75,
    "min": 84,
    "max": 96,
-   "mean": 89.9
+   "mean": 90.1
   },
   "below70": 0,
-  "atLeast85": 40,
+  "atLeast85": 49,
   "negativeControl": {
-   "n": 41,
-   "median": 26,
+   "n": 50,
+   "median": 23.5,
    "p25": 15,
-   "p75": 36,
+   "p75": 35.75,
    "min": 0,
    "max": 55,
-   "mean": 24.6
+   "mean": 24.2
   },
-  "separatedPairs": 41,
-  "pairsCompared": 41,
+  "separatedPairs": 50,
+  "pairsCompared": 50,
   "byKind": {
    "dress": {
     "n": 3,
@@ -37,22 +37,22 @@
     "mean": 87.3
    },
    "top": {
-    "n": 15,
-    "median": 88,
+    "n": 20,
+    "median": 89.5,
     "p25": 87,
-    "p75": 91,
+    "p75": 91.5,
     "min": 86,
     "max": 96,
-    "mean": 89.6
+    "mean": 90
    },
    "bottom": {
-    "n": 16,
+    "n": 20,
     "median": 92,
     "p25": 90.75,
     "p75": 93,
     "min": 84,
     "max": 95,
-    "mean": 91.3
+    "mean": 91.4
    },
    "outer": {
     "n": 7,
@@ -63,6 +63,15 @@
     "max": 89,
     "mean": 88.1
    }
+  },
+  "secondsPerLayer": {
+   "n": 50,
+   "median": 17.2,
+   "p25": 16.8,
+   "p75": 24.9,
+   "min": 12.7,
+   "max": 58.7,
+   "mean": 21.7
   }
  },
  "rows": [
@@ -689,6 +698,141 @@
    "rendered": "#162744",
    "wrongGarment": "s-kurta",
    "wrongScore": 10
+  },
+  {
+   "key": "07ad9bee1098",
+   "model": "mira",
+   "chain": "x-teal-tunic",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "status": "success",
+   "source": "eval-run",
+   "score": 91,
+   "changedPct": 16,
+   "product": "#1f4c4a",
+   "rendered": "#065752",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 17
+  },
+  {
+   "key": "cca58edd10fd",
+   "model": "mira",
+   "chain": "x-teal-tunic > c-mira-black-trousers",
+   "garment": "c-mira-black-trousers",
+   "kind": "bottom",
+   "status": "success",
+   "source": "eval-run",
+   "score": 93,
+   "changedPct": 8,
+   "product": "#272727",
+   "rendered": "#333335",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 36
+  },
+  {
+   "key": "12c059527cd4",
+   "model": "mira",
+   "chain": "x-teal-tunic > c-mira-jeans",
+   "garment": "c-mira-jeans",
+   "kind": "bottom",
+   "status": "success",
+   "source": "eval-run",
+   "score": 90,
+   "changedPct": 3,
+   "product": "#283953",
+   "rendered": "#142e50",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 6
+  },
+  {
+   "key": "96e4a105e8db",
+   "model": "dev",
+   "chain": "x-teal-tunic",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "status": "success",
+   "source": "eval-run",
+   "score": 95,
+   "changedPct": 11,
+   "product": "#1f4c4a",
+   "rendered": "#0b4744",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 18
+  },
+  {
+   "key": "050caa1c089f",
+   "model": "dev",
+   "chain": "x-teal-tunic > s-charcoal-trousers",
+   "garment": "s-charcoal-trousers",
+   "kind": "bottom",
+   "status": "success",
+   "source": "eval-run",
+   "score": 92,
+   "changedPct": 7,
+   "product": "#4a4a4a",
+   "rendered": "#3a3b3d",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 47
+  },
+  {
+   "key": "a60e61ec9def",
+   "model": "dev",
+   "chain": "x-teal-tunic > c-dev-chinos",
+   "garment": "c-dev-chinos",
+   "kind": "bottom",
+   "status": "success",
+   "source": "eval-run",
+   "score": 91,
+   "changedPct": 7,
+   "product": "#9d8162",
+   "rendered": "#8d6e4b",
+   "wrongGarment": "s-knit-polo",
+   "wrongScore": 27
+  },
+  {
+   "key": "9995db4f7a01",
+   "model": "mira",
+   "chain": "c-mira-black-trousers > x-teal-tunic",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "status": "success",
+   "source": "eval-run",
+   "score": 90,
+   "changedPct": 14,
+   "product": "#1f4c4a",
+   "rendered": "#043835",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 17
+  },
+  {
+   "key": "b2bfa7125665",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > x-teal-tunic",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "status": "success",
+   "source": "eval-run",
+   "score": 86,
+   "changedPct": 10,
+   "product": "#1f4c4a",
+   "rendered": "#096461",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 18
+  },
+  {
+   "key": "61b10456f696",
+   "model": "dev",
+   "chain": "c-dev-chinos > x-teal-tunic",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "status": "success",
+   "source": "eval-run",
+   "score": 94,
+   "changedPct": 11,
+   "product": "#1f4c4a",
+   "rendered": "#0a4440",
+   "wrongGarment": "s-kurta",
+   "wrongScore": 18
   }
  ]
 }

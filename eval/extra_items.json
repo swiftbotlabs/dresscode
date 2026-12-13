@@ -1,0 +1,5 @@
+[
+ {"id": "x-teal-tunic", "title": "Longline tunic shirt", "kind": "top", "colorName": "teal", "color": "#1f6b5e", "formality": 3, "warmth": 1,
+  "tags": ["office", "puja"], "price": 0, "source": "shop", "fit": "unisex", "img": "/eval/garments/x-teal-tunic.jpg", "long": true, "v": "eval1",
+  "note": "Evaluation-only garment (a second long top for the layer-order trials, 13 Dec). Not in the app's catalogue, so the live stylist never offers it."}
+]

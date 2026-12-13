@@ -32,10 +32,12 @@ const summary = {
   score: s(scored), below70: scored.filter((x) => x < 70).length, atLeast85: scored.filter((x) => x >= 85).length,
   negativeControl: s(neg), separatedPairs: ok.filter((r) => r.score !== null && r.wrongScore !== null && r.score > r.wrongScore).length,
   pairsCompared: ok.filter((r) => r.score !== null && r.wrongScore !== null).length, byKind,
+  secondsPerLayer: s(MANIFEST.filter((r) => (r.status ?? "success") === "success" && r.ms).map((r) => Math.round(r.ms / 100) / 10)),
 };
 fs.writeFileSync(P("eval/fidelity_report.json"), JSON.stringify({ summary, rows }, null, 1));
 console.log(`renders ${summary.renders} (try-ons that failed: ${summary.failedTryons}; renders the check could not measure: ${summary.unmeasurable})`);
 console.log(`colour match: median ${summary.score.median}, middle half ${summary.score.p25}-${summary.score.p75}, range ${summary.score.min}-${summary.score.max}, mean ${summary.score.mean}; ${summary.atLeast85} of ${scored.length} >= 85, ${summary.below70} below 70`);
+console.log(`seconds per layer (Clothsy job, start to image): median ${summary.secondsPerLayer.median}, middle half ${summary.secondsPerLayer.p25}-${summary.secondsPerLayer.p75}, slowest ${summary.secondsPerLayer.max} (n=${summary.secondsPerLayer.n})`);
 console.log(`negative control (scored against the most different garment): median ${summary.negativeControl.median}, range ${summary.negativeControl.min}-${summary.negativeControl.max}; real garment scored higher in ${summary.separatedPairs} of ${summary.pairsCompared}`);
 for (const [k, v] of Object.entries(byKind)) console.log(`  ${k}: n=${v.n} median ${v.median} (${v.min}-${v.max})`);
 console.log("\nworst five:"); for (const r of [...ok].filter((r) => r.score !== null).sort((a, b) => a.score - b.score).slice(0, 5)) console.log(`  ${r.score}  ${r.model}: ${r.chain}  product ${r.product} vs rendered ${r.rendered}`);
