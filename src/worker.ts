@@ -155,6 +155,9 @@ async function handleAddItem(env: Env, req: Request, ip: string): Promise<Respon
 // ---- person references: demo model | uploaded photo | previous layer result -------------------------------------------
 type PersonRef = { demo: string } | { photo: string } | { step: string };
 
+/** A layer is saved under exactly what went into it: who (or which earlier layer), which garment, which photo version. */
+const stepKey = (pk: string, g: { id: string; v?: unknown }) => sha(`${pk}>${g.id}@${g.v ?? 0}`);
+
 function personKey(p: unknown): string | null {
   if (!p || typeof p !== "object") return null;
   const o = p as Record<string, unknown>;
@@ -239,6 +242,18 @@ async function reserveCredit(env: Env, ip: string, judge = false): Promise<strin
 }
 
 // ---- handlers ------------------------------------------------------------------------------------------------------------
+async function chainSaved(env: Env, pk: string, look: unknown): Promise<boolean> {
+  if (!Array.isArray(look) || !look.length || look.length > 4) return false;
+  for (const id of look) {
+    const g = ALL.get(String(id));
+    if (!g) return false;
+    const key = await stepKey(pk, g);
+    if (!(await env.CACHE.get(`resmeta:${key}`))) return false;
+    pk = `step-${key}`;
+  }
+  return true;
+}
+
 async function handleStepStart(env: Env, req: Request, ip: string): Promise<Response> {
   const body = await readJson(req);
   const pk = personKey(body.person);
@@ -247,7 +262,7 @@ async function handleStepStart(env: Env, req: Request, ip: string): Promise<Resp
   const who = await caller(req);
   const auth = await authorize(env, who, pk, g.id);
   if (!auth.ok) return json({ status: "failed", code: auth.code, ...humanError(auth.code) }, 410);
-  const key = await sha(`${pk}>${g.id}@${g.v ?? 0}`);
+  const key = await stepKey(pk, g);
   const t0 = Date.now();
   if (await env.CACHE.get(`resmeta:${key}`)) return json({ key, status: "success", cached: true, ms: 0 });
   const job = await env.CACHE.get(`job:${key}`, "json") as { id: string; t: number } | null;
@@ -410,6 +425,15 @@ export default {
         const who = await caller(req);
         ctx.waitUntil(warm(env, req, who, b.person, Array.isArray(b.garments) ? b.garments.slice(0, 4).map(String) : []).catch(() => {}));
         return json({ ok: true });
+      }
+      if (p === "/api/saved" && req.method === "POST") {
+        // Which looks open at once on a demo model: every layer of the chain is already rendered. Reads our cache only.
+        const b = await readJson(req);
+        const pk = personKey(b.person);
+        if (!pk?.startsWith("demo-") || !Array.isArray(b.looks)) return json({ saved: [] });
+        if (!(await allow(env, "saved", ip, limitOf(env.WARM_PER_IP, 150)))) return tooMany();
+        const saved = await Promise.all(b.looks.slice(0, 3).map((l: unknown) => chainSaved(env, pk, l)));
+        return json({ saved });
       }
       if (p === "/api/forget" && req.method === "POST") {
         if (!(await allow(env, "forget", ip, limitOf(env.FORGET_PER_IP, 60)))) return tooMany();

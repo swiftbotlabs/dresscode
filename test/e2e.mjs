@@ -28,6 +28,12 @@ await t("layer 2 chains on layer 1's result", async () => {
   k2 = r.key; for (let i = 0; i < 5 && r.status !== "success"; i++) r = await j(`/api/step/${k2}`);
   assert.equal(r.status, "success");
 });
+await t("saved looks are named correctly: whole chain only, demo models only", async () => {
+  const r = await j("/api/saved", { person: { demo: "dev" }, looks: [["c-dev-chinos", "s-white-oxford"], ["c-dev-chinos", "s-linen-shorts"], ["nope"]] });
+  assert.deepEqual(r.saved, [true, false, false]);
+  assert.deepEqual((await j("/api/saved", { person: { photo: k1 }, looks: [["c-dev-chinos"]] })).saved, []);
+  assert.deepEqual((await j("/api/saved", { person: { demo: "mira" }, looks: [["c-dev-chinos"]] })).saved, [false], "another person's saved layer must not count");
+});
 await t("same request again = cache hit, no new credit", async () => {
   const before = (await (await fetch(M + "/__log")).json()).credits;
   const r = await j("/api/step", { person: { demo: "dev" }, garment: "c-dev-chinos" });

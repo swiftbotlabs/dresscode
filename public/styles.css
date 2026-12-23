@@ -100,6 +100,7 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .look h3 { font: 600 19px var(--serif); margin: 0 0 6px; }
 .why { margin: 0 0 6px; }
 .note { margin: 0; color: var(--muted); font-size: 14px; }
+.look .saved { display: inline-block; margin: 0 0 8px; padding: 3px 9px; border-radius: 99px; font-size: 13px; font-weight: 600; color: #1d5c34; background: #e3efe4; }
 .look-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; font-size: 14px; }
 .see { background: var(--accent); color: var(--accent-ink); }
 

@@ -224,6 +224,10 @@ function renderLooks(looks) {
     el.querySelector(".see").addEventListener("click", () => fit(l));
     box.append(el);
   });
+  // tell people which looks need no live try-on (demo models only)
+  if (S.person?.demo && looks.length) api("/api/saved", { person: S.person, looks: looks.map((l) => l.items) }).then((r) => {
+    (r.saved || []).forEach((yes, n) => { const h = box.children[n]?.querySelector("h3"); if (yes && h) h.insertAdjacentHTML("afterend", `<p class="saved">Opens at once</p>`); });
+  }).catch(() => {});
 }
 
 // ---------- 4. fitting room: chained, progressive try-on ----------
