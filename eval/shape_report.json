@@ -1,0 +1,592 @@
+{
+ "summary": {
+  "renders": 50,
+  "top1SameKind": 19,
+  "top2SameKind": 30,
+  "expectedByChance": 6.7,
+  "top1AllProducts": 17,
+  "products": 27,
+  "garmentsTested": 19,
+  "garmentsAlwaysFirst": 9
+ },
+ "byGarment": {
+  "s-floral-dress": {
+   "n": 1,
+   "first": 1
+  },
+  "s-kurta": {
+   "n": 10,
+   "first": 1
+  },
+  "s-midi-skirt": {
+   "n": 1,
+   "first": 1
+  },
+  "c-mira-sundress": {
+   "n": 1,
+   "first": 1
+  },
+  "s-charcoal-trousers": {
+   "n": 5,
+   "first": 0
+  },
+  "c-dev-chinos": {
+   "n": 3,
+   "first": 2
+  },
+  "s-cream-trousers": {
+   "n": 3,
+   "first": 2
+  },
+  "s-linen-blazer": {
+   "n": 2,
+   "first": 2
+  },
+  "s-linen-shirt": {
+   "n": 1,
+   "first": 0
+  },
+  "c-dev-blue-shirt": {
+   "n": 2,
+   "first": 0
+  },
+  "s-navy-blazer": {
+   "n": 4,
+   "first": 0
+  },
+  "c-mira-black-trousers": {
+   "n": 3,
+   "first": 0
+  },
+  "c-mira-jeans": {
+   "n": 3,
+   "first": 1
+  },
+  "c-dev-jeans": {
+   "n": 2,
+   "first": 2
+  },
+  "s-black-dress": {
+   "n": 1,
+   "first": 1
+  },
+  "s-knit-polo": {
+   "n": 1,
+   "first": 1
+  },
+  "s-silk-blouse": {
+   "n": 1,
+   "first": 1
+  },
+  "s-denim-jacket": {
+   "n": 1,
+   "first": 1
+  },
+  "x-teal-tunic": {
+   "n": 5,
+   "first": 2
+  }
+ },
+ "rows": [
+  {
+   "key": "e16109617917",
+   "garment": "s-floral-dress",
+   "kind": "dress",
+   "of": 3,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-floral-dress",
+   "chain": "s-floral-dress"
+  },
+  {
+   "key": "126eba6eb337",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 10,
+   "first": "x-teal-tunic",
+   "chain": "s-kurta"
+  },
+  {
+   "key": "9ab5da671727",
+   "garment": "s-midi-skirt",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-midi-skirt",
+   "chain": "s-midi-skirt"
+  },
+  {
+   "key": "40355fd99fe4",
+   "garment": "c-mira-sundress",
+   "kind": "dress",
+   "of": 3,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "c-mira-sundress",
+   "chain": "c-mira-sundress"
+  },
+  {
+   "key": "dcd33ee44ef2",
+   "garment": "s-charcoal-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 6,
+   "rankAll": 6,
+   "first": "c-dev-jeans",
+   "chain": "s-charcoal-trousers"
+  },
+  {
+   "key": "ec5910228dfb",
+   "garment": "c-dev-chinos",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "c-dev-jeans",
+   "chain": "c-dev-chinos"
+  },
+  {
+   "key": "4c3dbf1284af",
+   "garment": "s-cream-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-cream-trousers",
+   "chain": "s-kurta > s-cream-trousers"
+  },
+  {
+   "key": "b53e4f36b8d2",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 8,
+   "first": "x-teal-tunic",
+   "chain": "s-midi-skirt > s-kurta"
+  },
+  {
+   "key": "2b7f4c33ddaf",
+   "garment": "s-linen-blazer",
+   "kind": "outer",
+   "of": 6,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-linen-blazer",
+   "chain": "c-mira-sundress > s-linen-blazer"
+  },
+  {
+   "key": "9ca0e6ff3cf8",
+   "garment": "s-linen-shirt",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "s-white-oxford",
+   "chain": "s-charcoal-trousers > s-linen-shirt"
+  },
+  {
+   "key": "6e3fc984507a",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 2,
+   "rankAll": 5,
+   "first": "x-teal-tunic",
+   "chain": "c-dev-chinos > s-kurta"
+  },
+  {
+   "key": "a403cd090d38",
+   "garment": "c-dev-blue-shirt",
+   "kind": "top",
+   "of": 10,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "s-white-oxford",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt"
+  },
+  {
+   "key": "f77f927c9f17",
+   "garment": "c-dev-blue-shirt",
+   "kind": "top",
+   "of": 10,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "s-white-oxford",
+   "chain": "c-dev-chinos > c-dev-blue-shirt"
+  },
+  {
+   "key": "6da3d737859e",
+   "garment": "s-navy-blazer",
+   "kind": "outer",
+   "of": 6,
+   "rank": 2,
+   "rankAll": 5,
+   "first": "s-linen-blazer",
+   "chain": "s-kurta > s-cream-trousers > s-navy-blazer"
+  },
+  {
+   "key": "8c79a255d2f7",
+   "garment": "s-navy-blazer",
+   "kind": "outer",
+   "of": 6,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "s-linen-blazer",
+   "chain": "c-dev-chinos > s-kurta > s-navy-blazer"
+  },
+  {
+   "key": "ea02448a817c",
+   "garment": "s-linen-blazer",
+   "kind": "outer",
+   "of": 6,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-linen-blazer",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt > s-linen-blazer"
+  },
+  {
+   "key": "4326ec2e5ef6",
+   "garment": "s-navy-blazer",
+   "kind": "outer",
+   "of": 6,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "s-linen-blazer",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt > s-navy-blazer"
+  },
+  {
+   "key": "5707da627b70",
+   "garment": "s-navy-blazer",
+   "kind": "outer",
+   "of": 6,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "s-linen-blazer",
+   "chain": "c-dev-chinos > c-dev-blue-shirt > s-navy-blazer"
+  },
+  {
+   "key": "b408ff695f48",
+   "garment": "c-mira-black-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 3,
+   "rankAll": 4,
+   "first": "s-midi-skirt",
+   "chain": "s-kurta > c-mira-black-trousers"
+  },
+  {
+   "key": "03740921ab2a",
+   "garment": "c-mira-jeans",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "c-dev-jeans",
+   "chain": "s-kurta > c-mira-jeans"
+  },
+  {
+   "key": "7f99ce6631a8",
+   "garment": "s-charcoal-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 5,
+   "rankAll": 5,
+   "first": "s-cream-trousers",
+   "chain": "s-kurta > s-charcoal-trousers"
+  },
+  {
+   "key": "a213104936f1",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 1,
+   "rankAll": 4,
+   "first": "s-kurta",
+   "chain": "s-kurta"
+  },
+  {
+   "key": "895656d42ccf",
+   "garment": "c-dev-chinos",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "c-dev-chinos",
+   "chain": "s-kurta > c-dev-chinos"
+  },
+  {
+   "key": "3afafeabe403",
+   "garment": "s-charcoal-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 6,
+   "rankAll": 6,
+   "first": "s-cream-trousers",
+   "chain": "s-kurta > s-charcoal-trousers"
+  },
+  {
+   "key": "d55d2bf2f456",
+   "garment": "c-dev-jeans",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "c-dev-jeans",
+   "chain": "s-kurta > c-dev-jeans"
+  },
+  {
+   "key": "1abc330a444b",
+   "garment": "s-cream-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "c-dev-chinos",
+   "chain": "s-kurta > s-cream-trousers"
+  },
+  {
+   "key": "9149d501bbf3",
+   "garment": "c-mira-black-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "c-dev-jeans",
+   "chain": "c-mira-black-trousers"
+  },
+  {
+   "key": "c7dacf18cbb8",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 12,
+   "first": "s-silk-blouse",
+   "chain": "c-mira-black-trousers > s-kurta"
+  },
+  {
+   "key": "0d84424461bf",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 12,
+   "first": "s-silk-blouse",
+   "chain": "c-mira-jeans > s-kurta"
+  },
+  {
+   "key": "7f6454673983",
+   "garment": "s-charcoal-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 6,
+   "rankAll": 6,
+   "first": "s-cream-trousers",
+   "chain": "s-charcoal-trousers"
+  },
+  {
+   "key": "e8f32b362bec",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 10,
+   "first": "x-teal-tunic",
+   "chain": "s-charcoal-trousers > s-kurta"
+  },
+  {
+   "key": "070125f1d400",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 2,
+   "rankAll": 4,
+   "first": "x-teal-tunic",
+   "chain": "s-charcoal-trousers > s-kurta"
+  },
+  {
+   "key": "73b9c80946b6",
+   "garment": "c-dev-jeans",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "c-dev-jeans",
+   "chain": "c-dev-jeans"
+  },
+  {
+   "key": "17287f703d7e",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 12,
+   "first": "x-teal-tunic",
+   "chain": "c-dev-jeans > s-kurta"
+  },
+  {
+   "key": "61475f5693c0",
+   "garment": "s-cream-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-cream-trousers",
+   "chain": "s-cream-trousers"
+  },
+  {
+   "key": "9b300ad74fd3",
+   "garment": "s-kurta",
+   "kind": "top",
+   "of": 10,
+   "rank": 2,
+   "rankAll": 6,
+   "first": "x-teal-tunic",
+   "chain": "s-cream-trousers > s-kurta"
+  },
+  {
+   "key": "7cf210c1fe50",
+   "garment": "s-black-dress",
+   "kind": "dress",
+   "of": 3,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-black-dress",
+   "chain": "s-black-dress"
+  },
+  {
+   "key": "aa1d881ff5dd",
+   "garment": "s-knit-polo",
+   "kind": "top",
+   "of": 10,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-knit-polo",
+   "chain": "s-knit-polo"
+  },
+  {
+   "key": "2519ff8d24e1",
+   "garment": "s-silk-blouse",
+   "kind": "top",
+   "of": 10,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-silk-blouse",
+   "chain": "c-mira-black-trousers > s-silk-blouse"
+  },
+  {
+   "key": "90bff50d14b4",
+   "garment": "s-denim-jacket",
+   "kind": "outer",
+   "of": 6,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "s-denim-jacket",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt > s-denim-jacket"
+  },
+  {
+   "key": "193d1dd18acd",
+   "garment": "c-mira-jeans",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 2,
+   "rankAll": 2,
+   "first": "c-dev-jeans",
+   "chain": "c-mira-jeans"
+  },
+  {
+   "key": "07ad9bee1098",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "of": 10,
+   "rank": 1,
+   "rankAll": 2,
+   "first": "x-teal-tunic",
+   "chain": "x-teal-tunic"
+  },
+  {
+   "key": "cca58edd10fd",
+   "garment": "c-mira-black-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 3,
+   "rankAll": 4,
+   "first": "s-midi-skirt",
+   "chain": "x-teal-tunic > c-mira-black-trousers"
+  },
+  {
+   "key": "12c059527cd4",
+   "garment": "c-mira-jeans",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "c-mira-jeans",
+   "chain": "x-teal-tunic > c-mira-jeans"
+  },
+  {
+   "key": "96e4a105e8db",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "s-white-oxford",
+   "chain": "x-teal-tunic"
+  },
+  {
+   "key": "050caa1c089f",
+   "garment": "s-charcoal-trousers",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 6,
+   "rankAll": 6,
+   "first": "c-dev-jeans",
+   "chain": "x-teal-tunic > s-charcoal-trousers"
+  },
+  {
+   "key": "a60e61ec9def",
+   "garment": "c-dev-chinos",
+   "kind": "bottom",
+   "of": 8,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "c-dev-chinos",
+   "chain": "x-teal-tunic > c-dev-chinos"
+  },
+  {
+   "key": "9995db4f7a01",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "of": 10,
+   "rank": 1,
+   "rankAll": 1,
+   "first": "x-teal-tunic",
+   "chain": "c-mira-black-trousers > x-teal-tunic"
+  },
+  {
+   "key": "b2bfa7125665",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "s-white-oxford",
+   "chain": "s-charcoal-trousers > x-teal-tunic"
+  },
+  {
+   "key": "61b10456f696",
+   "garment": "x-teal-tunic",
+   "kind": "top",
+   "of": 10,
+   "rank": 3,
+   "rankAll": 3,
+   "first": "s-white-oxford",
+   "chain": "c-dev-chinos > x-teal-tunic"
+  }
+ ]
+}

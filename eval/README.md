@@ -4,7 +4,7 @@ Everything below is computed from the files in this folder by scripts you can re
 
 ```bash
 npm ci
-npm run proof   # unit tests, colour-fidelity audit + chart, layer-order trials + sheet, impact, live byte check
+npm run proof   # unit tests, colour-fidelity audit + chart, garment details, layer-order trials + sheet, impact, live byte check
 ```
 
 `npm run proof` needs no API keys and spends no try-on credits. Only the last step (`eval/live_check.mjs`) uses the network.
@@ -58,7 +58,34 @@ colour) counted the grey as part of the trousers, so the "product colour" came o
 and the renders. The check now flood-fills the backdrop in from the edges, and the chinos read as khaki. For the other 25 garments the
 measured colour moved by at most 3.1 CIE94 units. A unit test (`test/fidelity.test.mjs`) pins the case.
 
-**What colour fidelity cannot see:** a garment that disappears. That is the next test.
+**What colour fidelity cannot see:** the cut, the details, and a garment that disappears. Those are the next tests.
+
+### 1b. Named details: does the collar, pocket or hem survive?
+
+For each of the 19 garments we wrote down two to four things a shopper would check (a lace collar, flap pockets, turned-up hems, knee
+length), looking only at the product photo (`details.json`). Then every render was scored against its list: yes, no, or hidden by
+another layer or a hand. The scorer was a vision model that was given the list, the product photo and the render, not the colour scores or our own opinion. Every verdict
+is in `detail_scores.json`; `details_report.mjs` checks that none is missing and adds them up.
+
+![Three garments that kept every detail, three that lost or gained something](details.jpg)
+
+- **136 of 144 visible details kept (94%)**, 8 lost, 5 hidden. Nothing was lost in 43 of 50 renders.
+- **Lost:** the tunic's mid-thigh length on Dev (3 renders, drawn as a normal shirt), the navy blazer's front buttons (3) and flap
+  pockets (1), and the silk blouse's long cuffed sleeves (drawn shorter, with gathered ends).
+- **Added or changed in at least 22 of 50 renders**, which the list of details does not count: mostly rolled-up sleeves. The worst is the black dress,
+  which gained an open neck and two thigh slits. This list is not complete: looking again ourselves, we also found turn-ups on the charcoal trousers
+  that the product does not have.
+
+So a shopper can trust the main features, and should not trust sleeve length, hems or slits without looking at the product photo.
+
+### 1c. The same garment with the colour removed
+
+A harder test, with the rule fixed before the first run. We turn the product photos and the changed pixels of each render to grey, at the same
+lightness, and ask an image model (DINOv2-small) which product of the same kind looks closest (`shape_embed.py`, `shape_id.mjs`).
+
+- The right product comes first in **19 of 50** renders; guessing would give about 7. It is first or second in 30.
+- That is better than chance and far from an identification. Plain garments look alike in grey (four pairs of plain
+  trousers, two plain blazers), upper layers cover lower ones, and the changed pixels sometimes include skin. So we use the colour score in the app and do not show a "shape score".
 
 ## 2. Layer order: two long tops, 22 trials
 
@@ -138,6 +165,8 @@ What this does and does not show:
 | file | what |
 |---|---|
 | `manifest.json` | every attempt: chain, parent, source (`live-demo` / `eval-run`), status, time, Clothsy job id (eval runs) |
+| `details.json`, `detail_scores.json` | the named details per garment, and one verdict per detail per render |
+| `shape_embeddings.json` | the grey-image embeddings; `shape_embed.py` rebuilds them |
 | `renders/<key>.jpg` | the images, named by cache key |
 | `garments/`, `extra_items.json` | the eval-only tunic (not sold in the demo store) |
 | `fidelity_audit.mjs` → `fidelity_report.json` | per-render scores, negative control, seconds per layer, summary |

@@ -7,7 +7,7 @@
     "test": "node --test test/*.test.mjs",
     "e2e": "bash test/e2e.sh",
     "typecheck": "tsc --noEmit",
-    "proof": "node --test test/*.test.mjs && node eval/fidelity_audit.mjs && node eval/fidelity_chart.mjs && node eval/layer_order.mjs && node eval/impact.mjs && node eval/live_check.mjs",
+    "proof": "node --test test/*.test.mjs && node eval/fidelity_audit.mjs && node eval/fidelity_chart.mjs && node eval/details_report.mjs && node eval/details_sheet.mjs && node eval/shape_id.mjs && node eval/layer_order.mjs && node eval/impact.mjs && node eval/live_check.mjs",
     "measure": "node eval/fidelity_audit.mjs && node eval/layer_order.mjs && node eval/impact.mjs"
   },
   "devDependencies": {

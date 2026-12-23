@@ -1,0 +1,10 @@
+{
+ "renders": 50,
+ "garments": 19,
+ "checks": 149,
+ "kept": 136,
+ "lost": 8,
+ "hidden": 5,
+ "rendersWithNothingLost": 43,
+ "rendersWithSomethingAdded": 22
+}

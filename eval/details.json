@@ -1,0 +1,24 @@
+{
+ "how": "Details named from the product photo alone, before the renders were scored. Each render is then judged by eye: yes, no, or hidden (covered by another layer, a hand, or out of frame).",
+ "items": {
+  "c-dev-blue-shirt": ["chest pocket", "button front", "pointed collar"],
+  "c-dev-chinos": ["turned-up hems", "slim straight leg"],
+  "c-dev-jeans": ["orange stitching", "skinny leg", "even dark indigo, no fading"],
+  "c-mira-black-trousers": ["wide leg", "pressed front crease"],
+  "c-mira-jeans": ["faded thighs", "straight leg"],
+  "c-mira-sundress": ["white-edged round collar", "sleeveless", "button front", "gathered waist"],
+  "s-black-dress": ["pointed collar", "sleeveless", "ankle length"],
+  "s-charcoal-trousers": ["pressed front crease", "straight leg"],
+  "s-cream-trousers": ["front pleats", "brown belt", "turned-up hems"],
+  "s-denim-jacket": ["two chest flap pockets", "contrast stitching", "metal buttons"],
+  "s-floral-dress": ["white flower print", "lace collar", "short puff sleeves", "gathered waist"],
+  "s-knit-polo": ["white lines on collar and sleeves", "small chest logo", "short sleeves"],
+  "s-kurta": ["band collar", "half placket with dark buttons", "long sleeves", "knee length"],
+  "s-linen-blazer": ["notch lapels", "brown buttons", "flap pockets"],
+  "s-linen-shirt": ["open camp collar", "chest pocket", "short sleeves"],
+  "s-midi-skirt": ["satin shine", "flared cut", "ends below the knee"],
+  "s-navy-blazer": ["notch lapels", "front buttons", "flap pockets"],
+  "s-silk-blouse": ["wrap V front", "tie at the waist", "satin shine", "long cuffed sleeves"],
+  "x-teal-tunic": ["shirt collar", "full button front", "ends at mid-thigh"]
+ }
+}
