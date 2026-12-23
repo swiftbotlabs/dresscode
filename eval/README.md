@@ -101,16 +101,15 @@ jeans in both orders, on both demo models: the store's knee-length kurta (8 pair
 |---|---|---|---|
 | Knee-length kurta | **0 of 7** (95% CI 0–35%) | **8 of 8** (68–100%) | 0.0002 |
 | Mid-thigh tunic | 3 of 3 | 4 of 4 | 1 (no difference) |
-| **Both tops** | **3 of 10** (11–60%) | **12 of 12** (76–100%) | 0.0007 |
 
-(Intervals are Wilson 95% intervals. `layer_order.mjs` prints all of them.)
+(Intervals are Wilson 95% intervals. `layer_order.mjs` prints all of them, and both tops pooled.)
 
 What this shows:
 - **A kurta over trousers turns into a dress.** In order A the trousers vanished in all 7 trials and the legs came back bare (once,
   with dark jeans, as white trousers). In order B every pair survived. In 1 of 8 (Mira, wide-leg trousers) the kurta was tucked in
   like a shirt.
 - **A shorter tunic is safe either way.** The tunic ends mid-thigh, so the trousers show below it in both orders.
-- **Long-top-first never lost a garment: 12 of 12.** So `layerOrder()` in `src/outfit.ts` renders every long top (kurta, kurti,
+- **Long-top-first never lost a garment:** 8 of 8 with the kurta, 4 of 4 with the tunic. So `layerOrder()` in `src/outfit.ts` renders every long top (kurta, kurti,
   tunic, kameez, longline) before the bottom. It costs nothing for a shorter tunic and saves the outfit for a kurta. Everything
   else goes bottom → top → outer layer. Unit tests pin both rules.
 - One more thing the sheet shows: on Dev, Clothsy drew the tunic at hip length in both orders (the "still long" check reads 12%), so

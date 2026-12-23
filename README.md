@@ -21,7 +21,7 @@ that recompute them. No API key needed, no credits spent.
 |---|---|
 | Buy only what's missing: 400 random closets of 20–24 pieces × 20 occasions (24,000 looks) | **0.32 pieces to buy per look** (95% CI 0.31–0.34) vs 2.39 for a store-only stylist: **87% fewer** (CI 86–87%), 88% less new spend; 72% of looks need nothing new |
 | Store button, 26 product × demo-closet pairs | **26 of 26** shown in a full outfit where every other piece is already owned |
-| Layer order, 2 long tops × trousers, 22 trials | knee-length kurta on top: trousers survive **0 of 7**; long top first (Dresscode's order): **12 of 12** across both tops (one-sided Fisher p = 0.0007) |
+| Layer order, 2 long tops × trousers, 22 trials | knee-length kurta, 15 trials: put on last, the trousers survive in **0 of 7**; put on first (Dresscode's order), in **8 of 8** (one-sided Fisher p = 0.0002). Shorter tunic, 7 trials: fine either way, 3 of 3 and 4 of 4 |
 | Colour fidelity, 50 renders | median **90**/100, middle half 87–93, range 84–96. Negative control (same render vs the most different garment): median 23.5, max 55; the real garment scores higher in 50 of 50 |
 | Garment details, 50 renders | **136 of 144** visible details kept (collar, buttons, pockets, hem, print); 8 lost, 5 hidden. Something was added or changed in at least 22 renders, mostly rolled-up sleeves; the misses are listed |
 | Time per layer, 50 renders | median 17.2 s, middle half 16.8–24.9 s |
@@ -29,7 +29,7 @@ that recompute them. No API key needed, no credits spent.
 | Tests | 31 unit tests + 8 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
 
 The limits are written next to each result in [`eval/README.md`](eval/README.md): the closet pool is ours, the layer-order sample is
-10 and 12 trials (each trial is a paid try-on, and we kept the judges' reserve), and none of this measures returns.
+15 kurta and 7 tunic trials (each trial is a paid try-on, and we kept the judges' reserve), and none of this measures returns.
 
 Development history: every commit is on `main` with its original date (from 10 Dec 2026); [CHANGELOG.md](CHANGELOG.md) explains the
 one edit made to it before publishing.
