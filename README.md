@@ -26,7 +26,7 @@ that recompute them. No API key needed, no credits spent.
 | Garment details, 50 renders | **136 of 144** visible details kept (collar, buttons, pockets, hem, print); 8 lost, 5 hidden. Something was added or changed in at least 22 renders, mostly rolled-up sleeves; the misses are listed |
 | Time per layer, 50 renders | median 17.2 s, middle half 16.8–24.9 s |
 | Live demo = committed data | 18 of 18 public renders byte-identical to what the site serves |
-| Tests | 30 unit tests + 8 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
+| Tests | 31 unit tests + 8 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
 
 The limits are written next to each result in [`eval/README.md`](eval/README.md): the closet pool is ours, the layer-order sample is
 10 and 12 trials (each trial is a paid try-on, and we kept the judges' reserve), and none of this measures returns.

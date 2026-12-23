@@ -7,6 +7,14 @@
 
 import { Brief, Item, PlannedLook, fallbackPlan, guessFormality, label, parseBudget, summarize } from "./outfit";
 
+/** Shorten at a word boundary, so a look name never ends in half a word ("Linen Bla"). */
+export function clip(s: string, max: number): string {
+  s = s.trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max + 1).lastIndexOf(" ");
+  return (cut > 0 ? s.slice(0, cut) : s.slice(0, max)).replace(/[\s,&+-]+$/, "").replace(/\s+(and|with|in|of|the|a|for)$/i, "");
+}
+
 export interface AgentEnv { GROQ_API_KEY?: string; GEMINI_API_KEY?: string }
 export interface Weather { place: string; date: string; tMax: number; tMin: number; rainChance: number; source: string }
 export interface Trace { step: string; detail: string; ms: number }
@@ -142,7 +150,7 @@ export async function plan(input: { occasion: string; place?: string; date?: str
         if (!(k >= 0 && k < shortlist.length) || seen.has(k)) continue;
         seen.add(k);
         const base = shortlist[k];
-        const l = summarize({ name: String(p.name || base.name).slice(0, 40), items: base.items, why: String(p.why || base.why).slice(0, 220), note: p.note ? String(p.note).slice(0, 110) : undefined }, byId, brief);
+        const l = summarize({ name: clip(String(p.name || base.name), 40), items: base.items, why: String(p.why || base.why).slice(0, 220), note: p.note ? String(p.note).slice(0, 110) : undefined }, byId, brief);
         if (l) looks.push(l);
         if (looks.length === 3) break;
       }

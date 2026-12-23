@@ -116,3 +116,10 @@ test("every try-on error has a human message; unknown codes fall back safely and
   assert.equal(C.humanError("INSUFFICIENT_CREDITS").retry, false);
   assert.deepEqual(C.humanError("SOMETHING_NEW").retry, false);
 });
+
+test("look names are shortened between words, never inside one", () => {
+  assert.equal(A.clip("Beach Breeze", 40), "Beach Breeze");
+  assert.equal(A.clip("Relaxed Coastal Wedding Look with Linen Blazer", 40), "Relaxed Coastal Wedding Look with Linen");
+  assert.equal(A.clip("Chinos, Chambray Shirt and Linen Blazer in Sand", 29), "Chinos, Chambray Shirt");
+  assert.ok(A.clip("x".repeat(60), 40).length === 40);
+});
