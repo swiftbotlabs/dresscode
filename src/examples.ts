@@ -1,7 +1,8 @@
 // The four example sentences on the first page, and for each demo model one look whose try-ons are already rendered.
 // Live try-ons are limited, so a visitor who taps an example must always find at least one look that opens at once.
-// Weather, brief and the other looks are planned live as usual. Once its try-ons are saved, the prepared look takes the third place,
-// so the path we describe to judges ("Dev, Goa wedding, Buy only the blazer") is always there.
+// Weather, brief and the other looks are planned live as usual. Once its try-ons are saved, the prepared look takes the third place
+// (or the place of a planned look with the same pieces), so the path we describe to judges ("Dev, Goa wedding, Buy only the blazer")
+// is always there.
 import { Brief, Item, PlannedLook, summarize } from "./outfit";
 
 export const EXAMPLES = {
@@ -35,10 +36,11 @@ export function readyLook(occasion: string, model: string, byId: Map<string, Ite
   return r ? summarize(r, byId, brief) : null;
 }
 
-/** Put the prepared look third once all its layers are saved, unless a planned look already has exactly its pieces. */
+/** Put the prepared look third once all its layers are saved. If a planned look has exactly its pieces, the prepared look
+ *  takes that look's place instead, so it keeps the name we point judges to. */
 export function withReady(looks: PlannedLook[], ready: PlannedLook | null, readySaved: boolean): PlannedLook[] {
   if (!ready || !readySaved) return looks;
-  const same = (l: PlannedLook) => l.items.join() === ready.items.join();
-  if (looks.some(same)) return looks;
+  const i = looks.findIndex((l) => l.items.join() === ready.items.join());
+  if (i >= 0) return looks.map((l, n) => (n === i ? ready : l));
   return [...looks.slice(0, 2), ready];
 }

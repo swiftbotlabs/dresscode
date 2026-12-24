@@ -146,7 +146,7 @@ test("example sentences: each prepared look is valid, in render order, within bu
   assert.equal(X.readyLook("Beach wedding in Goa", "dev", byId, {}), null, "a shopper's own sentence is never touched");
   const L = [1, 2, 3].map((n) => ({ name: String(n), items: [`p${n}`] })), R = { name: "R", items: ["a", "b"] }, names = (x) => x.map((l) => l.name).join("");
   assert.equal(names(X.withReady(L, R, true)), "12R", "the prepared look takes the third place");
-  assert.equal(names(X.withReady([L[0], { name: "2", items: ["a", "b"] }, L[2]], R, true)), "123", "a planned look with the same pieces stays");
+  assert.equal(names(X.withReady([L[0], { name: "2", items: ["a", "b"] }, L[2]], R, true)), "1R3", "same pieces: the prepared look takes that place, with its own name");
   assert.equal(names(X.withReady(L, R, false)), "123", "never offer a look that is not rendered");
   assert.equal(names(X.withReady(L, null, true)), "123", "not an example sentence");
   assert.equal(X.READY.dev.goa.name, "Buy only the blazer", "the v12 text sends judges to this look by name");
