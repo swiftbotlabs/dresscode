@@ -18,8 +18,12 @@ const wrong = await post(pairs[1], { "x-judge": CODE.replace(/9$/, "8") });
 assert.equal(wrong.code, "BUDGET", "a wrong judge code got past the public floor");
 assert.equal((await mock()).creates, 0, "something was created before the judge burst");
 
+assert.equal((await (await fetch(W + "/api/config", { headers: { "x-judge": CODE } })).json()).judgeLeft, 5, "judges should see 5 left (balance 100, floor 95)");
 const rs = await Promise.all(pairs.slice(2, 12).map((p) => post(p, { "x-judge": CODE })));
 const created = (await mock()).creates;
 console.log("judge burst of 10 with 5 credits above the judge floor:", { created, statuses: rs.map((r) => r.status ?? r.s).join(",") });
 assert.equal(created, 5, `judges created ${created}, expected exactly 5 (balance 100, judge floor 95)`);
+const left = async (h = {}) => (await (await fetch(W + "/api/config", { headers: { "x-judge": CODE, ...h } })).json()).judgeLeft;
+assert.equal(await left(), 0, "the page still promises judges a live try-on after the reserve is spent");
+assert.equal(cfg.judgeLeft, undefined, "the public config shows the judges' count");
 console.log("judge reserve: OK");

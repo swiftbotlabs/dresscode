@@ -83,6 +83,16 @@ export class Guard extends DurableObject {
     return { ok: true, id };
   }
 
+  /** How many paid try-ons this client could still start now (0 on bad numbers; null = refresh the balance, then ask again). */
+  remaining(a: ReserveArgs): number | null {
+    const now = Date.now();
+    if (![a.cap, a.ipCap, a.floor].every(Number.isFinite)) return 0;
+    const credits = this.stGet("credits"), at = this.stGet("credits_at"), since = this.stGet("since") ?? 0;
+    if (credits === null || at === null || now - at > CREDITS_TTL_MS) return null;
+    const n = Math.min(a.cap - this.count(`spend:${a.day}`, now), a.ipCap - this.count(`spendip:${a.day}:${a.ipk}`, now), credits - since - a.floor);
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0;
+  }
+
   /** New balance from the provider. Reservations still in flight are assumed not yet reflected in it. */
   setCredits(n: number): boolean {
     if (!Number.isFinite(n)) return false;

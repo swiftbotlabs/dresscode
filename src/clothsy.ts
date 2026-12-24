@@ -120,7 +120,7 @@ export function humanError(code: string): { title: string; fix: string; retry: b
     UNAVAILABLE: { title: "Try-on is briefly unavailable", fix: "Retrying shortly.", retry: true },
     START_FAILED: { title: "Couldn't start that try-on", fix: "Retrying; you won't be charged twice.", retry: true },
     INTERNAL_ERROR: { title: "Something went wrong on the try-on side", fix: "Retrying safely.", retry: true },
-    BUDGET: { title: "Live try-ons are used up for now", fix: "Looks marked “Opens at once” still work. Try Dev with the Goa wedding, or the store page.", retry: false },
+    BUDGET: { title: "Live try-ons are used up for now", fix: "Looks marked “Opens at once” still work. Try Dev with the Goa wedding, or the store page. Judging this entry? The judges' link in the project description has live try-ons kept for you.", retry: false },
   };
   return m[code] ?? { title: "Try-on failed", fix: "Please try again with a different photo.", retry: false };
 }

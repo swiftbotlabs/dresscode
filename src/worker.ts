@@ -3,6 +3,7 @@
 import { Clothsy, ClothsyError, humanError } from "./clothsy";
 import { plan } from "./agent";
 import { Item, completeLook } from "./outfit";
+import { readyLook, withReady } from "./examples";
 import { Guard, Kind } from "./guard";
 import { ipKey, limitOf, readCapped, sameHex, TooLarge } from "./limits";
 import catalogJson from "./data/catalog.json";
@@ -224,21 +225,37 @@ async function isJudge(env: Env, req: Request): Promise<boolean> {
  * Two pools on one balance. The public spends only while the balance stays above CREDIT_FLOOR; the judges (x-judge code)
  * may go down to JUDGE_FLOOR, with their own daily counters, so a busy public day can never use up the judging reserve.
  */
-async function reserveCredit(env: Env, ip: string, judge = false): Promise<string | null> {
+function budget(env: Env, ip: string, judge: boolean) {
   const cap = judge ? limitOf(env.JUDGE_DAILY_CAP, 20) : limitOf(env.DAILY_CREDIT_CAP, 30);
   const ipCap = judge ? limitOf(env.JUDGE_PER_IP, 15) : limitOf(env.PER_IP_DAILY, 6);
   const floor = judge ? limitOf(env.JUDGE_FLOOR, 5) : limitOf(env.CREDIT_FLOOR, 20);
   if (cap === null || ipCap === null || floor === null) return null; // malformed config: fail closed
+  return { day: judge ? `judge:${today()}` : today(), ipk: ip, cap, ipCap, floor };
+}
+
+/** Ask Clothsy for the balance and store it. False = unknown, and unknown always means "no paid call". */
+async function refreshCredits(env: Env): Promise<boolean> {
+  let n = NaN;
+  try { n = Number((await client(env).account()).credits); } catch { /* unknown balance */ }
+  return Number.isFinite(n) && guard(env).setCredits(n);
+}
+
+async function reserveCredit(env: Env, ip: string, judge = false): Promise<string | null> {
+  const args = budget(env, ip, judge);
+  if (!args) return null;
   const G = guard(env);
-  const args = { day: judge ? `judge:${today()}` : today(), ipk: ip, cap, ipCap, floor };
   let r = await G.reserve(args);
-  if (!r.ok && r.stale) {
-    let n = NaN;
-    try { n = Number((await client(env).account()).credits); } catch { /* unknown balance: blocked below */ }
-    if (!Number.isFinite(n) || !(await G.setCredits(n))) return null;
-    r = await G.reserve(args);
-  }
+  if (!r.ok && r.stale && (await refreshCredits(env))) r = await G.reserve(args);
   return r.ok ? r.id : null;
+}
+
+/** Live try-ons a judge can still start today: the smallest of the daily cap, the per-connection cap and the reserve. */
+async function judgeLeft(env: Env, ip: string): Promise<number> {
+  const args = budget(env, ip, true);
+  if (!args) return 0;
+  const n = await guard(env).remaining(args);
+  if (n !== null) return n;
+  return (await refreshCredits(env)) ? (await guard(env).remaining(args)) ?? 0 : 0;
 }
 
 // ---- handlers ------------------------------------------------------------------------------------------------------------
@@ -390,7 +407,7 @@ export default {
         const cap = limitOf(env.DAILY_CREDIT_CAP, 30);
         const used = await guard(env).peek(`spend:${today()}`);
         return json({ closets: Object.fromEntries(Object.entries(CLOSETS).map(([k, c]) => [k, { label: c.label, model: c.model, wears: c.wears, items: c.items }])),
-          catalog: CATALOG, liveLeftToday: cap === null ? 0 : Math.max(0, cap - used), ...((await isJudge(env, req)) ? { judge: true } : {}) });
+          catalog: CATALOG, liveLeftToday: cap === null ? 0 : Math.max(0, cap - used), ...((await isJudge(env, req)) ? { judge: true, judgeLeft: await judgeLeft(env, ip) } : {}) });
       }
       if (p === "/api/plan" && req.method === "POST") {
         const b = await readJson(req);
@@ -401,6 +418,8 @@ export default {
         const mine = await ownedPieces(env, await caller(req), b.mine);
         const r = await plan({ occasion, place: b.place ? String(b.place).slice(0, 60) : undefined, date: b.date ? String(b.date).slice(0, 10) : undefined, wears: closet.wears }, CATALOG, [...mine, ...closet.items], env);
         (r as any).mine = mine;
+        const ready = b.demo === false || mine.length ? null : readyLook(occasion, closet.model, ALL, r.brief);
+        if (ready) r.looks = withReady(r.looks, ready, await chainSaved(env, `demo-${closet.model}`, ready.items));
         return json(r);
       }
       if (p === "/api/complete" && req.method === "POST") {

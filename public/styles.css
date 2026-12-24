@@ -152,3 +152,4 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 #gate-img:not([src]) { visibility: hidden; }
 .judge-note { color: var(--ink, #222); font-weight: 600; margin: 0 0 8px; }
+.check-note { font-size: 14px; line-height: 1.45; color: var(--muted, #5d554d); margin: 12px 2px 14px; }

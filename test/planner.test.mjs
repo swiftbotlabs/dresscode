@@ -3,10 +3,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-execFileSync("node_modules/.bin/esbuild", ["src/outfit.ts", "src/agent.ts", "src/clothsy.ts", "--bundle", "--format=esm", "--outdir=test/.build-p", "--log-level=error"]);
+execFileSync("node_modules/.bin/esbuild", ["src/outfit.ts", "src/agent.ts", "src/clothsy.ts", "src/examples.ts", "--bundle", "--format=esm", "--outdir=test/.build-p", "--log-level=error"]);
 const O = await import("./.build-p/outfit.js");
 const A = await import("./.build-p/agent.js");
 const C = await import("./.build-p/clothsy.js");
+const X = await import("./.build-p/examples.js");
 const catalog = JSON.parse(readFileSync("src/data/catalog.json"));
 const closets = JSON.parse(readFileSync("src/data/closets.json"));
 const byId = new Map([...catalog, ...closets.mira.items, ...closets.dev.items].map((i) => [i.id, i]));
@@ -122,4 +123,37 @@ test("look names are shortened between words, never inside one", () => {
   assert.equal(A.clip("Relaxed Coastal Wedding Look with Linen Blazer", 40), "Relaxed Coastal Wedding Look with Linen");
   assert.equal(A.clip("Chinos, Chambray Shirt and Linen Blazer in Sand", 29), "Chinos, Chambray Shirt");
   assert.ok(A.clip("x".repeat(60), 40).length === 40);
+});
+
+test("example sentences: each prepared look is valid, in render order, within budget, and its try-ons are in eval/", () => {
+  const app = readFileSync("public/app.js", "utf8"), manifest = JSON.parse(readFileSync("eval/manifest.json"));
+  const done = new Set(manifest.filter((r) => r.status === "success").map((r) => `${r.model}:${r.chain.join()}`));
+  done.add("dev:c-dev-chinos,c-dev-blue-shirt,s-linen-blazer"); // rendered live for the film, not part of the test set
+  for (const [k, text] of Object.entries(X.EXAMPLES)) {
+    assert.ok(app.includes(JSON.stringify(text)), `the page shows another sentence for ${k}`);
+    for (const [name, c] of Object.entries(closets)) {
+      const brief = { occasion: text, formality: 3, tempC: 25, rain: false, budget: O.parseBudget(text), wears: [...c.wears, "unisex"] };
+      const l = X.readyLook(`  ${text.toUpperCase()} `, c.model, byId, brief), r = X.READY[c.model][k];
+      assert.ok(l, `${name} ${k}`);
+      assert.deepEqual(l.items, r.items, `${name} ${k}: not in render order`);
+      assert.ok(l.owned.length >= 1 && l.items.every((id) => byId.get(id).source === "shop" || c.items.some((i) => i.id === id)), "only this closet's clothes");
+      assert.ok(l.items.every((id) => brief.wears.includes(byId.get(id).fit)), `${name} ${k}: wrong cut`);
+      assert.ok(!brief.budget || l.total <= brief.budget, `${name} ${k}: over budget`);
+      for (let n = 1; n <= l.items.length; n++) assert.ok(done.has(`${c.model}:${l.items.slice(0, n).join()}`), `${name} ${k}: layer ${n} was never rendered`);
+      assert.equal(A.notYetYours(l.why, l.buy.length), l.why);
+    }
+  }
+  assert.equal(X.readyLook("Beach wedding in Goa", "dev", byId, {}), null, "a shopper's own sentence is never touched");
+  const L = [1, 2, 3].map((n) => ({ name: String(n), items: [`p${n}`] })), R = { name: "R", items: ["a", "b"] }, names = (x) => x.map((l) => l.name).join("");
+  assert.equal(names(X.withReady(L, R, true)), "12R", "the prepared look takes the third place");
+  assert.equal(names(X.withReady([L[0], { name: "2", items: ["a", "b"] }, L[2]], R, true)), "123", "a planned look with the same pieces stays");
+  assert.equal(names(X.withReady(L, R, false)), "123", "never offer a look that is not rendered");
+  assert.equal(names(X.withReady(L, null, true)), "123", "not an example sentence");
+  assert.equal(X.READY.dev.goa.name, "Buy only the blazer", "the v12 text sends judges to this look by name");
+});
+
+test("the stylist never calls a piece you'd have to buy yours", () => {
+  assert.equal(A.notYetYours("Your mustard kurta keeps your puja festive.", 1), "The mustard kurta keeps your puja festive.");
+  assert.equal(A.notYetYours("For your interview in the navy blazer, wear your light blue chambray shirt.", 1), "For your interview in the navy blazer, wear the light blue chambray shirt.");
+  assert.equal(A.notYetYours("Your chinos and your blue shirt do it.", 0), "Your chinos and your blue shirt do it.", "nothing to buy: every piece is theirs");
 });

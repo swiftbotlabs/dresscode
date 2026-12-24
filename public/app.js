@@ -45,7 +45,7 @@ async function api(path, body, opts = {}) {
 // ---------- 1. who ----------
 async function init() {
   S.cfg = await api("/api/config");
-  if (S.cfg.judge) { const b = document.createElement("p"); b.className = "judge-note"; b.textContent = "Judge access: live try-ons come from the reserve kept for judging."; $(".foot").prepend(b); }
+  if (S.cfg.judge) { const b = document.createElement("p"); b.className = "judge-note"; b.textContent = S.cfg.judgeLeft ? `Judge access: ${S.cfg.judgeLeft} live try-on${S.cfg.judgeLeft === 1 ? "" : "s"} left for you today. Looks marked “Opens at once” use none.` : "Judge access: no live try-ons left today. Looks marked “Opens at once” still work."; $(".foot").prepend(b); }
   if (S.product && !S.cfg.catalog.some((i) => i.id === S.product)) S.product = null;
   if (S.product) {
     const pr = S.cfg.catalog.find((i) => i.id === S.product);
@@ -181,7 +181,7 @@ $("#occasion-form").addEventListener("submit", async (e) => {
   let i = 0;
   const ticker = setInterval(() => { const li = tr.children[i]; if (li && i < tr.children.length - 1) { li.classList.add("run"); i++; } }, 700);
   tr.children[0].classList.add("run");
-  const r = await api("/api/plan", { occasion, closet: S.closetKey, mine: S.mine.map((i) => i.id) });
+  const r = await api("/api/plan", { occasion, closet: S.closetKey, mine: S.mine.map((i) => i.id), demo: !!S.person?.demo });
   clearInterval(ticker);
   if (!r.ok) { tr.innerHTML = `<li class="fail">${r.error || "Couldn't plan right now, please try again."}</li>`; return; }
   S.plan = r;

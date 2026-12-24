@@ -15,6 +15,11 @@ export function clip(s: string, max: number): string {
   return (cut > 0 ? s.slice(0, cut) : s.slice(0, max)).replace(/[\s,&+-]+$/, "").replace(/\s+(and|with|in|of|the|a|for)$/i, "");
 }
 
+const GARMENT = "kurta|trousers|shirt|blazer|jeans|dress|sundress|shorts|skirt|chinos|jacket|oxford|polo|blouse|top|tee|cardigan|overshirt|turtleneck|coat";
+const YOUR = new RegExp(`\\b([Yy])our(?=(?: (?!(?:the|a|an|with|in|for|and|to|on|over|under|will)\\b)[^\\s,.;]+){0,4}? (?:${GARMENT})\\b)`, "g");
+/** The stylist sometimes writes "your blazer" about a blazer the shopper would have to buy. When a look has something to buy, it says "the". */
+export const notYetYours = (text: string, buys: number): string => (buys ? text.replace(YOUR, (_, y) => (y === "Y" ? "The" : "the")) : text);
+
 export interface AgentEnv { GROQ_API_KEY?: string; GEMINI_API_KEY?: string }
 export interface Weather { place: string; date: string; tMax: number; tMin: number; rainChance: number; source: string }
 export interface Trace { step: string; detail: string; ms: number }
@@ -93,7 +98,7 @@ const UNDERSTAND = `You turn a shopper's sentence about an upcoming occasion int
 
 const CHOOSE = `You are Dresscode, a warm, precise stylist. From the numbered candidate outfits pick exactly 3 DISTINCT looks for the brief:
 look 1 the safest, look 3 the boldest, but every look must suit the dress code (never casual pieces for a formal brief). For business or dressy briefs, include at least one look with a jacket if a candidate has one. Prefer pieces the user owns; respect budget, dress code, culture and weather.
-Reply JSON only: {"looks":[{"pick": candidate number, "name": "2-4 word look name that describes only its own pieces (no 'suit' unless it has a matching jacket)", "why": "<=28 words, speak to the user (you/your), mention the weather or venue; name ONLY pieces in that candidate, never suggest extra items",
+Reply JSON only: {"looks":[{"pick": candidate number, "name": "2-4 word look name that describes only its own pieces (no 'suit' unless it has a matching jacket)", "why": "<=28 words, speak to the user (you/your), mention the weather or venue; name ONLY pieces in that candidate, never suggest extra items; say 'your' only for pieces marked (owned)",
 "note": "one practical tip <=14 words"}]}`;
 
 export async function plan(input: { occasion: string; place?: string; date?: string; wears?: Brief["wears"] }, catalog: Item[], closet: Item[], env: AgentEnv, f: F = fetch): Promise<PlanResult> {
@@ -151,7 +156,7 @@ export async function plan(input: { occasion: string; place?: string; date?: str
         seen.add(k);
         const base = shortlist[k];
         const l = summarize({ name: clip(String(p.name || base.name), 40), items: base.items, why: String(p.why || base.why).slice(0, 220), note: p.note ? String(p.note).slice(0, 110) : undefined }, byId, brief);
-        if (l) looks.push(l);
+        if (l) looks.push({ ...l, why: notYetYours(l.why, l.buy.length), note: l.note && notYetYours(l.note, l.buy.length) });
         if (looks.length === 3) break;
       }
       if (looks.length) planner = "agent";
