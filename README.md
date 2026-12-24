@@ -14,7 +14,7 @@ Track: **Styling & Wardrobe** (wear what you own, buy only the gap), bridging in
 
 ## Measured, and you can rerun it: `npm ci && npm run proof`
 
-All numbers come from [`eval/`](eval/README.md): every Clothsy render we have (51 attempts, the one failure included), with scripts
+All numbers come from [`eval/`](eval/README.md): every try-on in our test set (51 attempts, the one failure included), with scripts
 that recompute them. No API key needed, no credits spent.
 
 | what | result |
@@ -23,10 +23,11 @@ that recompute them. No API key needed, no credits spent.
 | Store button, 26 product × demo-closet pairs | **26 of 26** shown in a full outfit where every other piece is already owned |
 | Layer order, 2 long tops × trousers, 22 trials | knee-length kurta, 15 trials: put on last, the trousers survive in **0 of 7**; put on first (Dresscode's order), in **8 of 8** (one-sided Fisher p = 0.0002). Shorter tunic, 7 trials: fine either way, 3 of 3 and 4 of 4 |
 | Colour fidelity, 50 renders | median **90**/100, middle half 87–93, range 84–96. Negative control (same render vs the most different garment): median 23.5, max 55; the real garment scores higher in 50 of 50 |
-| Garment details, 50 renders | **136 of 144** visible details kept (collar, buttons, pockets, hem, print); 8 lost, 5 hidden. Something was added or changed in at least 22 renders, mostly rolled-up sleeves; the misses are listed |
+| Garment details, 50 renders | **136 of 144** visible details kept (collar, buttons, pockets, hem, print); 8 lost, 5 hidden. Something was added or changed in at least 22 renders, most often rolled-up sleeves (9); the misses are listed |
+| Same face, 50 renders | median **95.4** of 100 against the untouched photo, lowest 90.4; the closest of 13 other people scores 46.0, never above 51.8. After one, two, three layers: 97.2, 95.3, 91.2 |
 | Time per layer, 50 renders | median 17.2 s, middle half 16.8–24.9 s |
-| Live demo = committed data | 18 of 18 public renders byte-identical to what the site serves |
-| Tests | 31 unit tests + 8 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
+| Live demo = committed data | 41 of 41 renders of catalogue and closet clothes byte-identical to what the site serves (the other 9 wear a test-only tunic) |
+| Tests | 33 unit tests + 9 end-to-end suites against a Clothsy mock (caps under a 25-request race, credit floor, judges' reserve, owner tokens, limits) |
 
 The limits are written next to each result in [`eval/README.md`](eval/README.md): the closet pool is ours, the layer-order sample is
 15 kurta and 7 tunic trials (each trial is a paid try-on, and we kept the judges' reserve), and none of this measures returns.
@@ -42,7 +43,8 @@ one edit made to it before publishing.
 2. **Describe the occasion** in your own words. The stylist turns it into a brief: dress code, place, date, budget, colours to avoid.
 3. **Get three looks** (safest to boldest) built from your closet first and the store second, each with the reason, a practical tip, and
    exactly what you'd need to buy.
-4. **See it on you.** Dresscode puts the outfit on in layers (bottoms or dress, then the top, then the jacket), each layer rendered by Clothsy
+4. **See it on you.** Dresscode puts the outfit on in layers (bottoms or dress, then the top, then the jacket; a kurta or other long top goes on before
+   the trousers, or the trousers disappear), each layer rendered by Clothsy
    on top of the previous result. Each layer appears as soon as it lands, with its measured time and a colour-match check.
 5. **Swap any piece** and only that layer and the ones above it re-render; earlier layers come back instantly from cache.
 6. **Forget my uploads** deletes from our server everything this browser tab uploaded or rendered: your photo, the pieces
@@ -97,7 +99,7 @@ npm run proof            # unit tests + every measurement in eval/ (no keys, no 
 npm test                 # unit tests (outfit rules, agent fallbacks, limit helpers)
 bash test/e2e.sh         # end-to-end through wrangler dev against a mock Clothsy API (no credits):
                          #   main flows, 25 parallel paid requests vs the caps and the credit floor, refunds, owner tokens + forget,
-                         #   the judges' reserve
+                         #   the judges' reserve, example sentences that open at once
 bash test/dev_mock.sh    # click through the app locally against the mock: http://127.0.0.1:8952
 # real API (spends credits): CLOTHSY_API_KEY=... GROQ_API_KEY=... bash scripts/dev_real.sh
 ```

@@ -1,4 +1,4 @@
-// Checks that the renders in eval/ marked "live-demo" are the very images the live demo serves: re-derives every public cache
+// Checks that every render in eval/ of catalogue and closet clothes is the very image the live demo serves: re-derives every public cache
 // key from the catalogue (key = sha256("<person>><garment id>@<image version>"), person = demo-<model> or step-<previous key>),
 // fetches /r/<key>.jpg from the site and compares SHA-256 with the committed file. Free (no try-ons). Usage:
 //   node eval/live_check.mjs [https://dresscode.swiftbotlab.workers.dev]
@@ -7,7 +7,7 @@ import { createHash } from "node:crypto";
 import { MANIFEST, ITEMS, renderFile } from "./lib.mjs";
 const BASE = process.argv[2] ?? "https://dresscode.swiftbotlab.workers.dev";
 const h = (b) => createHash("sha256").update(b).digest("hex");
-const live = MANIFEST.filter((r) => r.source === "live-demo");
+const live = MANIFEST.filter((r) => r.status === "success" && r.chain.every((id) => !id.startsWith("x-")));
 let same = 0, bad = [];
 for (const r of live) {
   // the key must follow from the chain alone, so nobody (us included) can relabel a render

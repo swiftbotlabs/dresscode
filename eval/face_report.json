@@ -1,0 +1,489 @@
+{
+ "models": "YuNet 2023mar + SFace 2021dec (OpenCV model zoo)",
+ "summary": {
+  "renders": 50,
+  "noFaceFound": 0,
+  "others": 13,
+  "median": 95.4,
+  "q1": 93.8,
+  "q3": 96.5,
+  "min": 90.4,
+  "closestOtherMedian": 46,
+  "closestOtherMax": 51.8,
+  "ownWins": 50,
+  "samePhotoResaved": {
+   "mira": 97.9,
+   "dev": 98.4
+  },
+  "miraVsDev": 38.5,
+  "byLayer": {
+   "1": {
+    "renders": 16,
+    "median": 97.2,
+    "min": 95.7
+   },
+   "2": {
+    "renders": 28,
+    "median": 95.3,
+    "min": 92.6
+   },
+   "3": {
+    "renders": 6,
+    "median": 91.2,
+    "min": 90.4
+   }
+  }
+ },
+ "rows": [
+  {
+   "key": "e16109617917",
+   "model": "mira",
+   "chain": "s-floral-dress",
+   "layer": 1,
+   "own": 95.7,
+   "closestOther": "w2",
+   "other": 51.5
+  },
+  {
+   "key": "126eba6eb337",
+   "model": "mira",
+   "chain": "s-kurta",
+   "layer": 1,
+   "own": 97.3,
+   "closestOther": "w2",
+   "other": 50.8
+  },
+  {
+   "key": "9ab5da671727",
+   "model": "mira",
+   "chain": "s-midi-skirt",
+   "layer": 1,
+   "own": 96.7,
+   "closestOther": "w2",
+   "other": 51.1
+  },
+  {
+   "key": "40355fd99fe4",
+   "model": "mira",
+   "chain": "c-mira-sundress",
+   "layer": 1,
+   "own": 96.5,
+   "closestOther": "w2",
+   "other": 51.5
+  },
+  {
+   "key": "dcd33ee44ef2",
+   "model": "dev",
+   "chain": "s-charcoal-trousers",
+   "layer": 1,
+   "own": 97.7,
+   "closestOther": "m6",
+   "other": 43
+  },
+  {
+   "key": "ec5910228dfb",
+   "model": "dev",
+   "chain": "c-dev-chinos",
+   "layer": 1,
+   "own": 98.2,
+   "closestOther": "m6",
+   "other": 44.3
+  },
+  {
+   "key": "4c3dbf1284af",
+   "model": "mira",
+   "chain": "s-kurta > s-cream-trousers",
+   "layer": 2,
+   "own": 94.6,
+   "closestOther": "w2",
+   "other": 51
+  },
+  {
+   "key": "b53e4f36b8d2",
+   "model": "mira",
+   "chain": "s-midi-skirt > s-kurta",
+   "layer": 2,
+   "own": 93.6,
+   "closestOther": "w2",
+   "other": 51.5
+  },
+  {
+   "key": "2b7f4c33ddaf",
+   "model": "mira",
+   "chain": "c-mira-sundress > s-linen-blazer",
+   "layer": 2,
+   "own": 92.6,
+   "closestOther": "w2",
+   "other": 51
+  },
+  {
+   "key": "9ca0e6ff3cf8",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > s-linen-shirt",
+   "layer": 2,
+   "own": 96,
+   "closestOther": "m6",
+   "other": 42.7
+  },
+  {
+   "key": "6e3fc984507a",
+   "model": "dev",
+   "chain": "c-dev-chinos > s-kurta",
+   "layer": 2,
+   "own": 95.3,
+   "closestOther": "m6",
+   "other": 45.1
+  },
+  {
+   "key": "a403cd090d38",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt",
+   "layer": 2,
+   "own": 95.2,
+   "closestOther": "m6",
+   "other": 41.9
+  },
+  {
+   "key": "f77f927c9f17",
+   "model": "dev",
+   "chain": "c-dev-chinos > c-dev-blue-shirt",
+   "layer": 2,
+   "own": 95.7,
+   "closestOther": "m6",
+   "other": 43.9
+  },
+  {
+   "key": "6da3d737859e",
+   "model": "mira",
+   "chain": "s-kurta > s-cream-trousers > s-navy-blazer",
+   "layer": 3,
+   "own": 90.9,
+   "closestOther": "w2",
+   "other": 48.9
+  },
+  {
+   "key": "8c79a255d2f7",
+   "model": "dev",
+   "chain": "c-dev-chinos > s-kurta > s-navy-blazer",
+   "layer": 3,
+   "own": 92,
+   "closestOther": "m6",
+   "other": 43.9
+  },
+  {
+   "key": "ea02448a817c",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt > s-linen-blazer",
+   "layer": 3,
+   "own": 90.9,
+   "closestOther": "m6",
+   "other": 43.2
+  },
+  {
+   "key": "4326ec2e5ef6",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt > s-navy-blazer",
+   "layer": 3,
+   "own": 91.5,
+   "closestOther": "m4",
+   "other": 42.6
+  },
+  {
+   "key": "5707da627b70",
+   "model": "dev",
+   "chain": "c-dev-chinos > c-dev-blue-shirt > s-navy-blazer",
+   "layer": 3,
+   "own": 92.4,
+   "closestOther": "m6",
+   "other": 44.5
+  },
+  {
+   "key": "b408ff695f48",
+   "model": "mira",
+   "chain": "s-kurta > c-mira-black-trousers",
+   "layer": 2,
+   "own": 95,
+   "closestOther": "w2",
+   "other": 50.9
+  },
+  {
+   "key": "03740921ab2a",
+   "model": "mira",
+   "chain": "s-kurta > c-mira-jeans",
+   "layer": 2,
+   "own": 94.4,
+   "closestOther": "w2",
+   "other": 50.9
+  },
+  {
+   "key": "7f99ce6631a8",
+   "model": "mira",
+   "chain": "s-kurta > s-charcoal-trousers",
+   "layer": 2,
+   "own": 94.6,
+   "closestOther": "w2",
+   "other": 51.5
+  },
+  {
+   "key": "a213104936f1",
+   "model": "dev",
+   "chain": "s-kurta",
+   "layer": 1,
+   "own": 98.1,
+   "closestOther": "m6",
+   "other": 44.6
+  },
+  {
+   "key": "895656d42ccf",
+   "model": "dev",
+   "chain": "s-kurta > c-dev-chinos",
+   "layer": 2,
+   "own": 95.4,
+   "closestOther": "m6",
+   "other": 45.4
+  },
+  {
+   "key": "3afafeabe403",
+   "model": "dev",
+   "chain": "s-kurta > s-charcoal-trousers",
+   "layer": 2,
+   "own": 95.3,
+   "closestOther": "m6",
+   "other": 45.9
+  },
+  {
+   "key": "d55d2bf2f456",
+   "model": "dev",
+   "chain": "s-kurta > c-dev-jeans",
+   "layer": 2,
+   "own": 95.3,
+   "closestOther": "m6",
+   "other": 45.2
+  },
+  {
+   "key": "1abc330a444b",
+   "model": "dev",
+   "chain": "s-kurta > s-cream-trousers",
+   "layer": 2,
+   "own": 95.6,
+   "closestOther": "m6",
+   "other": 45.7
+  },
+  {
+   "key": "9149d501bbf3",
+   "model": "mira",
+   "chain": "c-mira-black-trousers",
+   "layer": 1,
+   "own": 96.7,
+   "closestOther": "w2",
+   "other": 50
+  },
+  {
+   "key": "c7dacf18cbb8",
+   "model": "mira",
+   "chain": "c-mira-black-trousers > s-kurta",
+   "layer": 2,
+   "own": 93.7,
+   "closestOther": "w2",
+   "other": 51.6
+  },
+  {
+   "key": "0d84424461bf",
+   "model": "mira",
+   "chain": "c-mira-jeans > s-kurta",
+   "layer": 2,
+   "own": 93.7,
+   "closestOther": "w2",
+   "other": 49.2
+  },
+  {
+   "key": "7f6454673983",
+   "model": "mira",
+   "chain": "s-charcoal-trousers",
+   "layer": 1,
+   "own": 96.4,
+   "closestOther": "w2",
+   "other": 51.2
+  },
+  {
+   "key": "e8f32b362bec",
+   "model": "mira",
+   "chain": "s-charcoal-trousers > s-kurta",
+   "layer": 2,
+   "own": 93.8,
+   "closestOther": "w2",
+   "other": 50.1
+  },
+  {
+   "key": "070125f1d400",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > s-kurta",
+   "layer": 2,
+   "own": 95.3,
+   "closestOther": "m6",
+   "other": 45.1
+  },
+  {
+   "key": "73b9c80946b6",
+   "model": "dev",
+   "chain": "c-dev-jeans",
+   "layer": 1,
+   "own": 97.9,
+   "closestOther": "m6",
+   "other": 43.9
+  },
+  {
+   "key": "17287f703d7e",
+   "model": "dev",
+   "chain": "c-dev-jeans > s-kurta",
+   "layer": 2,
+   "own": 95.4,
+   "closestOther": "m6",
+   "other": 45.1
+  },
+  {
+   "key": "61475f5693c0",
+   "model": "dev",
+   "chain": "s-cream-trousers",
+   "layer": 1,
+   "own": 98.2,
+   "closestOther": "m6",
+   "other": 44.6
+  },
+  {
+   "key": "9b300ad74fd3",
+   "model": "dev",
+   "chain": "s-cream-trousers > s-kurta",
+   "layer": 2,
+   "own": 95.8,
+   "closestOther": "m6",
+   "other": 45.3
+  },
+  {
+   "key": "7cf210c1fe50",
+   "model": "mira",
+   "chain": "s-black-dress",
+   "layer": 1,
+   "own": 97.1,
+   "closestOther": "w2",
+   "other": 47.5
+  },
+  {
+   "key": "aa1d881ff5dd",
+   "model": "dev",
+   "chain": "s-knit-polo",
+   "layer": 1,
+   "own": 98.2,
+   "closestOther": "m6",
+   "other": 43.4
+  },
+  {
+   "key": "2519ff8d24e1",
+   "model": "mira",
+   "chain": "c-mira-black-trousers > s-silk-blouse",
+   "layer": 2,
+   "own": 95,
+   "closestOther": "w2",
+   "other": 48.6
+  },
+  {
+   "key": "90bff50d14b4",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > c-dev-blue-shirt > s-denim-jacket",
+   "layer": 3,
+   "own": 90.4,
+   "closestOther": "m4",
+   "other": 44.4
+  },
+  {
+   "key": "193d1dd18acd",
+   "model": "mira",
+   "chain": "c-mira-jeans",
+   "layer": 1,
+   "own": 96.8,
+   "closestOther": "w2",
+   "other": 49.4
+  },
+  {
+   "key": "07ad9bee1098",
+   "model": "mira",
+   "chain": "x-teal-tunic",
+   "layer": 1,
+   "own": 96.1,
+   "closestOther": "w2",
+   "other": 48.5
+  },
+  {
+   "key": "cca58edd10fd",
+   "model": "mira",
+   "chain": "x-teal-tunic > c-mira-black-trousers",
+   "layer": 2,
+   "own": 93.5,
+   "closestOther": "w2",
+   "other": 49.2
+  },
+  {
+   "key": "12c059527cd4",
+   "model": "mira",
+   "chain": "x-teal-tunic > c-mira-jeans",
+   "layer": 2,
+   "own": 93.9,
+   "closestOther": "w2",
+   "other": 49.2
+  },
+  {
+   "key": "96e4a105e8db",
+   "model": "dev",
+   "chain": "x-teal-tunic",
+   "layer": 1,
+   "own": 97.9,
+   "closestOther": "m6",
+   "other": 43.7
+  },
+  {
+   "key": "050caa1c089f",
+   "model": "dev",
+   "chain": "x-teal-tunic > s-charcoal-trousers",
+   "layer": 2,
+   "own": 95.6,
+   "closestOther": "m6",
+   "other": 46
+  },
+  {
+   "key": "a60e61ec9def",
+   "model": "dev",
+   "chain": "x-teal-tunic > c-dev-chinos",
+   "layer": 2,
+   "own": 95.6,
+   "closestOther": "m6",
+   "other": 46
+  },
+  {
+   "key": "9995db4f7a01",
+   "model": "mira",
+   "chain": "c-mira-black-trousers > x-teal-tunic",
+   "layer": 2,
+   "own": 93.1,
+   "closestOther": "w2",
+   "other": 51.8
+  },
+  {
+   "key": "b2bfa7125665",
+   "model": "dev",
+   "chain": "s-charcoal-trousers > x-teal-tunic",
+   "layer": 2,
+   "own": 95.5,
+   "closestOther": "m6",
+   "other": 43.4
+  },
+  {
+   "key": "61b10456f696",
+   "model": "dev",
+   "chain": "c-dev-chinos > x-teal-tunic",
+   "layer": 2,
+   "own": 95.7,
+   "closestOther": "m6",
+   "other": 43.2
+  }
+ ]
+}

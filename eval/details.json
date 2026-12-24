@@ -1,5 +1,5 @@
 {
- "how": "Details named from the product photo alone, before the renders were scored. Each render is then judged by eye: yes, no, or hidden (covered by another layer, a hand, or out of frame).",
+ "how": "Details named from the product photo alone, before the renders were scored. Each render is then scored by a vision model: yes, no, or hidden (covered by another layer, a hand, or out of frame).",
  "items": {
   "c-dev-blue-shirt": ["chest pocket", "button front", "pointed collar"],
   "c-dev-chinos": ["turned-up hems", "slim straight leg"],

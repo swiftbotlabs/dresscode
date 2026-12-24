@@ -1,6 +1,7 @@
 # Measurements: run them yourself
 
-Everything below is computed from the files in this folder by scripts you can read and rerun. Nothing is typed in by hand.
+Everything below comes from the files in this folder and scripts you can read and rerun. The detail verdicts were given by a vision model and are recorded
+here; everything else is computed.
 
 ```bash
 npm ci
@@ -9,21 +10,23 @@ npm run proof   # unit tests, colour-fidelity audit + chart, garment details, la
 
 `npm run proof` needs no API keys and spends no try-on credits. Only the last step (`eval/live_check.mjs`) uses the network.
 
-## The data: every render we have, including the failure
+## The data: the test set, including the failure
 
 `manifest.json` lists **51 Clothsy try-on attempts** and `renders/` holds the 50 that returned an image:
 
-- **18** are the public demo results the live site serves. `live_check.mjs` recomputes each one's cache key from its outfit chain
-  (`sha256("<person>><garment>@<image version>")`), downloads `/r/<key>.jpg` from https://dresscode.swiftbotlab.workers.dev and
-  checks the bytes are identical (18 of 18).
+- **18** were made on the live site on 10 December 2026.
 - **33** attempts were made for this evaluation on 13 Dec 2026 with `run_trials.mjs`, using the same calls the app makes (person =
   model photo or the previous layer, garment = product photo, product title, consent). 32 returned an image. **1 failed**:
   Mira + pleated wide-leg trousers came back "did not pass safety screening" (Clothsy returned the credit). We kept it in the
   manifest and did not retry it.
+- The site serves the 18, and also the 23 evaluation renders of catalogue and closet clothes, as saved looks
+  (`scripts/saved_looks.mjs`). So every example sentence on the first page has a look that opens at once. `live_check.mjs` recomputes each
+  one's cache key from its outfit chain (`sha256("<person>><garment>@<image version>")`), downloads `/r/<key>.jpg` from
+  https://dresscode.swiftbotlab.workers.dev and checks the bytes are identical (41 of 41).
 - 9 of the 33 use a second long top, a teal longline tunic (a generated product photo) that is **not in the store catalogue** (`garments/x-teal-tunic.jpg`,
   `extra_items.json`). It exists only to test layer order on a second garment (section 2).
 
-No render was left out. Seconds per layer (Clothsy job, start to image) over the 50 renders: median 17.2, middle half 16.8–24.9,
+Every attempt in the test set is listed. Try-ons made while building the app and filming are not part of it. Seconds per layer (Clothsy job, start to image) over the 50 renders: median 17.2, middle half 16.8–24.9,
 slowest 58.7.
 
 **Why the sample stops at 51.** Every new render is a paid try-on, and the live site keeps a reserve of credits for judges' live
@@ -35,7 +38,7 @@ try-ons away from the judges.
 After every layer the app compares the product's colour with the colour of the pixels that changed (`public/fidelity-core.js`;
 the browser and this audit run the same code). The score is 100 − 2.2 × CIE94 colour difference, so 100 means identical.
 
-![Colour match on all 50 renders](fidelity.png)
+![Colour match on the 50 renders of the test set](fidelity.png)
 
 | | renders | median | middle half | range |
 |---|---|---|---|---|
@@ -72,7 +75,7 @@ is in `detail_scores.json`; `details_report.mjs` checks that none is missing and
 - **136 of 144 visible details kept (94%)**, 8 lost, 5 hidden. Nothing was lost in 43 of 50 renders.
 - **Lost:** the tunic's mid-thigh length on Dev (3 renders, drawn as a normal shirt), the navy blazer's front buttons (3) and flap
   pockets (1), and the silk blouse's long cuffed sleeves (drawn shorter, with gathered ends).
-- **Added or changed in at least 22 of 50 renders**, which the list of details does not count: mostly rolled-up sleeves. The worst is the black dress,
+- **Added or changed in at least 22 of 50 renders**, which the list of details does not count: most often rolled-up or pushed-up sleeves (9 renders). The worst is the black dress,
   which gained an open neck and two thigh slits. This list is not complete: looking again ourselves, we also found turn-ups on the charcoal trousers
   that the product does not have.
 
@@ -86,6 +89,28 @@ lightness, and ask an image model (DINOv2-small) which product of the same kind 
 - The right product comes first in **19 of 50** renders; guessing would give about 7. It is first or second in 30.
 - That is better than chance and far from an identification. Plain garments look alike in grey (four pairs of plain
   trousers, two plain blazers), upper layers cover lower ones, and the changed pixels sometimes include skin. So we use the colour score in the app and do not show a "shape score".
+
+### 1d. Is it still the same person?
+
+A try-on is no use if the face changes. For every render we compare the face with the face in the **untouched photo**, not with the layer
+before, so any drift adds up. YuNet finds the face, SFace turns it into 128 numbers, and the score is their cosine × 100
+(`face_embed.py`, `face_report.mjs`; two small public models from OpenCV's model zoo).
+
+| | renders | median | middle half | range |
+|---|---|---|---|---|
+| **The same person** | 50 | **95.4** | 93.8–96.5 | 90.4–98.2 |
+| Closest of 13 other people (control) | 50 | 46.0 | – | 41.9–51.8 |
+
+- **By layer:** 97.2 after one layer (16 renders), 95.3 after two (28), 91.2 after three (6, lowest 90.4). So every pass costs a little.
+  Six renders with three layers is a small sample.
+- **What "nothing changed" scores:** the untouched photos, only saved again smaller, score 97.9 and 98.4. Part of the loss is
+  image quality and not the face.
+- **The control.** The other people are our second demo model and 12 AI-made strangers (`other_faces/`), asked for with nearly the same
+  description as our two demo models, so they look alike on purpose. Several of the
+  strangers resemble each other, so read them as fewer than 12 distinct people. The right person scored higher in **50 of 50** renders.
+- **A limit we found.** SFace's published "same person" threshold is 36.3. Our two demo models, a woman and a man, score 38.5 against each
+  other, so that threshold is too loose for studio pictures like these. We do not use it. We report the gap to other people instead.
+- Two demo models, both AI-made. It does not show how well Clothsy keeps other faces, ages or skin tones.
 
 ## 2. Layer order: two long tops, 22 trials
 
@@ -166,6 +191,8 @@ What this does and does not show:
 | `manifest.json` | every attempt: chain, parent, source (`live-demo` / `eval-run`), status, time, Clothsy job id (eval runs) |
 | `details.json`, `detail_scores.json` | the named details per garment, and one verdict per detail per render |
 | `shape_embeddings.json` | the grey-image embeddings; `shape_embed.py` rebuilds them |
+| `face_embeddings.json`, `other_faces/` | the face numbers and the AI-made strangers; `face_embed.py` rebuilds them |
+| `face_report.mjs` → `face_report.json` | the face scores, the control and the drift per layer |
 | `renders/<key>.jpg` | the images, named by cache key |
 | `garments/`, `extra_items.json` | the eval-only tunic (not sold in the demo store) |
 | `fidelity_audit.mjs` → `fidelity_report.json` | per-render scores, negative control, seconds per layer, summary |

@@ -10,7 +10,7 @@ const dots = (vals, y0, fill) => { const n = {}; return vals.sort((a, b) => a - 
 const med = (vals, y, ly = y - 160) => `<line x1="${x(q(vals, 0.5))}" x2="${x(q(vals, 0.5))}" y1="${ly - 25}" y2="${y + 24}" stroke="#222" stroke-width="2" stroke-dasharray="6 5"/><text x="${x(q(vals, 0.5)) - 14}" y="${ly}" text-anchor="end" font-size="26" fill="#222" font-family="sans-serif">median ${q(vals, 0.5)}</text>`;
 const ticks = [0, 20, 40, 60, 80, 100].map((t) => `<line x1="${x(t)}" x2="${x(t)}" y1="150" y2="790" stroke="#e6e6e6" stroke-width="1"/><text x="${x(t)}" y="830" text-anchor="middle" font-size="24" fill="#666" font-family="sans-serif">${t}</text>`).join("");
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fff"/>
-<text x="${L}" y="62" font-size="38" font-weight="700" fill="#111" font-family="sans-serif">Colour match on all ${real.length} try-on renders we have (no picking)</text>
+<text x="${L}" y="62" font-size="38" font-weight="700" fill="#111" font-family="sans-serif">Colour match on all ${real.length} try-ons in the test set</text>
 <text x="${L}" y="104" font-size="25" fill="#555" font-family="sans-serif">Product colour vs rendered garment, 100 = identical (CIE94). Grey: same render vs the most different garment.</text>
 ${ticks}
 <text x="${L - 14}" y="${430}" text-anchor="end" font-size="26" fill="#222" font-family="sans-serif">real</text><text x="${L - 14}" y="${458}" text-anchor="end" font-size="26" fill="#222" font-family="sans-serif">garment</text>
