@@ -235,6 +235,7 @@ async function fit(look) {
   S.look = { ...look, items: [...look.items] };
   go("v-fit");
   $("#fit-title").textContent = look.name;
+  api("/api/warm", { person: S.person, garments: look.items }).catch(() => {}); // free uploads of this look's pieces while the first layer draws
   await renderChain(0);
 }
 

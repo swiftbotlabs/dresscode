@@ -4,12 +4,12 @@ import { readFileSync } from "node:fs";
 const port = Number(process.argv[2] || 8891);
 const badAccount = process.argv[3] === "bad-account"; // /account answers in an unexpected shape (guard must fail closed)
 const result = readFileSync(new URL("../public/m/mira.jpg", import.meta.url));
-const tryons = new Map(); const idem = new Map(); let credits = 100; const log = []; let failNext = 0; // /__fail?n=: next n creates -> 422, not charged
+const tryons = new Map(); const idem = new Map(); let credits = 100; const log = []; let failNext = 0, uploading = 0, uploadsAtOnce = 0; // /__fail?n=: next n creates -> 422, not charged
 const send = (res, code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
 http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c); const raw = Buffer.concat(chunks);
   const url = new URL(req.url, "http://x"); log.push(`${req.method} ${url.pathname}`);
-  if (url.pathname === "/__log") return send(res, 200, { log, credits, creates: 100 - credits });
+  if (url.pathname === "/__log") return send(res, 200, { log, credits, creates: 100 - credits, uploadsAtOnce });
   if (url.pathname === "/__fail") { failNext = Number(url.searchParams.get("n") || 0); return send(res, 200, { failNext }); }
   if (url.pathname.startsWith("/i/")) { res.writeHead(200, { "content-type": "image/jpeg" }); return res.end(result); }
   if (!/^Bearer clothsy_test_/.test(req.headers.authorization || "")) return send(res, 401, { error: "bad key", code: "INVALID_API_KEY" });
@@ -17,6 +17,7 @@ http.createServer(async (req, res) => {
   if (p === "/account") return send(res, 200, badAccount ? { balance: { credits } } : { credits, scope: "key" });
   if (p === "/images" && req.method === "POST") {
     if (!raw.includes(Buffer.from("filename="))) return send(res, 400, { error: "no file", code: "UNSUPPORTED_IMAGE" });
+    uploadsAtOnce = Math.max(uploadsAtOnce, ++uploading); await new Promise((r) => setTimeout(r, 150)); uploading--;
     return send(res, 201, { id: "img_" + Math.random().toString(36).slice(2), expiresAt: new Date(Date.now() + 864e5).toISOString() });
   }
   if (p === "/tryons" && req.method === "POST") {

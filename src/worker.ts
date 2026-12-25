@@ -291,9 +291,9 @@ async function handleStepStart(env: Env, req: Request, ip: string): Promise<Resp
   let phase: "before" | "sent" | "created" = "before";
   try {
     if (auth.owned && !(await G.claim(who!.hash, [["step", key]]))) { await G.settle(resv, false); return tooMany(); }
-    const personId = await clothsyImageId(env, pk, () => personBytes(env, req, pk));
+    const [personId, garmentId] = await Promise.all([ // both uploads at once: the shopper waits for the slower one, not the sum
+      clothsyImageId(env, pk, () => personBytes(env, req, pk)), clothsyImageId(env, `g-${g.id}-${g.v ?? 0}`, () => itemBytes(env, req, g))]);
     if (!personId) { await G.settle(resv, false); return json({ error: "photo expired", ...humanError("INVALID_IMAGE_ID"), code: "INVALID_IMAGE_ID" }, 410); }
-    const garmentId = await clothsyImageId(env, `g-${g.id}-${g.v ?? 0}`, () => itemBytes(env, req, g));
     if (!garmentId) { await G.settle(resv, false); return json({ error: "garment image missing" }, 500); }
     phase = "sent";
     const t = await client(env).createTryon({ person: { imageId: personId }, garment: { imageId: garmentId }, title: g.title, idempotencyKey: `dc_${key.slice(0, 60)}` });
